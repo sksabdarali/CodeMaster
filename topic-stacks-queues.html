@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about stacks and queues - LIFO and FIFO data structures for organizing data.">
+    <title>Stacks & Queues - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 3: Data Structures</span>
+                    <span class="meta-badge">📚 Stacks & Queues</span>
+                </div>
+                <h1>Stacks & Queues</h1>
+                <p class="topic-intro">Stacks and queues are fundamental data structures that organize data in specific orders. Stacks follow LIFO (Last In, First Out), while queues follow FIFO (First In, First Out).</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Stacks and Queues?</h3>
+                <p>Stacks and queues are linear data structures that organize elements in a specific order. They differ in how elements are added and removed:</p>
+                <ul>
+                    <li><strong>Stack:</strong> Last In, First Out (LIFO) - like a stack of plates, you add and remove from the top</li>
+                    <li><strong>Queue:</strong> First In, First Out (FIFO) - like a line at a store, first person in is first person out</li>
+                </ul>
+                
+                <h3>Why are Stacks and Queues Important?</h3>
+                <p>These structures enable programs to:</p>
+                <ul>
+                    <li><strong>Manage order:</strong> Control the sequence in which data is processed</li>
+                    <li><strong>Solve specific problems:</strong> Many algorithms rely on these structures</li>
+                    <li><strong>Optimize operations:</strong> Fast insertion and removal at specific ends</li>
+                    <li><strong>Model real-world scenarios:</strong> Represent many natural processes</li>
+                </ul>
+
+                <h3>Where are Stacks and Queues Used in Real Life?</h3>
+                <p>These structures are everywhere in programming:</p>
+                <ul>
+                    <li><strong>Stacks:</strong> Function call management, undo/redo operations, expression evaluation, browser back button</li>
+                    <li><strong>Queues:</strong> Task scheduling, printer queues, message queues, breadth-first search, customer service lines</li>
+                    <li><strong>Both:</strong> Operating systems, compilers, network protocols, game development</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Stack (LIFO - Last In, First Out)</h3>
+                <p>A stack is like a stack of plates - you can only add or remove from the top:</p>
+                
+                <h4>Stack Operations</h4>
+                <div class="code-block">
+                    <span class="code-label">Stack Operations:</span>
+                    <pre><code>push(item)  → Add element to top
+pop()       → Remove and return top element
+peek()      → View top element without removing
+isEmpty()   → Check if stack is empty
+size()      → Get number of elements</code></pre>
+                </div>
+
+                <h4>Stack Visualization</h4>
+                <div class="code-block">
+                    <span class="code-label">Stack Example:</span>
+                    <pre><code>push(10)  → [10]
+push(20)  → [20, 10]
+push(30)  → [30, 20, 10]
+pop()     → Returns 30, stack: [20, 10]
+peek()    → Returns 20, stack: [20, 10]</code></pre>
+                </div>
+
+                <h3>Queue (FIFO - First In, First Out)</h3>
+                <p>A queue is like a line of people - first person in line is first person served:</p>
+                
+                <h4>Queue Operations</h4>
+                <div class="code-block">
+                    <span class="code-label">Queue Operations:</span>
+                    <pre><code>enqueue(item) → Add element to rear (end)
+dequeue()     → Remove and return front element
+peek()        → View front element without removing
+isEmpty()     → Check if queue is empty
+size()        → Get number of elements</code></pre>
+                </div>
+
+                <h4>Queue Visualization</h4>
+                <div class="code-block">
+                    <span class="code-label">Queue Example:</span>
+                    <pre><code>enqueue(10) → [10]
+enqueue(20) → [10, 20]
+enqueue(30) → [10, 20, 30]
+dequeue()   → Returns 10, queue: [20, 30]
+peek()      → Returns 20, queue: [20, 30]</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of them like:</p>
+                <ul>
+                    <li><strong>Stack:</strong> A stack of books - you can only take the top book, and you add new books to the top</li>
+                    <li><strong>Queue:</strong> A line at a coffee shop - first person in line gets served first, new people join at the end</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Stack</h3>
+                <p>Use a stack when you need:</p>
+                <ul>
+                    <li>To reverse order (last item processed first)</li>
+                    <li>To track nested structures (parentheses, brackets, function calls)</li>
+                    <li>To implement undo/redo functionality</li>
+                    <li>To evaluate expressions (postfix notation)</li>
+                    <li>To traverse trees/graphs in depth-first manner</li>
+                </ul>
+
+                <h3>When to Use Queue</h3>
+                <p>Use a queue when you need:</p>
+                <ul>
+                    <li>To maintain order (first item processed first)</li>
+                    <li>To schedule tasks in order</li>
+                    <li>To implement breadth-first search</li>
+                    <li>To handle requests in order (like a printer queue)</li>
+                    <li>To buffer data streams</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Wrong structure:</strong> Using stack when queue is needed, or vice versa</li>
+                    <li><strong>Empty structure:</strong> Trying to pop/dequeue from empty stack/queue → Always check isEmpty()!</li>
+                    <li><strong>Accessing wrong end:</strong> Trying to access middle elements → Only access top/front!</li>
+                    <li><strong>Not understanding order:</strong> Confusing LIFO vs FIFO → Remember the analogies!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Always check if structure is empty before removing elements</li>
+                    <li>Use peek() to check top/front without modifying the structure</li>
+                    <li>Understand the order (LIFO for stack, FIFO for queue)</li>
+                    <li>Consider using built-in implementations (Stack, Queue classes) when available</li>
+                    <li>Think about the problem's requirements to choose the right structure</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Stack - Balanced Parentheses</h3>
+                <p>Check if parentheses in an expression are balanced using a stack:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example (conceptual):</span>
+                    <pre><code>import java.util.Stack;
+
+String expression = "((()))";
+Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+boolean isBalanced = true;
+
+for (char c : expression.toCharArray()) {
+    if (c == '(') {
+        stack.push(c);  // Push opening parenthesis
+    } else if (c == ')') {
+        if (stack.isEmpty()) {
+            isBalanced = false;
+            break;
+        }
+        stack.pop();  // Pop matching opening parenthesis
+    }
+}
+
+if (stack.isEmpty() && isBalanced) {
+    System.out.println("Balanced");
+} else {
+    System.out.println("Not balanced");
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use a stack to track opening parentheses. When we see an opening '(', we push it. When we see a closing ')', we pop from the stack. If the stack is empty at the end, all parentheses are balanced.</p>
+
+                <h3>Example 2: Queue - Task Scheduler</h3>
+                <p>Process tasks in the order they were added:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example (conceptual):</span>
+                    <pre><code>import java.util.LinkedList;
+import java.util.Queue;
+
+Queue&lt;String&gt; taskQueue = new LinkedList&lt;&gt;();
+
+// Add tasks
+taskQueue.offer("Task 1");
+taskQueue.offer("Task 2");
+taskQueue.offer("Task 3");
+
+// Process tasks in order
+while (!taskQueue.isEmpty()) {
+    String task = taskQueue.poll();
+    System.out.println("Processing: " + task);
+}
+
+// Output:
+// Processing: Task 1
+// Processing: Task 2
+// Processing: Task 3</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use a queue to maintain task order. Tasks are added with offer() (enqueue) and processed with poll() (dequeue). The first task added is the first one processed, maintaining FIFO order.</p>
+
+                <h3>Example 3: Stack - Reverse a String</h3>
+                <p>Reverse a string using a stack:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example (conceptual):</span>
+                    <pre><code>import java.util.Stack;
+
+String original = "Hello";
+Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+
+// Push all characters onto stack
+for (char c : original.toCharArray()) {
+    stack.push(c);
+}
+
+// Pop all characters to build reversed string
+StringBuilder reversed = new StringBuilder();
+while (!stack.isEmpty()) {
+    reversed.append(stack.pop());
+}
+
+System.out.println("Original: " + original);
+System.out.println("Reversed: " + reversed.toString());
+// Output: Reversed: olleH</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We push all characters onto the stack, then pop them off. Since stack is LIFO, the last character pushed is the first popped, effectively reversing the string.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Stack Operations <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Given the following stack operations, what will be the final state of the stack and what values will be printed?</p>
+                    <ul>
+                        <li>push(10)</li>
+                        <li>push(20)</li>
+                        <li>push(30)</li>
+                        <li>pop() → print this value</li>
+                        <li>peek() → print this value</li>
+                        <li>push(40)</li>
+                        <li>pop() → print this value</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Step-by-step:</span>
+                            <pre><code>push(10)  → Stack: [10]
+push(20)  → Stack: [20, 10]
+push(30)  → Stack: [30, 20, 10]
+pop()     → Returns 30, Stack: [20, 10] → Print: 30
+peek()    → Returns 20, Stack: [20, 10] → Print: 20
+push(40)  → Stack: [40, 20, 10]
+pop()     → Returns 40, Stack: [20, 10] → Print: 40
+
+Final stack: [20, 10]
+Printed values: 30, 20, 40</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Remember that stack is LIFO - last in, first out. The most recently pushed element is always at the top and is the first to be popped. Peek() doesn't remove the element, just looks at it.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Queue Operations <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Implement a simple queue that processes print jobs. Write code that:</p>
+                    <ul>
+                        <li>Adds print jobs: "Document1", "Document2", "Document3"</li>
+                        <li>Processes (dequeues) all jobs in order</li>
+                        <li>Prints each job as it's processed</li>
+                    </ul>
+                    <p class="question-text">Show the order in which jobs are processed.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.LinkedList;
+import java.util.Queue;
+
+Queue&lt;String&gt; printQueue = new LinkedList&lt;&gt;();
+
+// Add print jobs
+printQueue.offer("Document1");
+printQueue.offer("Document2");
+printQueue.offer("Document3");
+
+// Process all jobs
+System.out.println("Processing print jobs:");
+while (!printQueue.isEmpty()) {
+    String job = printQueue.poll();
+    System.out.println("Printing: " + job);
+}
+
+// Output:
+// Processing print jobs:
+// Printing: Document1
+// Printing: Document2
+// Printing: Document3</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a queue to maintain FIFO order. Jobs are added with offer() and processed with poll(). The first job added (Document1) is the first one processed, followed by Document2, then Document3. This maintains the order jobs were submitted.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Balanced Brackets <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Write a function that checks if a string has balanced brackets. The string can contain '(', ')', '[', ']', '{', '}'.</p>
+                    <p class="question-text">Examples:</p>
+                    <ul>
+                        <li>"()[]{}" → balanced</li>
+                        <li>"([{}])" → balanced</li>
+                        <li>"([)]" → not balanced</li>
+                        <li>"(((" → not balanced</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.Stack;
+
+public static boolean isBalanced(String s) {
+    Stack&lt;Character&gt; stack = new Stack&lt;&gt;();
+    
+    for (char c : s.toCharArray()) {
+        // Push opening brackets
+        if (c == '(' || c == '[' || c == '{') {
+            stack.push(c);
+        }
+        // Check closing brackets
+        else if (c == ')' || c == ']' || c == '}') {
+            if (stack.isEmpty()) {
+                return false;  // Closing bracket without opening
+            }
+            
+            char top = stack.pop();
+            // Check if brackets match
+            if ((c == ')' && top != '(') ||
+                (c == ']' && top != '[') ||
+                (c == '}' && top != '{')) {
+                return false;  // Mismatched brackets
+            }
+        }
+    }
+    
+    return stack.isEmpty();  // All brackets matched
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a stack to track opening brackets. When we encounter an opening bracket, we push it. When we encounter a closing bracket, we check if it matches the most recent opening bracket (top of stack). If the stack is empty when we see a closing bracket, or if brackets don't match, it's unbalanced. At the end, if the stack is empty, all brackets are balanced.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Stacks & Queues</h4>
+                    <ul>
+                        <li><strong>Remember the analogies:</strong> Stack = plates, Queue = line of people</li>
+                        <li><strong>LIFO vs FIFO:</strong> Stack is Last In First Out, Queue is First In First Out</li>
+                        <li><strong>Operations:</strong> Stack uses push/pop, Queue uses enqueue/dequeue</li>
+                        <li><strong>Always check empty:</strong> Never pop/dequeue without checking if structure is empty</li>
+                        <li><strong>Use peek wisely:</strong> Peek lets you see top/front without removing</li>
+                        <li><strong>Choose wisely:</strong> Think about the problem - do you need LIFO or FIFO?</li>
+                        <li><strong>Practice visualization:</strong> Draw out the operations to understand the order</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-arrays.html" class="nav-button">← Previous: Arrays & Lists</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-hash-tables.html" class="nav-button next">Next: Hash Tables & Maps →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

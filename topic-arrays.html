@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about arrays and lists - storing multiple values in sequence.">
+    <title>Arrays & Lists - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link">
+                    <h1 class="logo">📚 CodeMaster</h1>
+                </a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 3: Data Structures</span>
+                    <span class="meta-badge">📊 Arrays & Lists</span>
+                </div>
+                <h1>Arrays & Lists</h1>
+                <p class="topic-intro">Arrays and lists allow you to store multiple values in a single variable. They're essential for working with collections of data.</p>
+            </div>
+
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Arrays?</h3>
+                <p>An array is a collection of elements stored in contiguous memory locations. Think of it like a row of lockers - each locker has a number (index) and can store one item.</p>
+                
+                <h3>Why are Arrays Important?</h3>
+                <ul>
+                    <li><strong>Store multiple values:</strong> Group related data together</li>
+                    <li><strong>Efficient access:</strong> Quickly access any element by its position</li>
+                    <li><strong>Iteration:</strong> Process all elements using loops</li>
+                    <li><strong>Foundation:</strong> Many other data structures are built on arrays</li>
+                </ul>
+
+                <h3>Real-World Applications</h3>
+                <ul>
+                    <li>Shopping cart items</li>
+                    <li>Student grades in a class</li>
+                    <li>Pixels in an image</li>
+                    <li>Characters in a string</li>
+                    <li>Database records</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Array Basics</h3>
+                <p>Arrays have:</p>
+                <ul>
+                    <li><strong>Index:</strong> Position of an element (usually starts at 0)</li>
+                    <li><strong>Length:</strong> Total number of elements</li>
+                    <li><strong>Type:</strong> All elements must be the same type</li>
+                </ul>
+
+                <div class="code-block">
+                    <span class="code-label">Array Visualization:</span>
+                    <pre><code>Index:    [0]  [1]  [2]  [3]  [4]
+Value:     10   20   30   40   50
+Array:   [10, 20, 30, 40, 50]</code></pre>
+                </div>
+
+                <h3>Creating Arrays</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Declare and initialize
+int[] numbers = {10, 20, 30, 40, 50};
+String[] names = {"Alice", "Bob", "Charlie"};
+
+// Create empty array of specific size
+int[] scores = new int[5];  // Array of 5 integers
+
+// Access elements
+System.out.println(numbers[0]);  // Output: 10
+System.out.println(names[1]);    // Output: Bob</code></pre>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>Common Array Operations</h3>
+                <ol>
+                    <li><strong>Traversal:</strong> Visit each element (usually with loops)</li>
+                    <li><strong>Search:</strong> Find a specific value</li>
+                    <li><strong>Insertion:</strong> Add new elements</li>
+                    <li><strong>Deletion:</strong> Remove elements</li>
+                    <li><strong>Sorting:</strong> Arrange elements in order</li>
+                </ol>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Index out of bounds:</strong> Accessing array[length] instead of array[length-1]</li>
+                    <li><strong>Off-by-one errors:</strong> Using <= instead of < in loop conditions</li>
+                    <li><strong>Not initializing:</strong> Using array elements before assigning values</li>
+                    <li><strong>Wrong index:</strong> Confusing 0-based vs 1-based indexing</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Finding Average</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] scores = {85, 92, 78, 96, 88};
+int sum = 0;
+
+// Sum all scores
+for (int i = 0; i < scores.length; i++) {
+    sum += scores[i];
+}
+
+double average = (double) sum / scores.length;
+System.out.println("Average: " + average);
+// Output: Average: 87.8</code></pre>
+                </div>
+
+                <h3>Example 2: Finding Maximum</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] numbers = {5, 12, 8, 23, 15};
+int max = numbers[0];
+
+for (int i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+        max = numbers[i];
+    }
+}
+
+System.out.println("Maximum: " + max);
+// Output: Maximum: 23</code></pre>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Sum Array Elements <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Given an array <code>{1, 2, 3, 4, 5}</code>, calculate and print the sum of all elements.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {1, 2, 3, 4, 5};
+int sum = 0;
+
+for (int i = 0; i < arr.length; i++) {
+    sum += arr[i];
+}
+
+System.out.println("Sum: " + sum);
+// Output: Sum: 15</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Reverse Array <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Reverse the elements of an array <code>{1, 2, 3, 4, 5}</code> to get <code>{5, 4, 3, 2, 1}</code>.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {1, 2, 3, 4, 5};
+int left = 0;
+int right = arr.length - 1;
+
+while (left < right) {
+    // Swap elements
+    int temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+    
+    left++;
+    right--;
+}
+
+// Array is now reversed: {5, 4, 3, 2, 1}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Find Duplicates <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Given an array <code>{1, 2, 3, 2, 4, 3, 5}</code>, find and print all duplicate values.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {1, 2, 3, 2, 4, 3, 5};
+System.out.print("Duplicates: ");
+
+for (int i = 0; i < arr.length; i++) {
+    for (int j = i + 1; j < arr.length; j++) {
+        if (arr[i] == arr[j]) {
+            System.out.print(arr[i] + " ");
+            break;  // Avoid printing same duplicate multiple times
+        }
+    }
+}
+// Output: Duplicates: 2 3</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="topic-nav">
+                <a href="roadmap.html" class="nav-button">← Back to Roadmap</a>
+                <a href="topic-searching.html" class="nav-button next">Next: Searching Algorithms →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

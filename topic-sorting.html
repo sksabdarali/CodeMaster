@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn sorting algorithms - bubble sort, merge sort, quicksort and more.">
+    <title>Sorting Algorithms - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 4: Algorithms</span>
+                    <span class="meta-badge">🔄 Sorting Algorithms</span>
+                </div>
+                <h1>Sorting Algorithms</h1>
+                <p class="topic-intro">Sorting algorithms arrange data in a specific order (ascending or descending). Understanding different sorting techniques helps you choose the right algorithm for your needs.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Sorting?</h3>
+                <p>Sorting is the process of arranging elements in a particular order, typically ascending (smallest to largest) or descending (largest to smallest). It's one of the most fundamental operations in computer science.</p>
+                
+                <h3>Why are Sorting Algorithms Important?</h3>
+                <p>Sorting enables programs to:</p>
+                <ul>
+                    <li><strong>Organize data:</strong> Make data easier to search and analyze</li>
+                    <li><strong>Enable binary search:</strong> Binary search requires sorted data</li>
+                    <li><strong>Improve efficiency:</strong> Many algorithms work better on sorted data</li>
+                    <li><strong>Display information:</strong> Show data in meaningful order to users</li>
+                    <li><strong>Foundation skill:</strong> Essential for coding interviews and problem-solving</li>
+                </ul>
+
+                <h3>Where is Sorting Used in Real Life?</h3>
+                <p>Sorting is everywhere in programming:</p>
+                <ul>
+                    <li><strong>E-commerce:</strong> Sort products by price, rating, or popularity</li>
+                    <li><strong>Search engines:</strong> Rank search results by relevance</li>
+                    <li><strong>Social media:</strong> Sort posts by date, likes, or engagement</li>
+                    <li><strong>Databases:</strong> Order query results</li>
+                    <li><strong>File systems:</strong> Sort files by name, date, or size</li>
+                    <li><strong>Leaderboards:</strong> Rank players by score</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Common Sorting Algorithms</h3>
+                <p>There are many sorting algorithms, each with different characteristics:</p>
+                
+                <h3>1. Bubble Sort</h3>
+                <p>Simple but slow. Repeatedly steps through the list, compares adjacent elements, and swaps them if they're in wrong order.</p>
+                <div class="code-block">
+                    <span class="code-label">Bubble Sort - Java Example:</span>
+                    <pre><code>public static void bubbleSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                // Swap elements
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre>
+                </div>
+                <p><strong>Time Complexity:</strong> O(n²) - slow for large arrays</p>
+                <p><strong>Space Complexity:</strong> O(1) - sorts in place</p>
+
+                <h3>2. Selection Sort</h3>
+                <p>Finds the minimum element and places it at the beginning. Repeats for remaining elements.</p>
+                <div class="code-block">
+                    <span class="code-label">Selection Sort - Java Example:</span>
+                    <pre><code>public static void selectionSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+        // Find minimum element
+        for (int j = i + 1; j < n; j++) {
+            if (arr[j] < arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        // Swap with first element
+        int temp = arr[minIndex];
+        arr[minIndex] = arr[i];
+        arr[i] = temp;
+    }
+}</code></pre>
+                </div>
+                <p><strong>Time Complexity:</strong> O(n²)</p>
+                <p><strong>Space Complexity:</strong> O(1)</p>
+
+                <h3>3. Insertion Sort</h3>
+                <p>Builds sorted array one element at a time. Like sorting playing cards in your hand.</p>
+                <div class="code-block">
+                    <span class="code-label">Insertion Sort - Java Example:</span>
+                    <pre><code>public static void insertionSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        // Move elements greater than key one position ahead
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}</code></pre>
+                </div>
+                <p><strong>Time Complexity:</strong> O(n²) worst case, O(n) best case (already sorted)</p>
+                <p><strong>Space Complexity:</strong> O(1)</p>
+
+                <h3>4. Merge Sort</h3>
+                <p>Divide and conquer algorithm. Divides array into halves, sorts them, then merges.</p>
+                <div class="code-block">
+                    <span class="code-label">Merge Sort - Java Example:</span>
+                    <pre><code>public static void mergeSort(int[] arr, int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+        mergeSort(arr, left, mid);      // Sort left half
+        mergeSort(arr, mid + 1, right); // Sort right half
+        merge(arr, left, mid, right);    // Merge halves
+    }
+}
+
+public static void merge(int[] arr, int left, int mid, int right) {
+    // Create temporary arrays
+    int[] leftArr = new int[mid - left + 1];
+    int[] rightArr = new int[right - mid];
+    
+    // Copy data to temp arrays
+    for (int i = 0; i < leftArr.length; i++) {
+        leftArr[i] = arr[left + i];
+    }
+    for (int j = 0; j < rightArr.length; j++) {
+        rightArr[j] = arr[mid + 1 + j];
+    }
+    
+    // Merge temp arrays
+    int i = 0, j = 0, k = left;
+    while (i < leftArr.length && j < rightArr.length) {
+        if (leftArr[i] <= rightArr[j]) {
+            arr[k++] = leftArr[i++];
+        } else {
+            arr[k++] = rightArr[j++];
+        }
+    }
+    
+    // Copy remaining elements
+    while (i < leftArr.length) arr[k++] = leftArr[i++];
+    while (j < rightArr.length) arr[k++] = rightArr[j++];
+}</code></pre>
+                </div>
+                <p><strong>Time Complexity:</strong> O(n log n) - efficient for large arrays</p>
+                <p><strong>Space Complexity:</strong> O(n) - requires extra space</p>
+
+                <h3>5. Quick Sort</h3>
+                <p>Divide and conquer. Picks a pivot, partitions array around pivot, recursively sorts sub-arrays.</p>
+                <div class="code-block">
+                    <span class="code-label">Quick Sort - Java Example:</span>
+                    <pre><code>public static void quickSort(int[] arr, int low, int high) {
+    if (low < high) {
+        int pivotIndex = partition(arr, low, high);
+        quickSort(arr, low, pivotIndex - 1);  // Sort left of pivot
+        quickSort(arr, pivotIndex + 1, high);  // Sort right of pivot
+    }
+}
+
+public static int partition(int[] arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;  // Index of smaller element
+    
+    for (int j = low; j < high; j++) {
+        if (arr[j] < pivot) {
+            i++;
+            // Swap arr[i] and arr[j]
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    // Swap arr[i+1] and arr[high] (pivot)
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}</code></pre>
+                </div>
+                <p><strong>Time Complexity:</strong> O(n log n) average, O(n²) worst case</p>
+                <p><strong>Space Complexity:</strong> O(log n) - recursive calls</p>
+
+                <h3>Algorithm Comparison</h3>
+                <div class="code-block">
+                    <span class="code-label">Sorting Algorithm Comparison:</span>
+                    <pre><code>Algorithm      Best Case    Average    Worst Case    Space
+Bubble Sort    O(n)        O(n²)      O(n²)        O(1)
+Selection Sort O(n²)       O(n²)      O(n²)        O(1)
+Insertion Sort O(n)        O(n²)      O(n²)        O(1)
+Merge Sort     O(n log n)  O(n log n) O(n log n)   O(n)
+Quick Sort     O(n log n)  O(n log n) O(n²)        O(log n)</code></pre>
+                </div>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Which Algorithm?</h3>
+                <ul>
+                    <li><strong>Bubble Sort:</strong> Educational purposes, very small arrays, simple implementation</li>
+                    <li><strong>Selection Sort:</strong> Small arrays, when memory writes are expensive</li>
+                    <li><strong>Insertion Sort:</strong> Small arrays, nearly sorted data, simple implementation</li>
+                    <li><strong>Merge Sort:</strong> Large arrays, stable sort needed, guaranteed O(n log n)</li>
+                    <li><strong>Quick Sort:</strong> Large arrays, average case performance matters, in-place sorting preferred</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Off-by-one errors:</strong> Wrong loop boundaries → Double-check indices!</li>
+                    <li><strong>Not handling edge cases:</strong> Empty arrays, single element → Check array length!</li>
+                    <li><strong>Modifying original array:</strong> If you need original, make a copy first</li>
+                    <li><strong>Infinite recursion:</strong> Missing base case in recursive sorts → Always have base case!</li>
+                    <li><strong>Wrong comparison:</strong> Using < instead of > or vice versa → Check sort order!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>For production code, use built-in sort functions (Arrays.sort() in Java)</li>
+                    <li>Understand the algorithm before implementing</li>
+                    <li>Test with edge cases: empty array, single element, already sorted, reverse sorted</li>
+                    <li>Consider stability (whether equal elements maintain their relative order)</li>
+                    <li>Choose algorithm based on data size and characteristics</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Bubble Sort Step-by-Step</h3>
+                <p>Sort array [64, 34, 25, 12, 22] using bubble sort:</p>
+                <div class="code-block">
+                    <span class="code-label">Visualization:</span>
+                    <pre><code>Initial: [64, 34, 25, 12, 22]
+Pass 1:  [34, 25, 12, 22, 64]  (64 bubbles to end)
+Pass 2:  [25, 12, 22, 34, 64]  (34 bubbles to second-to-last)
+Pass 3:  [12, 22, 25, 34, 64]  (25 in place)
+Pass 4:  [12, 22, 25, 34, 64]  (already sorted, no swaps)
+Final:   [12, 22, 25, 34, 64]</code></pre>
+                </div>
+
+                <h3>Example 2: Using Built-in Sort</h3>
+                <p>In practice, use built-in sorting functions:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.Arrays;
+
+int[] numbers = {64, 34, 25, 12, 22};
+
+// Sort in ascending order
+Arrays.sort(numbers);
+System.out.println(Arrays.toString(numbers));
+// Output: [12, 22, 25, 34, 64]
+
+// For descending order (using Collections for Integer objects)
+Integer[] nums = {64, 34, 25, 12, 22};
+Arrays.sort(nums, Collections.reverseOrder());
+System.out.println(Arrays.toString(nums));
+// Output: [64, 34, 25, 22, 12]</code></pre>
+                </div>
+
+                <h3>Example 3: Sorting Custom Objects</h3>
+                <p>Sort an array of student objects by grade:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class Student {
+    String name;
+    int grade;
+    
+    Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+}
+
+Student[] students = {
+    new Student("Alice", 85),
+    new Student("Bob", 92),
+    new Student("Charlie", 78)
+};
+
+// Sort by grade (ascending)
+Arrays.sort(students, (a, b) -> a.grade - b.grade);
+
+for (Student s : students) {
+    System.out.println(s.name + ": " + s.grade);
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Implement Bubble Sort <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Implement bubble sort to sort the array <code>{64, 34, 25, 12, 22}</code> in ascending order. Print the array after each pass.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {64, 34, 25, 12, 22};
+int n = arr.length;
+
+for (int i = 0; i < n - 1; i++) {
+    for (int j = 0; j < n - i - 1; j++) {
+        if (arr[j] > arr[j + 1]) {
+            // Swap
+            int temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+        }
+    }
+    System.out.println("Pass " + (i + 1) + ": " + Arrays.toString(arr));
+}
+
+System.out.println("Sorted: " + Arrays.toString(arr));</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Bubble sort compares adjacent elements and swaps them if they're in wrong order. After each pass, the largest unsorted element "bubbles" to its correct position at the end.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Selection Sort Implementation <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Implement selection sort to sort <code>{29, 10, 14, 37, 13}</code>. In selection sort, find the minimum element and swap it with the first unsorted element.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {29, 10, 14, 37, 13};
+int n = arr.length;
+
+for (int i = 0; i < n - 1; i++) {
+    int minIndex = i;
+    // Find minimum element in unsorted portion
+    for (int j = i + 1; j < n; j++) {
+        if (arr[j] < arr[minIndex]) {
+            minIndex = j;
+        }
+    }
+    // Swap minimum with first unsorted element
+    int temp = arr[minIndex];
+    arr[minIndex] = arr[i];
+    arr[i] = temp;
+}
+
+System.out.println("Sorted: " + Arrays.toString(arr));
+// Output: Sorted: [10, 13, 14, 29, 37]</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Selection sort finds the minimum element in the unsorted portion and places it at the beginning. It's called "selection" because it repeatedly selects the smallest element.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Merge Two Sorted Arrays <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Given two sorted arrays, merge them into one sorted array:</p>
+                    <ul>
+                        <li>Array 1: [1, 3, 5, 7]</li>
+                        <li>Array 2: [2, 4, 6, 8]</li>
+                    </ul>
+                    <p class="question-text">Result should be: [1, 2, 3, 4, 5, 6, 7, 8]</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr1 = {1, 3, 5, 7};
+int[] arr2 = {2, 4, 6, 8};
+int[] merged = new int[arr1.length + arr2.length];
+
+int i = 0, j = 0, k = 0;
+
+// Merge while both arrays have elements
+while (i < arr1.length && j < arr2.length) {
+    if (arr1[i] <= arr2[j]) {
+        merged[k++] = arr1[i++];
+    } else {
+        merged[k++] = arr2[j++];
+    }
+}
+
+// Copy remaining elements from arr1
+while (i < arr1.length) {
+    merged[k++] = arr1[i++];
+}
+
+// Copy remaining elements from arr2
+while (j < arr2.length) {
+    merged[k++] = arr2[j++];
+}
+
+System.out.println("Merged: " + Arrays.toString(merged));
+// Output: Merged: [1, 2, 3, 4, 5, 6, 7, 8]</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use two pointers (i for arr1, j for arr2) to compare elements. We always take the smaller element and add it to the merged array. When one array is exhausted, we copy the remaining elements from the other array. This is the merge step used in merge sort.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Sorting Algorithms</h4>
+                    <ul>
+                        <li><strong>Start simple:</strong> Begin with bubble sort to understand the concept</li>
+                        <li><strong>Visualize:</strong> Draw out the array at each step to see how elements move</li>
+                        <li><strong>Trace execution:</strong> Step through the algorithm with a small example</li>
+                        <li><strong>Compare algorithms:</strong> Understand trade-offs between different sorts</li>
+                        <li><strong>Use built-ins:</strong> In practice, use Arrays.sort() unless you need a specific algorithm</li>
+                        <li><strong>Practice implementation:</strong> Code each algorithm yourself to truly understand it</li>
+                        <li><strong>Test edge cases:</strong> Empty arrays, single element, already sorted, reverse sorted</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-searching.html" class="nav-button">← Previous: Searching Algorithms</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-recursion.html" class="nav-button next">Next: Recursion →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

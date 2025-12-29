@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about hash tables and maps - key-value data structures for fast lookups and storage.">
+    <title>Hash Tables & Maps - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 3: Data Structures</span>
+                    <span class="meta-badge">🗂️ Hash Tables & Maps</span>
+                </div>
+                <h1>Hash Tables & Maps</h1>
+                <p class="topic-intro">Hash tables and maps are powerful data structures that store data as key-value pairs. They provide fast lookups, insertions, and deletions, making them essential for efficient programming.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Hash Tables and Maps?</h3>
+                <p>Hash tables (also called hash maps or dictionaries) are data structures that store data as key-value pairs. Each key maps to a specific value, and you can quickly retrieve values by their keys. Think of it like a phone book - you look up a name (key) to find the phone number (value).</p>
+                
+                <h3>Why are Hash Tables Important?</h3>
+                <p>Hash tables enable programs to:</p>
+                <ul>
+                    <li><strong>Fast lookups:</strong> Find values by key in constant time on average</li>
+                    <li><strong>Efficient storage:</strong> Store and retrieve data quickly</li>
+                    <li><strong>Key-value relationships:</strong> Associate data with meaningful identifiers</li>
+                    <li><strong>Count frequencies:</strong> Track how many times items appear</li>
+                    <li><strong>Remove duplicates:</strong> Quickly check if items exist</li>
+                </ul>
+
+                <h3>Where are Hash Tables Used in Real Life?</h3>
+                <p>Hash tables are everywhere in programming:</p>
+                <ul>
+                    <li><strong>Databases:</strong> Indexing records for fast retrieval</li>
+                    <li><strong>Caching:</strong> Storing frequently accessed data (browser cache, DNS cache)</li>
+                    <li><strong>User sessions:</strong> Storing session data by user ID</li>
+                    <li><strong>Configuration:</strong> Storing settings as key-value pairs</li>
+                    <li><strong>Counting:</strong> Frequency counting, word counting, character counting</li>
+                    <li><strong>Lookup tables:</strong> Converting codes to names, IDs to objects</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>How Hash Tables Work</h3>
+                <p>A hash table uses a hash function to convert a key into an index where the value is stored:</p>
+                <ol>
+                    <li>You provide a key (e.g., "name")</li>
+                    <li>The hash function converts the key to an index</li>
+                    <li>The value is stored at that index</li>
+                    <li>When you look up the key, the same hash function finds the value quickly</li>
+                </ol>
+
+                <h3>Hash Table Operations</h3>
+                <div class="code-block">
+                    <span class="code-label">Common Operations:</span>
+                    <pre><code>put(key, value)    → Store key-value pair
+get(key)          → Retrieve value by key
+containsKey(key)  → Check if key exists
+remove(key)       → Remove key-value pair
+size()            → Get number of entries
+isEmpty()         → Check if empty</code></pre>
+                </div>
+
+                <h3>Hash Table Visualization</h3>
+                <div class="code-block">
+                    <span class="code-label">Example:</span>
+                    <pre><code>put("name", "Alice")     → {"name": "Alice"}
+put("age", 25)           → {"name": "Alice", "age": 25}
+put("city", "NYC")        → {"name": "Alice", "age": 25, "city": "NYC"}
+get("name")               → Returns "Alice"
+containsKey("age")        → Returns true
+remove("city")            → {"name": "Alice", "age": 25}</code></pre>
+                </div>
+
+                <h3>Key Characteristics</h3>
+                <ul>
+                    <li><strong>Keys are unique:</strong> Each key maps to exactly one value</li>
+                    <li><strong>Fast access:</strong> Average O(1) time for get, put, remove operations</li>
+                    <li><strong>No order guarantee:</strong> Keys may not be stored in insertion order</li>
+                    <li><strong>Hash collisions:</strong> Different keys might hash to same index (handled internally)</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of a hash table like:</p>
+                <ul>
+                    <li><strong>Dictionary:</strong> Look up a word (key) to find its definition (value)</li>
+                    <li><strong>Phone book:</strong> Look up a name (key) to find phone number (value)</li>
+                    <li><strong>Locker system:</strong> Use a locker number (key) to access your belongings (value)</li>
+                    <li><strong>Student records:</strong> Use student ID (key) to find student info (value)</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Hash Tables</h3>
+                <p>Use hash tables when you need:</p>
+                <ul>
+                    <li>Fast lookups by key</li>
+                    <li>To count frequencies of items</li>
+                    <li>To check if items exist (membership testing)</li>
+                    <li>To store key-value relationships</li>
+                    <li>To remove duplicates</li>
+                    <li>To cache computed results</li>
+                </ul>
+
+                <h3>Common Patterns</h3>
+                <ul>
+                    <li><strong>Frequency counting:</strong> Count how many times each item appears</li>
+                    <li><strong>Two-sum problem:</strong> Store seen numbers to find pairs</li>
+                    <li><strong>Grouping:</strong> Group items by a common property</li>
+                    <li><strong>Caching:</strong> Store computed results to avoid recalculation</li>
+                    <li><strong>Index mapping:</strong> Map IDs or codes to objects</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Null keys/values:</strong> Some implementations don't allow null → Check documentation!</li>
+                    <li><strong>Assuming order:</strong> Hash tables don't guarantee order → Use LinkedHashMap if order matters!</li>
+                    <li><strong>Key not found:</strong> Accessing non-existent key → Check containsKey() or handle null!</li>
+                    <li><strong>Using wrong key:</strong> Keys must be exact matches → Be careful with case sensitivity!</li>
+                    <li><strong>Overusing:</strong> Arrays might be better for sequential access → Choose the right structure!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use descriptive key names that clearly indicate what they represent</li>
+                    <li>Check if key exists before accessing (or handle null/exception)</li>
+                    <li>Use hash tables for fast lookups, not for maintaining order</li>
+                    <li>Consider thread safety if using in multi-threaded environments</li>
+                    <li>Be mindful of hash collisions in performance-critical code</li>
+                    <li>Use appropriate initial capacity if you know the size beforehand</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Basic Hash Table Operations</h3>
+                <p>Store and retrieve student information:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.HashMap;
+
+HashMap&lt;String, String&gt; studentInfo = new HashMap&lt;&gt;();
+
+// Store information
+studentInfo.put("name", "Alice");
+studentInfo.put("major", "Computer Science");
+studentInfo.put("year", "Junior");
+
+// Retrieve information
+String name = studentInfo.get("name");
+System.out.println("Name: " + name);  // Output: Name: Alice
+
+// Check if key exists
+if (studentInfo.containsKey("major")) {
+    System.out.println("Major: " + studentInfo.get("major"));
+}
+
+// Get all keys
+System.out.println("Keys: " + studentInfo.keySet());</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We create a HashMap to store student information. Each piece of information has a key (like "name") and a value (like "Alice"). We can quickly retrieve values using their keys.</p>
+
+                <h3>Example 2: Counting Word Frequencies</h3>
+                <p>Count how many times each word appears in text:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.HashMap;
+
+String text = "hello world hello java world";
+String[] words = text.split(" ");
+
+HashMap&lt;String, Integer&gt; wordCount = new HashMap&lt;&gt;();
+
+// Count word frequencies
+for (String word : words) {
+    if (wordCount.containsKey(word)) {
+        // Word exists, increment count
+        wordCount.put(word, wordCount.get(word) + 1);
+    } else {
+        // First occurrence
+        wordCount.put(word, 1);
+    }
+}
+
+// Display results
+for (String word : wordCount.keySet()) {
+    System.out.println(word + ": " + wordCount.get(word));
+}
+
+// Output:
+// hello: 2
+// world: 2
+// java: 1</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use a hash table to count word frequencies. For each word, we check if it's already in the map. If yes, we increment its count. If no, we add it with count 1. This is a common pattern for frequency counting.</p>
+
+                <h3>Example 3: Finding Duplicates</h3>
+                <p>Find duplicate numbers in an array:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.HashMap;
+import java.util.ArrayList;
+
+int[] numbers = {1, 2, 3, 2, 4, 3, 5};
+HashMap&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+ArrayList&lt;Integer&gt; duplicates = new ArrayList&lt;&gt;();
+
+for (int num : numbers) {
+    if (seen.containsKey(num)) {
+        // Found duplicate
+        if (seen.get(num) == 1) {  // Only add once
+            duplicates.add(num);
+        }
+        seen.put(num, seen.get(num) + 1);
+    } else {
+        seen.put(num, 1);
+    }
+}
+
+System.out.println("Duplicates: " + duplicates);
+// Output: Duplicates: [2, 3]</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use a hash table to track which numbers we've seen. When we encounter a number that's already in the map, we know it's a duplicate. We only add it to the duplicates list once to avoid duplicates in our result.</p>
+
+                <h3>Example 4: Two-Sum Problem</h3>
+                <p>Find two numbers that add up to a target:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.HashMap;
+
+int[] numbers = {2, 7, 11, 15};
+int target = 9;
+HashMap&lt;Integer, Integer&gt; map = new HashMap&lt;&gt;();
+
+for (int i = 0; i < numbers.length; i++) {
+    int complement = target - numbers[i];
+    
+    if (map.containsKey(complement)) {
+        // Found pair
+        System.out.println("Indices: " + map.get(complement) + ", " + i);
+        System.out.println("Values: " + complement + ", " + numbers[i]);
+        break;
+    }
+    
+    // Store current number and its index
+    map.put(numbers[i], i);
+}
+
+// Output: Indices: 0, 1
+//         Values: 2, 7</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> For each number, we calculate what number we need (complement) to reach the target. We check if we've seen that complement before. If yes, we found a pair. This approach is much faster than checking all pairs (O(n) vs O(n²)).</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Basic Hash Table Operations <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create a hash table to store phone book entries:</p>
+                    <ul>
+                        <li>Add: "Alice" → "555-0101"</li>
+                        <li>Add: "Bob" → "555-0102"</li>
+                        <li>Add: "Charlie" → "555-0103"</li>
+                        <li>Look up Alice's number</li>
+                        <li>Check if "David" exists</li>
+                        <li>Remove Bob's entry</li>
+                    </ul>
+                    <p class="question-text">Display the results of each operation.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.HashMap;
+
+HashMap&lt;String, String&gt; phoneBook = new HashMap&lt;&gt;();
+
+// Add entries
+phoneBook.put("Alice", "555-0101");
+phoneBook.put("Bob", "555-0102");
+phoneBook.put("Charlie", "555-0103");
+
+// Look up Alice
+String aliceNumber = phoneBook.get("Alice");
+System.out.println("Alice's number: " + aliceNumber);
+
+// Check if David exists
+boolean hasDavid = phoneBook.containsKey("David");
+System.out.println("David exists: " + hasDavid);
+
+// Remove Bob
+phoneBook.remove("Bob");
+System.out.println("Bob removed. Remaining entries: " + phoneBook.size());</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use put() to add entries, get() to retrieve values, containsKey() to check existence, and remove() to delete entries. Hash tables make these operations very fast.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Character Frequency Counter <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Write a program that counts the frequency of each character in the string "programming". Display each character and how many times it appears.</p>
+                    <p class="question-text">Hint: Use a hash table where the key is the character and the value is the count.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.HashMap;
+
+String text = "programming";
+HashMap&lt;Character, Integer&gt; charCount = new HashMap&lt;&gt;();
+
+// Count character frequencies
+for (char c : text.toCharArray()) {
+    if (charCount.containsKey(c)) {
+        charCount.put(c, charCount.get(c) + 1);
+    } else {
+        charCount.put(c, 1);
+    }
+}
+
+// Display results
+for (char c : charCount.keySet()) {
+    System.out.println(c + ": " + charCount.get(c));
+}
+
+// Output (order may vary):
+// p: 1
+// r: 2
+// o: 1
+// g: 2
+// a: 1
+// m: 2
+// i: 1
+// n: 1</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We iterate through each character in the string. For each character, we check if it's already in our hash table. If yes, we increment its count. If no, we add it with count 1. This pattern is very common for frequency counting problems.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: First Non-Repeating Character <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Given a string, find the first character that appears only once (non-repeating).</p>
+                    <p class="question-text">Example: "aabbccde" → first non-repeating is 'd'</p>
+                    <p class="question-text">Hint: First count all character frequencies, then iterate through the string again to find the first character with count 1.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.HashMap;
+
+String s = "aabbccde";
+HashMap&lt;Character, Integer&gt; charCount = new HashMap&lt;&gt;();
+
+// Count all character frequencies
+for (char c : s.toCharArray()) {
+    charCount.put(c, charCount.getOrDefault(c, 0) + 1);
+}
+
+// Find first character with count 1
+char firstNonRepeating = '\0';
+for (char c : s.toCharArray()) {
+    if (charCount.get(c) == 1) {
+        firstNonRepeating = c;
+        break;  // Found it, stop searching
+    }
+}
+
+if (firstNonRepeating != '\0') {
+    System.out.println("First non-repeating: " + firstNonRepeating);
+} else {
+    System.out.println("No non-repeating character found");
+}
+
+// Output: First non-repeating: d</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a two-pass approach. First pass: count all character frequencies and store in hash table. Second pass: iterate through the string again in order, and find the first character whose count is 1. We use getOrDefault() as a cleaner way to handle the counting. The break statement stops as soon as we find the first non-repeating character.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Hash Tables</h4>
+                    <ul>
+                        <li><strong>Think key-value:</strong> Always think in terms of key-value pairs</li>
+                        <li><strong>Fast lookups:</strong> Hash tables excel at finding values by key quickly</li>
+                        <li><strong>Frequency counting:</strong> Very common pattern - count occurrences of items</li>
+                        <li><strong>Check before access:</strong> Always check if key exists or handle null when getting values</li>
+                        <li><strong>No order guarantee:</strong> Don't assume keys are stored in any particular order</li>
+                        <li><strong>Unique keys:</strong> Each key maps to exactly one value - adding same key overwrites</li>
+                        <li><strong>Practice patterns:</strong> Two-sum, frequency counting, grouping are common patterns</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-stacks-queues.html" class="nav-button">← Previous: Stacks & Queues</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-searching.html" class="nav-button next">Next: Searching Algorithms →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

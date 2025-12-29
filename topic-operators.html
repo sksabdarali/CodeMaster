@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about operators and expressions - performing calculations and comparisons in programming.">
+    <title>Operators & Expressions - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 1: Programming Foundations</span>
+                    <span class="meta-badge">➕ Operators & Expressions</span>
+                </div>
+                <h1>Operators & Expressions</h1>
+                <p class="topic-intro">Operators are symbols that perform operations on values. They allow you to perform calculations, make comparisons, and combine values to create expressions.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Operators?</h3>
+                <p>Operators are special symbols that tell the computer to perform specific operations. Just like mathematical symbols (+, -, ×, ÷), programming operators perform calculations and comparisons. For example, the <code>+</code> operator adds two numbers together.</p>
+                
+                <h3>Why are Operators Important?</h3>
+                <p>Operators allow programs to:</p>
+                <ul>
+                    <li><strong>Perform calculations:</strong> Add, subtract, multiply, and divide numbers</li>
+                    <li><strong>Make comparisons:</strong> Check if values are equal, greater than, or less than each other</li>
+                    <li><strong>Combine values:</strong> Join strings, combine boolean values, and manipulate data</li>
+                    <li><strong>Control program flow:</strong> Make decisions based on comparisons</li>
+                </ul>
+
+                <h3>Where are Operators Used in Real Life?</h3>
+                <p>Operators are everywhere in programming! When you:</p>
+                <ul>
+                    <li>Calculate a total price → use arithmetic operators (+, -, ×, ÷)</li>
+                    <li>Check if a user is logged in → use comparison operators (==, !=)</li>
+                    <li>Validate a password length → use comparison operators (>, <, >=)</li>
+                    <li>Combine first and last name → use string concatenation operator (+)</li>
+                    <li>Check multiple conditions → use logical operators (&&, ||, !)</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Operators</h3>
+                <p>Programming languages have several categories of operators:</p>
+                
+                <h3>1. Arithmetic Operators</h3>
+                <p>Perform mathematical calculations:</p>
+                <div class="code-block">
+                    <span class="code-label">Arithmetic Operators:</span>
+                    <pre><code>+   Addition:        5 + 3 = 8
+-   Subtraction:     10 - 4 = 6
+*   Multiplication:  3 * 4 = 12
+/   Division:        15 / 3 = 5
+%   Modulus:         17 % 5 = 2  (remainder after division)</code></pre>
+                </div>
+
+                <h3>2. Comparison Operators</h3>
+                <p>Compare two values and return true or false:</p>
+                <div class="code-block">
+                    <span class="code-label">Comparison Operators:</span>
+                    <pre><code>==  Equal to:           5 == 5 → true
+!=  Not equal to:       5 != 3 → true
+>   Greater than:       10 > 5 → true
+<   Less than:          3 < 7 → true
+>=  Greater or equal:   5 >= 5 → true
+<=  Less or equal:      4 <= 6 → true</code></pre>
+                </div>
+
+                <h3>3. Logical Operators</h3>
+                <p>Combine boolean values (true/false):</p>
+                <div class="code-block">
+                    <span class="code-label">Logical Operators:</span>
+                    <pre><code>&&  AND:   true && true → true
+||  OR:    true || false → true
+!   NOT:   !true → false</code></pre>
+                </div>
+
+                <h3>4. Assignment Operators</h3>
+                <p>Assign values to variables:</p>
+                <div class="code-block">
+                    <span class="code-label">Assignment Operators:</span>
+                    <pre><code>=   Assign:        x = 5
++=  Add and assign: x += 3  (same as x = x + 3)
+-=  Subtract:       x -= 2  (same as x = x - 2)
+*=  Multiply:       x *= 4  (same as x = x * 4)
+/=  Divide:         x /= 2  (same as x = x / 2)</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of operators like tools in a toolbox:</p>
+                <ul>
+                    <li><strong>Arithmetic operators</strong> = Calculator buttons (add, subtract, etc.)</li>
+                    <li><strong>Comparison operators</strong> = A scale (is this heavier than that?)</li>
+                    <li><strong>Logical operators</strong> = Decision rules ("AND" = both must be true, "OR" = either can be true)</li>
+                    <li><strong>Assignment operators</strong> = Writing a value into a labeled box</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think About Operators</h3>
+                <p>When solving problems with operators:</p>
+                <ol>
+                    <li><strong>Identify the operation needed:</strong> What calculation or comparison do you need?</li>
+                    <li><strong>Choose the right operator:</strong> Use the appropriate operator for your task</li>
+                    <li><strong>Understand operator precedence:</strong> Know which operations happen first (multiplication before addition)</li>
+                    <li><strong>Use parentheses:</strong> Group operations to control the order of evaluation</li>
+                </ol>
+
+                <h3>Operator Precedence</h3>
+                <p>Operators are evaluated in a specific order (like in math):</p>
+                <div class="code-block">
+                    <span class="code-label">Order of Operations:</span>
+                    <pre><code>1. Parentheses:     ( )  (highest priority)
+2. Multiplication:   * / %
+3. Addition:         + -
+4. Comparison:       < > <= >=
+5. Equality:         == !=
+6. Logical AND:      &&
+7. Logical OR:       ||</code></pre>
+                </div>
+                <p><strong>Example:</strong> <code>5 + 3 * 2</code> = 11 (not 16), because multiplication happens first.</p>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Confusing = and ==:</strong> <code>=</code> assigns, <code>==</code> compares → Use == for comparisons!</li>
+                    <li><strong>Integer division:</strong> <code>5 / 2</code> might give 2 instead of 2.5 → Use floats for decimals!</li>
+                    <li><strong>Operator precedence:</strong> Forgetting order of operations → Use parentheses!</li>
+                    <li><strong>String vs number:</strong> <code>"5" + "3"</code> = "53" not 8 → Understand data types!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use parentheses to make expressions clear, even when not strictly necessary</li>
+                    <li>Use comparison operators (==, !=) for comparisons, not assignment (=)</li>
+                    <li>Be careful with floating-point comparisons (use tolerance for equality checks)</li>
+                    <li>Understand the difference between logical AND (&&) and bitwise AND (&)</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Basic Arithmetic</h3>
+                <p>Calculate the total cost of items with tax:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Store values
+double itemPrice = 29.99;
+int quantity = 3;
+double taxRate = 0.08;  // 8% tax
+
+// Calculate subtotal, tax, and total
+double subtotal = itemPrice * quantity;
+double tax = subtotal * taxRate;
+double total = subtotal + tax;
+
+// Display results
+System.out.println("Subtotal: $" + subtotal);
+System.out.println("Tax: $" + tax);
+System.out.println("Total: $" + total);</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use multiplication (*) to calculate subtotal and tax, then addition (+) to get the total. Notice how we combine multiple operations in expressions.</p>
+
+                <h3>Example 2: Comparison Operators</h3>
+                <p>Check if a student passed an exam:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int score = 85;
+int passingScore = 60;
+
+// Check various conditions
+boolean isPassing = score >= passingScore;
+boolean isPerfect = score == 100;
+boolean isFailing = score < passingScore;
+
+System.out.println("Passing: " + isPassing);    // true
+System.out.println("Perfect: " + isPerfect);     // false
+System.out.println("Failing: " + isFailing);     // false</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Comparison operators return boolean values (true or false). We use >= to check if score is greater than or equal to the passing score.</p>
+
+                <h3>Example 3: Logical Operators</h3>
+                <p>Check if a user can access a feature:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>boolean isLoggedIn = true;
+boolean hasPermission = true;
+boolean isPremium = false;
+
+// Check multiple conditions
+boolean canAccess = isLoggedIn && hasPermission;
+boolean canUpgrade = !isPremium;  // NOT operator
+boolean canView = isLoggedIn || isPremium;  // OR operator
+
+System.out.println("Can Access: " + canAccess);    // true
+System.out.println("Can Upgrade: " + canUpgrade);  // true
+System.out.println("Can View: " + canView);        // true</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Logical operators combine boolean values. AND (&&) requires both to be true, OR (||) requires at least one to be true, and NOT (!) flips the value.</p>
+
+                <h3>Example 4: Assignment Operators</h3>
+                <p>Update a counter and calculate running totals:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int count = 10;
+int total = 100;
+
+// Using assignment operators
+count += 5;   // count = count + 5 → count is now 15
+total -= 20;  // total = total - 20 → total is now 80
+count *= 2;   // count = count * 2 → count is now 30
+total /= 4;   // total = total / 4 → total is now 20
+
+System.out.println("Count: " + count);  // 30
+System.out.println("Total: " + total);  // 20</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Assignment operators provide a shorthand way to modify variables. They combine an operation with assignment, making code more concise.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Basic Calculations <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Calculate the area and perimeter of a rectangle:</p>
+                    <ul>
+                        <li>Length: 12.5</li>
+                        <li>Width: 8.0</li>
+                    </ul>
+                    <p class="question-text">Use arithmetic operators to calculate and display the area (length × width) and perimeter (2 × length + 2 × width).</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>double length = 12.5;
+double width = 8.0;
+
+// Calculate area and perimeter
+double area = length * width;
+double perimeter = 2 * length + 2 * width;
+
+// Display results
+System.out.println("Area: " + area);
+System.out.println("Perimeter: " + perimeter);
+
+// Output:
+// Area: 100.0
+// Perimeter: 41.0</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use multiplication (*) for area and a combination of multiplication and addition for perimeter. Notice how we can use multiple operators in a single expression.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Comparison and Logic <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create a program that checks if a person is eligible for a discount:</p>
+                    <ul>
+                        <li>Age: 25</li>
+                        <li>Is student: true</li>
+                        <li>Has membership: false</li>
+                    </ul>
+                    <p class="question-text">A person gets a discount if they are either a student OR have a membership, AND are at least 18 years old. Determine if this person qualifies.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int age = 25;
+boolean isStudent = true;
+boolean hasMembership = false;
+
+// Check eligibility
+boolean isOldEnough = age >= 18;
+boolean hasDiscountQualification = isStudent || hasMembership;
+boolean isEligible = isOldEnough && hasDiscountQualification;
+
+// Display result
+System.out.println("Eligible for discount: " + isEligible);
+
+// Output: Eligible for discount: true</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use comparison (>=) to check age, logical OR (||) to check if they're a student OR have membership, and logical AND (&&) to ensure both conditions are met. Breaking it into steps makes the logic clearer.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Complex Expression <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Calculate the final grade for a student using weighted averages:</p>
+                    <ul>
+                        <li>Quiz average: 85</li>
+                        <li>Midterm score: 92</li>
+                        <li>Final exam: 88</li>
+                    </ul>
+                    <p class="question-text">Weights: Quizzes (30%), Midterm (30%), Final (40%)</p>
+                    <p class="question-text">Also determine if the student passed (final grade >= 70) and if they got an A (final grade >= 90).</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>double quizAverage = 85.0;
+double midtermScore = 92.0;
+double finalExam = 88.0;
+
+// Calculate weighted final grade
+double quizWeight = 0.30;
+double midtermWeight = 0.30;
+double finalWeight = 0.40;
+
+double finalGrade = (quizAverage * quizWeight) + 
+                   (midtermScore * midtermWeight) + 
+                   (finalExam * finalWeight);
+
+// Check conditions
+boolean passed = finalGrade >= 70;
+boolean gotA = finalGrade >= 90;
+
+// Display results
+System.out.println("Final Grade: " + finalGrade);
+System.out.println("Passed: " + passed);
+System.out.println("Got A: " + gotA);
+
+// Output:
+// Final Grade: 88.3
+// Passed: true
+// Got A: false</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use multiplication to apply weights, addition to sum the weighted scores, and comparison operators to check if conditions are met. Parentheses ensure the multiplications happen before the additions, though the order would be the same due to operator precedence.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Operators</h4>
+                    <ul>
+                        <li><strong>Start with arithmetic:</strong> Master basic math operations before moving to comparisons and logic</li>
+                        <li><strong>Remember = vs ==:</strong> = assigns, == compares - this is a very common mistake!</li>
+                        <li><strong>Use parentheses:</strong> When in doubt, use parentheses to make your intent clear</li>
+                        <li><strong>Practice with booleans:</strong> Understanding true/false logic is crucial for programming</li>
+                        <li><strong>Test edge cases:</strong> Try operators with different values (zero, negative, very large numbers)</li>
+                        <li><strong>Operator precedence:</strong> Learn the order of operations to avoid unexpected results</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-variables.html" class="nav-button">← Previous: Variables & Data Types</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-input-output.html" class="nav-button next">Next: Input & Output →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

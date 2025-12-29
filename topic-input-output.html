@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about input and output - interacting with users and displaying results in programs.">
+    <title>Input & Output - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 1: Programming Foundations</span>
+                    <span class="meta-badge">💬 Input & Output</span>
+                </div>
+                <h1>Input & Output</h1>
+                <p class="topic-intro">Input and Output (I/O) allow programs to interact with users. Input lets programs receive data from users, while output displays information back to users.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Input & Output?</h3>
+                <p>Input is data that a program receives from the user or external sources (like keyboard, files, or network). Output is information that the program displays or sends (like text on screen, files, or network messages). Together, they enable programs to be interactive and useful.</p>
+                
+                <h3>Why is Input & Output Important?</h3>
+                <p>I/O allows programs to:</p>
+                <ul>
+                    <li><strong>Be interactive:</strong> Respond to user actions and requests</li>
+                    <li><strong>Display results:</strong> Show calculations, messages, and data to users</li>
+                    <li><strong>Receive data:</strong> Get information from users or external sources</li>
+                    <li><strong>Be useful:</strong> Without I/O, programs would be isolated and unable to communicate</li>
+                </ul>
+
+                <h3>Where is I/O Used in Real Life?</h3>
+                <p>Every interactive program uses I/O! When you:</p>
+                <ul>
+                    <li>Enter your username and password → Input</li>
+                    <li>See a welcome message → Output</li>
+                    <li>Fill out a form → Input</li>
+                    <li>See search results → Output</li>
+                    <li>Type a message in chat → Input</li>
+                    <li>Read messages from others → Output</li>
+                    <li>Upload a photo → Input</li>
+                    <li>View your photo gallery → Output</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Understanding Output</h3>
+                <p>Output is how programs display information. The most common form is printing text to the console (terminal/command prompt).</p>
+                
+                <div class="code-block">
+                    <span class="code-label">Basic Output in Java:</span>
+                    <pre><code>// Print a simple message
+System.out.println("Hello, World!");
+
+// Print multiple lines
+System.out.println("Line 1");
+System.out.println("Line 2");
+
+// Print without newline
+System.out.print("Hello");
+System.out.print(" World");
+// Output: Hello World (on same line)</code></pre>
+                </div>
+
+                <h3>Understanding Input</h3>
+                <p>Input allows programs to read data from users. This typically involves:</p>
+                <ol>
+                    <li>Prompting the user (output a message asking for input)</li>
+                    <li>Reading the user's response (input)</li>
+                    <li>Processing the input (using it in your program)</li>
+                </ol>
+
+                <div class="code-block">
+                    <span class="code-label">Basic Input in Java:</span>
+                    <pre><code>import java.util.Scanner;
+
+// Create a Scanner to read input
+Scanner scanner = new Scanner(System.in);
+
+// Read different types of input
+System.out.print("Enter your name: ");
+String name = scanner.nextLine();
+
+System.out.print("Enter your age: ");
+int age = scanner.nextInt();
+
+System.out.print("Enter your height: ");
+double height = scanner.nextDouble();
+
+// Use the input
+System.out.println("Hello, " + name + "!");
+System.out.println("You are " + age + " years old.");
+
+// Close the scanner when done
+scanner.close();</code></pre>
+                </div>
+
+                <h3>Common Input Methods</h3>
+                <p>Different methods read different types of data:</p>
+                <div class="code-block">
+                    <span class="code-label">Scanner Methods:</span>
+                    <pre><code>nextLine()    → Reads entire line as String
+nextInt()     → Reads next integer
+nextDouble()  → Reads next decimal number
+nextBoolean() → Reads true/false
+next()        → Reads single word (until space)</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of I/O like a conversation:</p>
+                <ul>
+                    <li><strong>Output</strong> = You speaking (the program tells the user something)</li>
+                    <li><strong>Input</strong> = You listening (the program receives information from the user)</li>
+                    <li><strong>Prompt</strong> = Asking a question (output that requests input)</li>
+                    <li><strong>Response</strong> = The answer (input that the user provides)</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think About I/O</h3>
+                <p>When working with input and output:</p>
+                <ol>
+                    <li><strong>Plan your output:</strong> What information should the user see?</li>
+                    <li><strong>Identify needed input:</strong> What data do you need from the user?</li>
+                    <li><strong>Create clear prompts:</strong> Ask questions that are easy to understand</li>
+                    <li><strong>Validate input:</strong> Check that input is in the expected format</li>
+                    <li><strong>Format output nicely:</strong> Make results readable and user-friendly</li>
+                </ol>
+
+                <h3>Best Practices for Output</h3>
+                <ul>
+                    <li>Use clear, descriptive messages</li>
+                    <li>Format numbers nicely (e.g., currency with $, decimals with 2 places)</li>
+                    <li>Use println() for separate lines, print() for same line</li>
+                    <li>Add spacing and labels to make output readable</li>
+                    <li>Provide feedback after operations complete</li>
+                </ul>
+
+                <h3>Best Practices for Input</h3>
+                <ul>
+                    <li>Always prompt the user before reading input</li>
+                    <li>Use descriptive prompts that explain what's expected</li>
+                    <li>Handle errors gracefully (what if user enters wrong type?)</li>
+                    <li>Validate input ranges (e.g., age should be positive)</li>
+                    <li>Close Scanner when done to free resources</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Forgetting to import Scanner:</strong> Need <code>import java.util.Scanner;</code></li>
+                    <li><strong>Mixing nextLine() and nextInt():</strong> nextInt() leaves newline, causing issues</li>
+                    <li><strong>Not closing Scanner:</strong> Can cause resource leaks</li>
+                    <li><strong>Unclear prompts:</strong> User doesn't know what to enter</li>
+                    <li><strong>No error handling:</strong> Program crashes on invalid input</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Simple Greeting Program</h3>
+                <p>Create a program that greets the user by name:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.Scanner;
+
+public class Greeting {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Get input
+        System.out.print("What's your name? ");
+        String name = scanner.nextLine();
+        
+        // Display output
+        System.out.println("Hello, " + name + "! Nice to meet you!");
+        System.out.println("Welcome to CodeMaster!");
+        
+        scanner.close();
+    }
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We prompt the user for their name, read it using <code>nextLine()</code>, then use it in a personalized greeting message. The program combines input and output to create an interactive experience.</p>
+
+                <h3>Example 2: Calculator Program</h3>
+                <p>Create a simple calculator that takes two numbers and performs operations:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.Scanner;
+
+public class Calculator {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Get first number
+        System.out.print("Enter first number: ");
+        double num1 = scanner.nextDouble();
+        
+        // Get second number
+        System.out.print("Enter second number: ");
+        double num2 = scanner.nextDouble();
+        
+        // Perform calculations
+        double sum = num1 + num2;
+        double difference = num1 - num2;
+        double product = num1 * num2;
+        double quotient = num1 / num2;
+        
+        // Display results
+        System.out.println("\nResults:");
+        System.out.println("Sum: " + sum);
+        System.out.println("Difference: " + difference);
+        System.out.println("Product: " + product);
+        System.out.println("Quotient: " + quotient);
+        
+        scanner.close();
+    }
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We read two numbers from the user, perform multiple calculations, and display all results in a formatted way. Notice how we use <code>\n</code> to add a blank line for better formatting.</p>
+
+                <h3>Example 3: User Information Form</h3>
+                <p>Collect and display user information:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>import java.util.Scanner;
+
+public class UserInfo {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Collect information
+        System.out.println("=== User Information Form ===");
+        System.out.print("First Name: ");
+        String firstName = scanner.nextLine();
+        
+        System.out.print("Last Name: ");
+        String lastName = scanner.nextLine();
+        
+        System.out.print("Age: ");
+        int age = scanner.nextInt();
+        scanner.nextLine(); // Consume the newline
+        
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
+        
+        // Display summary
+        System.out.println("\n=== Summary ===");
+        System.out.println("Name: " + firstName + " " + lastName);
+        System.out.println("Age: " + age);
+        System.out.println("Email: " + email);
+        
+        scanner.close();
+    }
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We collect multiple pieces of information using different input methods. Notice the <code>scanner.nextLine()</code> after <code>nextInt()</code> - this consumes the leftover newline character to prevent issues with the next input.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Simple Input/Output <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create a program that:</p>
+                    <ul>
+                        <li>Asks the user for their favorite color</li>
+                        <li>Asks the user for their favorite number</li>
+                        <li>Displays a message like: "Your favorite color is [color] and your favorite number is [number]!"</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.Scanner;
+
+public class Favorites {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Get favorite color
+        System.out.print("What's your favorite color? ");
+        String color = scanner.nextLine();
+        
+        // Get favorite number
+        System.out.print("What's your favorite number? ");
+        int number = scanner.nextInt();
+        
+        // Display result
+        System.out.println("Your favorite color is " + color + 
+                         " and your favorite number is " + number + "!");
+        
+        scanner.close();
+    }
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use <code>nextLine()</code> for the color (string) and <code>nextInt()</code> for the number (integer). Then we combine them in a formatted output message using string concatenation.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Temperature Converter <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create a program that:</p>
+                    <ul>
+                        <li>Asks the user for a temperature in Fahrenheit</li>
+                        <li>Converts it to Celsius using the formula: C = (F - 32) × 5/9</li>
+                        <li>Displays both temperatures with clear labels</li>
+                        <li>Formats the Celsius temperature to 2 decimal places</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.Scanner;
+
+public class TemperatureConverter {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Get temperature in Fahrenheit
+        System.out.print("Enter temperature in Fahrenheit: ");
+        double fahrenheit = scanner.nextDouble();
+        
+        // Convert to Celsius
+        double celsius = (fahrenheit - 32) * 5.0 / 9.0;
+        
+        // Display results
+        System.out.println("\nTemperature Conversion:");
+        System.out.println("Fahrenheit: " + fahrenheit + "°F");
+        System.out.printf("Celsius: %.2f°C\n", celsius);
+        
+        scanner.close();
+    }
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We read a decimal number using <code>nextDouble()</code>, perform the conversion calculation, and display both values. We use <code>printf()</code> with <code>%.2f</code> to format the Celsius temperature to exactly 2 decimal places for better readability.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Shopping Cart Calculator <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Create a program that calculates the total cost of a shopping cart:</p>
+                    <ul>
+                        <li>Ask for the item name</li>
+                        <li>Ask for the price per item</li>
+                        <li>Ask for the quantity</li>
+                        <li>Calculate subtotal (price × quantity)</li>
+                        <li>Calculate tax (8% of subtotal)</li>
+                        <li>Calculate total (subtotal + tax)</li>
+                        <li>Display a formatted receipt with all information</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>import java.util.Scanner;
+
+public class ShoppingCart {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        // Get item information
+        System.out.println("=== Shopping Cart ===");
+        System.out.print("Item name: ");
+        String itemName = scanner.nextLine();
+        
+        System.out.print("Price per item: $");
+        double price = scanner.nextDouble();
+        
+        System.out.print("Quantity: ");
+        int quantity = scanner.nextInt();
+        
+        // Calculate costs
+        double subtotal = price * quantity;
+        double taxRate = 0.08;  // 8% tax
+        double tax = subtotal * taxRate;
+        double total = subtotal + tax;
+        
+        // Display receipt
+        System.out.println("\n=== Receipt ===");
+        System.out.println("Item: " + itemName);
+        System.out.println("Price: $" + price);
+        System.out.println("Quantity: " + quantity);
+        System.out.println("-------------------");
+        System.out.printf("Subtotal: $%.2f\n", subtotal);
+        System.out.printf("Tax (8%%): $%.2f\n", tax);
+        System.out.println("-------------------");
+        System.out.printf("Total: $%.2f\n", total);
+        
+        scanner.close();
+    }
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We collect string and numeric input, perform multiple calculations (subtotal, tax, total), and display a nicely formatted receipt. We use <code>printf()</code> to format currency values to 2 decimal places, and include separators to make the receipt look professional. Notice we use <code>%%</code> to print a literal % sign.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Input & Output</h4>
+                    <ul>
+                        <li><strong>Always prompt first:</strong> Never read input without telling the user what you need</li>
+                        <li><strong>Import Scanner:</strong> Don't forget <code>import java.util.Scanner;</code> at the top</li>
+                        <li><strong>Close your Scanner:</strong> Always call <code>scanner.close()</code> when done</li>
+                        <li><strong>Handle newlines:</strong> After <code>nextInt()</code> or <code>nextDouble()</code>, use <code>nextLine()</code> to consume the leftover newline</li>
+                        <li><strong>Format output nicely:</strong> Use spacing, labels, and formatting to make output readable</li>
+                        <li><strong>Test with different inputs:</strong> Try valid, invalid, and edge case inputs</li>
+                        <li><strong>Use printf for formatting:</strong> Learn <code>printf()</code> for better number formatting</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-operators.html" class="nav-button">← Previous: Operators & Expressions</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

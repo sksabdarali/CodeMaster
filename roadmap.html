@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+ <!-- python -m http.server 8000-->
+ <!-- npx http-server -p 8000 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete coding learning roadmap from beginner to advanced level. Structured curriculum with topics, examples, and practice questions.">
+    <title>Learning Roadmap - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link">
+                    <h1 class="logo">📚 CodeMaster</h1>
+                </a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html" class="active">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="roadmap-main">
+        <div class="container">
+            <div class="roadmap-header">
+                <h1>Complete Learning Roadmap</h1>
+                <p>Follow this structured path from absolute beginner to advanced programmer</p>
+            </div>
+
+            <!-- Level 1: Programming Foundations -->
+            <section class="level-section" id="level-1">
+                <div class="level-header">
+                    <div class="level-badge">Level 1</div>
+                    <h2>Programming Foundations</h2>
+                    <p class="level-description">Learn the fundamental building blocks of programming</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-variables.html" class="topic-card">
+                        <div class="topic-icon">📦</div>
+                        <h3>Variables & Data Types</h3>
+                        <p>Understanding how to store and manipulate data</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-operators.html" class="topic-card">
+                        <div class="topic-icon">➕</div>
+                        <h3>Operators & Expressions</h3>
+                        <p>Performing calculations and comparisons</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-input-output.html" class="topic-card">
+                        <div class="topic-icon">💬</div>
+                        <h3>Input & Output</h3>
+                        <p>Interacting with users and displaying results</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 2: Control Flow & Logic -->
+            <section class="level-section" id="level-2">
+                <div class="level-header">
+                    <div class="level-badge">Level 2</div>
+                    <h2>Control Flow & Logic</h2>
+                    <p class="level-description">Make your programs make decisions and repeat actions</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-conditionals.html" class="topic-card">
+                        <div class="topic-icon">🔀</div>
+                        <h3>Conditional Statements</h3>
+                        <p>If-else, switch, and decision making</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-loops.html" class="topic-card">
+                        <div class="topic-icon">🔁</div>
+                        <h3>Loops</h3>
+                        <p>For loops, while loops, and iteration</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-nested-controls.html" class="topic-card">
+                        <div class="topic-icon">🎯</div>
+                        <h3>Nested Control Structures</h3>
+                        <p>Combining loops and conditionals</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 3: Data Structures -->
+            <section class="level-section" id="level-3">
+                <div class="level-header">
+                    <div class="level-badge">Level 3</div>
+                    <h2>Data Structures</h2>
+                    <p class="level-description">Organize and store data efficiently</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-arrays.html" class="topic-card">
+                        <div class="topic-icon">📊</div>
+                        <h3>Arrays & Lists</h3>
+                        <p>Storing multiple values in sequence</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-stacks-queues.html" class="topic-card">
+                        <div class="topic-icon">📚</div>
+                        <h3>Stacks & Queues</h3>
+                        <p>LIFO and FIFO data structures</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-hash-tables.html" class="topic-card">
+                        <div class="topic-icon">🗂️</div>
+                        <h3>Hash Tables & Maps</h3>
+                        <p>Key-value pairs and fast lookups</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 4: Algorithms -->
+            <section class="level-section" id="level-4">
+                <div class="level-header">
+                    <div class="level-badge">Level 4</div>
+                    <h2>Algorithms</h2>
+                    <p class="level-description">Learn efficient problem-solving techniques</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-searching.html" class="topic-card">
+                        <div class="topic-icon">🔍</div>
+                        <h3>Searching Algorithms</h3>
+                        <p>Linear search, binary search, and more</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-sorting.html" class="topic-card">
+                        <div class="topic-icon">🔄</div>
+                        <h3>Sorting Algorithms</h3>
+                        <p>Bubble sort, merge sort, quicksort</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-recursion.html" class="topic-card">
+                        <div class="topic-icon">🌀</div>
+                        <h3>Recursion</h3>
+                        <p>Functions that call themselves</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 5: Object-Oriented Concepts -->
+            <section class="level-section" id="level-5">
+                <div class="level-header">
+                    <div class="level-badge">Level 5</div>
+                    <h2>Object-Oriented Concepts</h2>
+                    <p class="level-description">Organize code using objects and classes</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-classes-objects.html" class="topic-card">
+                        <div class="topic-icon">🏗️</div>
+                        <h3>Classes & Objects</h3>
+                        <p>Creating reusable code structures</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-inheritance.html" class="topic-card">
+                        <div class="topic-icon">🌳</div>
+                        <h3>Inheritance</h3>
+                        <p>Extending and reusing classes</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-polymorphism.html" class="topic-card">
+                        <div class="topic-icon">🎭</div>
+                        <h3>Polymorphism</h3>
+                        <p>One interface, multiple implementations</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 6: Problem Solving Techniques -->
+            <section class="level-section" id="level-6">
+                <div class="level-header">
+                    <div class="level-badge">Level 6</div>
+                    <h2>Problem Solving Techniques</h2>
+                    <p class="level-description">Master strategies for tackling coding challenges</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-two-pointers.html" class="topic-card">
+                        <div class="topic-icon">👆</div>
+                        <h3>Two Pointers Technique</h3>
+                        <p>Efficient array and string manipulation</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-sliding-window.html" class="topic-card">
+                        <div class="topic-icon">🪟</div>
+                        <h3>Sliding Window</h3>
+                        <p>Optimizing subarray/substring problems</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-dynamic-programming.html" class="topic-card">
+                        <div class="topic-icon">⚡</div>
+                        <h3>Dynamic Programming</h3>
+                        <p>Solving complex problems efficiently</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 7: Advanced Concepts -->
+            <section class="level-section" id="level-7">
+                <div class="level-header">
+                    <div class="level-badge">Level 7</div>
+                    <h2>Advanced Concepts & Optimization</h2>
+                    <p class="level-description">Deep dive into performance and design</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-time-complexity.html" class="topic-card">
+                        <div class="topic-icon">⏱️</div>
+                        <h3>Time & Space Complexity</h3>
+                        <p>Big O notation and algorithm analysis</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-trees-graphs.html" class="topic-card">
+                        <div class="topic-icon">🌲</div>
+                        <h3>Trees & Graphs</h3>
+                        <p>Hierarchical and network data structures</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-design-patterns.html" class="topic-card">
+                        <div class="topic-icon">🎨</div>
+                        <h3>Design Patterns</h3>
+                        <p>Proven solutions to common problems</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Level 8: Real-World Coding -->
+            <section class="level-section" id="level-8">
+                <div class="level-header">
+                    <div class="level-badge">Level 8</div>
+                    <h2>Real-World Coding & Interview Preparation</h2>
+                    <p class="level-description">Prepare for coding interviews and real projects</p>
+                </div>
+                <div class="topics-grid">
+                    <a href="topic-interview-prep.html" class="topic-card">
+                        <div class="topic-icon">💼</div>
+                        <h3>Interview Preparation</h3>
+                        <p>Common questions and strategies</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-code-review.html" class="topic-card">
+                        <div class="topic-icon">🔎</div>
+                        <h3>Code Review & Best Practices</h3>
+                        <p>Writing clean, maintainable code</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                    <a href="topic-debugging.html" class="topic-card">
+                        <div class="topic-icon">🐛</div>
+                        <h3>Debugging Techniques</h3>
+                        <p>Finding and fixing bugs efficiently</p>
+                        <span class="topic-link">Learn More →</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

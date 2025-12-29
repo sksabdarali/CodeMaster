@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn code review techniques and best practices for writing clean, maintainable code.">
+    <title>Code Review & Best Practices - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 8: Real-World Coding & Interview Preparation</span>
+                    <span class="meta-badge">🔎 Code Review & Best Practices</span>
+                </div>
+                <h1>Code Review & Best Practices</h1>
+                <p class="topic-intro">Writing clean, maintainable code is essential for professional software development. Learn best practices and code review techniques to improve code quality and collaboration.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Code Review?</h3>
+                <p>Code review is the process of examining code written by others (or yourself) to find bugs, improve quality, ensure standards, and share knowledge. It's a collaborative practice that helps maintain code quality and team alignment.</p>
+                
+                <h3>Why are Code Review and Best Practices Important?</h3>
+                <p>Following best practices enables you to:</p>
+                <ul>
+                    <li><strong>Write maintainable code:</strong> Code that's easy to understand and modify</li>
+                    <li><strong>Reduce bugs:</strong> Catch errors before they reach production</li>
+                    <li><strong>Share knowledge:</strong> Learn from others and teach through reviews</li>
+                    <li><strong>Ensure consistency:</strong> Maintain coding standards across the team</li>
+                    <li><strong>Improve performance:</strong> Identify optimization opportunities</li>
+                    <li><strong>Build better software:</strong> Create reliable, scalable applications</li>
+                </ul>
+
+                <h3>Where are Best Practices Used in Real Life?</h3>
+                <p>Best practices are essential in:</p>
+                <ul>
+                    <li><strong>Team projects:</strong> Ensuring code consistency across developers</li>
+                    <li><strong>Open source:</strong> Contributing to projects with established standards</li>
+                    <li><strong>Enterprise software:</strong> Maintaining large codebases over time</li>
+                    <li><strong>Code reviews:</strong> Providing constructive feedback</li>
+                    <li><strong>Refactoring:</strong> Improving existing code quality</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Code Review Best Practices</h2>
+                <h3>What to Look For in Code Reviews</h3>
+                <ul>
+                    <li><strong>Correctness:</strong> Does the code work correctly?</li>
+                    <li><strong>Readability:</strong> Is the code easy to understand?</li>
+                    <li><strong>Performance:</strong> Are there optimization opportunities?</li>
+                    <li><strong>Security:</strong> Are there potential vulnerabilities?</li>
+                    <li><strong>Testing:</strong> Is the code properly tested?</li>
+                    <li><strong>Documentation:</strong> Are complex parts explained?</li>
+                </ul>
+
+                <h3>Code Review Checklist</h3>
+                <div class="code-block">
+                    <span class="code-label">Review Checklist:</span>
+                    <pre><code>✓ Code works as intended
+✓ No obvious bugs or errors
+✓ Follows coding standards
+✓ Variable/function names are clear
+✓ No code duplication
+✓ Handles edge cases
+✓ Error handling is appropriate
+✓ Comments explain "why", not "what"
+✓ Tests are included
+✓ No security vulnerabilities
+✓ Performance is acceptable
+✓ Code is properly formatted</code></pre>
+                </div>
+
+                <h3>Giving Constructive Feedback</h3>
+                <ul>
+                    <li><strong>Be respectful:</strong> Focus on code, not the person</li>
+                    <li><strong>Be specific:</strong> Point to exact lines and explain issues</li>
+                    <li><strong>Suggest improvements:</strong> Don't just point out problems</li>
+                    <li><strong>Ask questions:</strong> Understand the reasoning before criticizing</li>
+                    <li><strong>Praise good code:</strong> Acknowledge what's done well</li>
+                    <li><strong>Be timely:</strong> Review code promptly</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Coding Best Practices</h2>
+                <h3>1. Naming Conventions</h3>
+                <p>Use clear, descriptive names:</p>
+                <div class="code-block">
+                    <span class="code-label">Good vs Bad Naming:</span>
+                    <pre><code>// Bad
+int x;
+int temp;
+void func1();
+
+// Good
+int userAge;
+int maxTemperature;
+void calculateTotalPrice();
+
+// Classes: PascalCase
+class UserAccount { }
+
+// Variables/Methods: camelCase
+int numberOfItems;
+void processPayment();
+
+// Constants: UPPER_SNAKE_CASE
+final int MAX_RETRY_ATTEMPTS = 3;</code></pre>
+                </div>
+
+                <h3>2. Code Organization</h3>
+                <ul>
+                    <li><strong>Single Responsibility:</strong> Each function/class does one thing</li>
+                    <li><strong>DRY Principle:</strong> Don't Repeat Yourself - avoid duplication</li>
+                    <li><strong>Modular design:</strong> Break code into logical modules</li>
+                    <li><strong>Consistent structure:</strong> Follow project conventions</li>
+                </ul>
+
+                <h3>3. Comments and Documentation</h3>
+                <div class="code-block">
+                    <span class="code-label">Good Comments:</span>
+                    <pre><code>// Bad: Comments that just repeat code
+int count = 0; // Set count to 0
+
+// Good: Comments that explain "why"
+// Use binary search because array is sorted and we need O(log n) performance
+int index = binarySearch(arr, target);
+
+/**
+ * Calculates the discount based on user membership level.
+ * Premium members get 20% off, standard members get 10% off.
+ */
+public double calculateDiscount(User user, double price) {
+    // Implementation
+}</code></pre>
+                </div>
+
+                <h3>4. Error Handling</h3>
+                <div class="code-block">
+                    <span class="code-label">Proper Error Handling:</span>
+                    <pre><code>// Bad: Silent failure
+public int divide(int a, int b) {
+    return a / b;  // Crashes if b is 0
+}
+
+// Good: Explicit error handling
+public int divide(int a, int b) throws IllegalArgumentException {
+    if (b == 0) {
+        throw new IllegalArgumentException("Division by zero");
+    }
+    return a / b;
+}
+
+// Or return Optional for nullable results
+public Optional&lt;Integer&gt; safeDivide(int a, int b) {
+    if (b == 0) {
+        return Optional.empty();
+    }
+    return Optional.of(a / b);
+}</code></pre>
+                </div>
+
+                <h3>5. Code Formatting</h3>
+                <ul>
+                    <li><strong>Consistent indentation:</strong> Use spaces or tabs consistently</li>
+                    <li><strong>Line length:</strong> Keep lines reasonable (80-120 characters)</li>
+                    <li><strong>Spacing:</strong> Use whitespace to improve readability</li>
+                    <li><strong>Brace style:</strong> Follow team/project conventions</li>
+                </ul>
+
+                <h3>6. Performance Considerations</h3>
+                <ul>
+                    <li><strong>Avoid premature optimization:</strong> Make it work, then make it fast</li>
+                    <li><strong>Choose right data structures:</strong> Use appropriate collections</li>
+                    <li><strong>Minimize nested loops:</strong> Consider algorithm complexity</li>
+                    <li><strong>Cache expensive operations:</strong> Store computed results</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Before and After Refactoring</h3>
+                <p><strong>Before (Poor Code):</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Poor Code:</span>
+                    <pre><code>public void proc(int[] a) {
+    int s = 0;
+    for (int i = 0; i < a.length; i++) {
+        s += a[i];
+    }
+    double avg = s / a.length;
+    System.out.println(avg);
+}</code></pre>
+                </div>
+
+                <p><strong>After (Improved Code):</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Improved Code:</span>
+                    <pre><code>/**
+ * Calculates and displays the average of numbers in an array.
+ * @param numbers Array of integers to calculate average for
+ * @throws IllegalArgumentException if array is empty
+ */
+public void calculateAndDisplayAverage(int[] numbers) {
+    if (numbers == null || numbers.length == 0) {
+        throw new IllegalArgumentException("Array cannot be empty");
+    }
+    
+    int sum = calculateSum(numbers);
+    double average = (double) sum / numbers.length;
+    
+    System.out.println("Average: " + average);
+}
+
+private int calculateSum(int[] numbers) {
+    int sum = 0;
+    for (int number : numbers) {
+        sum += number;
+    }
+    return sum;
+}</code></pre>
+                </div>
+                <p><strong>Improvements:</strong> Better naming, error handling, separation of concerns, documentation, enhanced for loop</p>
+
+                <h3>Example 2: Code Review Comments</h3>
+                <div class="code-block">
+                    <span class="code-label">Example Review:</span>
+                    <pre><code>// Original code
+public boolean check(String s) {
+    return s.length() > 5;
+}
+
+// Review comments:
+// 1. Function name is too vague - what are we checking?
+// 2. Magic number 5 - what does it represent?
+// 3. No null check - will throw NullPointerException
+// 4. Consider extracting constant for minimum length
+
+// Improved version
+private static final int MIN_PASSWORD_LENGTH = 5;
+
+public boolean isValidPassword(String password) {
+    if (password == null) {
+        return false;
+    }
+    return password.length() >= MIN_PASSWORD_LENGTH;
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Improve Variable Naming <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Refactor this code to use better variable names:</p>
+                    <pre><code>int x = 10;
+int y = 20;
+int z = x + y;
+System.out.println(z);</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Improved Code:</span>
+                            <pre><code>int firstNumber = 10;
+int secondNumber = 20;
+int sum = firstNumber + secondNumber;
+System.out.println("Sum: " + sum);</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Variable names now clearly indicate their purpose. The output message is also more descriptive. This makes the code self-documenting and easier to understand.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Add Error Handling <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Improve this function by adding proper error handling:</p>
+                    <pre><code>public int findMax(int[] arr) {
+    int max = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Improved Code:</span>
+                            <pre><code>public int findMax(int[] arr) throws IllegalArgumentException {
+    if (arr == null) {
+        throw new IllegalArgumentException("Array cannot be null");
+    }
+    if (arr.length == 0) {
+        throw new IllegalArgumentException("Array cannot be empty");
+    }
+    
+    int max = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Added null check and empty array check. This prevents NullPointerException and ArrayIndexOutOfBoundsException. The function now fails fast with clear error messages.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Refactor Long Function <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Refactor this function to follow single responsibility principle:</p>
+                    <pre><code>public void processOrder(Order order) {
+    // Validate order
+    if (order == null || order.items.isEmpty()) {
+        System.out.println("Invalid order");
+        return;
+    }
+    
+    // Calculate total
+    double total = 0;
+    for (Item item : order.items) {
+        total += item.price * item.quantity;
+    }
+    
+    // Apply discount
+    if (order.customer.isPremium) {
+        total *= 0.9;
+    }
+    
+    // Process payment
+    if (order.paymentMethod == "credit") {
+        System.out.println("Processing credit card payment");
+    } else {
+        System.out.println("Processing other payment");
+    }
+    
+    // Send confirmation
+    System.out.println("Order confirmed: " + order.id);
+}</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Refactored Code:</span>
+                            <pre><code>public void processOrder(Order order) {
+    validateOrder(order);
+    double total = calculateTotal(order);
+    double finalTotal = applyDiscount(order, total);
+    processPayment(order, finalTotal);
+    sendConfirmation(order);
+}
+
+private void validateOrder(Order order) {
+    if (order == null || order.items.isEmpty()) {
+        throw new IllegalArgumentException("Invalid order");
+    }
+}
+
+private double calculateTotal(Order order) {
+    return order.items.stream()
+        .mapToDouble(item -> item.price * item.quantity)
+        .sum();
+}
+
+private double applyDiscount(Order order, double total) {
+    if (order.customer.isPremium) {
+        return total * 0.9;
+    }
+    return total;
+}
+
+private void processPayment(Order order, double amount) {
+    PaymentProcessor processor = PaymentProcessorFactory
+        .create(order.paymentMethod);
+    processor.process(amount);
+}
+
+private void sendConfirmation(Order order) {
+    System.out.println("Order confirmed: " + order.id);
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The function is now broken into smaller, focused functions. Each function has a single responsibility. This makes the code easier to test, understand, and maintain. The main function now reads like a high-level workflow.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Code Review & Best Practices</h4>
+                    <ul>
+                        <li><strong>Read code regularly:</strong> Review others' code to learn patterns</li>
+                        <li><strong>Start small:</strong> Focus on one aspect at a time (naming, structure, etc.)</li>
+                        <li><strong>Use linters:</strong> Automated tools catch many style issues</li>
+                        <li><strong>Follow style guides:</strong> Use established conventions (Google, Airbnb, etc.)</li>
+                        <li><strong>Practice refactoring:</strong> Improve existing code regularly</li>
+                        <li><strong>Get feedback:</strong> Ask for code reviews on your own code</li>
+                        <li><strong>Be constructive:</strong> When reviewing, suggest improvements</li>
+                        <li><strong>Learn from reviews:</strong> Apply feedback to improve your code</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-interview-prep.html" class="nav-button">← Previous: Interview Preparation</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-debugging.html" class="nav-button next">Next: Debugging Techniques →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

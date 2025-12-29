@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about loops - how to repeat actions in your programs efficiently.">
+    <title>Loops - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link">
+                    <h1 class="logo">📚 CodeMaster</h1>
+                </a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 2: Control Flow & Logic</span>
+                    <span class="meta-badge">🔁 Loops</span>
+                </div>
+                <h1>Loops</h1>
+                <p class="topic-intro">Loops allow you to repeat actions without writing the same code multiple times. They're essential for processing collections of data and automating repetitive tasks.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Loops?</h3>
+                <p>Loops are programming constructs that repeat a block of code multiple times. Instead of writing the same instructions over and over, you write them once and tell the computer how many times to repeat them.</p>
+                
+                <h3>Why are Loops Important?</h3>
+                <p>Loops enable programs to:</p>
+                <ul>
+                    <li><strong>Process collections:</strong> Work through lists, arrays, or sets of data</li>
+                    <li><strong>Automate repetition:</strong> Perform the same task many times efficiently</li>
+                    <li><strong>Handle dynamic data:</strong> Work with data when you don't know the exact size beforehand</li>
+                    <li><strong>Reduce code duplication:</strong> Write cleaner, more maintainable code</li>
+                </ul>
+
+                <h3>Where are Loops Used in Real Life?</h3>
+                <p>Loops are everywhere in programming:</p>
+                <ul>
+                    <li><strong>Web pages:</strong> Displaying lists of products, comments, or posts</li>
+                    <li><strong>Games:</strong> Updating positions of multiple enemies or objects</li>
+                    <li><strong>Data processing:</strong> Analyzing thousands of records in a database</li>
+                    <li><strong>User interfaces:</strong> Rendering menu items, buttons, or form fields</li>
+                    <li><strong>Algorithms:</strong> Searching through data, sorting lists, calculating totals</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Loops</h3>
+                <p>There are three main types of loops:</p>
+                
+                <h4>1. For Loop</h4>
+                <p>Use when you know exactly how many times to repeat:</p>
+                <div class="code-block">
+                    <span class="code-label">For Loop Structure:</span>
+                    <pre><code>for (initialization; condition; increment) {
+    // code to repeat
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Print numbers 1 to 5</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>for (int i = 1; i <= 5; i++) {
+    System.out.println(i);
+}
+// Output: 1, 2, 3, 4, 5</code></pre>
+                </div>
+
+                <h4>2. While Loop</h4>
+                <p>Use when you want to repeat as long as a condition is true:</p>
+                <div class="code-block">
+                    <span class="code-label">While Loop Structure:</span>
+                    <pre><code>while (condition) {
+    // code to repeat
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Count down from 5 to 1</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int count = 5;
+while (count > 0) {
+    System.out.println(count);
+    count--;  // Decrease count by 1
+}
+// Output: 5, 4, 3, 2, 1</code></pre>
+                </div>
+
+                <h4>3. Do-While Loop</h4>
+                <p>Similar to while, but always executes at least once:</p>
+                <div class="code-block">
+                    <span class="code-label">Do-While Loop Structure:</span>
+                    <pre><code>do {
+    // code to repeat
+} while (condition);</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of loops like:</p>
+                <ul>
+                    <li><strong>For loop:</strong> "Do this 10 times" - like doing 10 push-ups</li>
+                    <li><strong>While loop:</strong> "Keep doing this until something changes" - like checking if it's raining, and if so, wait inside until it stops</li>
+                    <li><strong>Do-while:</strong> "Do this at least once, then check if you should continue" - like trying a door handle at least once before checking if it's locked</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think About Loops</h3>
+                <p>When solving problems with loops:</p>
+                <ol>
+                    <li><strong>Identify repetition:</strong> What action needs to be repeated?</li>
+                    <li><strong>Determine loop type:</strong> Do you know the count? Use for. Need to check condition? Use while.</li>
+                    <li><strong>Set up loop variables:</strong> Initialize counters or conditions</li>
+                    <li><strong>Define the condition:</strong> When should the loop stop?</li>
+                    <li><strong>Update loop variables:</strong> Make sure the loop will eventually end</li>
+                </ol>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Infinite loops:</strong> Forgetting to update the loop variable → loop never ends!</li>
+                    <li><strong>Off-by-one errors:</strong> Using <code><</code> instead of <code><=</code> or vice versa</li>
+                    <li><strong>Wrong loop type:</strong> Using for when while is more appropriate</li>
+                    <li><strong>Not initializing:</strong> Using a variable before setting its value</li>
+                    <li><strong>Modifying loop variable incorrectly:</strong> Changing it in a way that breaks the loop logic</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use descriptive variable names: <code>index</code>, <code>counter</code>, <code>position</code></li>
+                    <li>Always ensure your loop has a way to terminate</li>
+                    <li>Use for loops when you know the iteration count</li>
+                    <li>Use while loops when the condition is more important than the count</li>
+                    <li>Test edge cases: empty collections, zero iterations, single iteration</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Summing Numbers</h3>
+                <p>Calculate the sum of numbers from 1 to 10:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int sum = 0;
+
+// Loop from 1 to 10
+for (int i = 1; i <= 10; i++) {
+    sum = sum + i;  // Add current number to sum
+}
+
+System.out.println("Sum of 1 to 10: " + sum);
+// Output: Sum of 1 to 10: 55</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We initialize <code>sum</code> to 0, then loop through numbers 1 to 10, adding each number to the sum. The loop variable <code>i</code> starts at 1 and increments by 1 each iteration until it reaches 10.</p>
+
+                <h3>Example 2: Finding Maximum Value</h3>
+                <p>Find the largest number in an array:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] numbers = {5, 12, 8, 23, 15, 9};
+int max = numbers[0];  // Start with first number
+
+// Loop through all numbers
+for (int i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+        max = numbers[i];  // Update max if current is larger
+    }
+}
+
+System.out.println("Maximum value: " + max);
+// Output: Maximum value: 23</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We start by assuming the first number is the maximum. Then we loop through the rest of the array, comparing each number to our current maximum and updating it if we find a larger value.</p>
+
+                <h3>Example 3: User Input Validation</h3>
+                <p>Keep asking for input until user enters a valid number:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example (conceptual):</span>
+                    <pre><code>import java.util.Scanner;
+
+Scanner scanner = new Scanner(System.in);
+int userInput;
+
+// Keep asking until valid input
+do {
+    System.out.print("Enter a number between 1 and 100: ");
+    userInput = scanner.nextInt();
+} while (userInput < 1 || userInput > 100);
+
+System.out.println("Thank you! You entered: " + userInput);</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> The do-while loop ensures we ask at least once. It continues asking until the user enters a number between 1 and 100. This is perfect for input validation.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Print Multiplication Table <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Write a program that prints the multiplication table for the number 7. The table should show 7 × 1 = 7, 7 × 2 = 14, up to 7 × 10 = 70.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int number = 7;
+
+// Loop from 1 to 10
+for (int i = 1; i <= 10; i++) {
+    int result = number * i;
+    System.out.println(number + " × " + i + " = " + result);
+}
+
+// Output:
+// 7 × 1 = 7
+// 7 × 2 = 14
+// 7 × 3 = 21
+// ... (continues to 7 × 10 = 70)</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a for loop to iterate from 1 to 10. In each iteration, we calculate the product and display it in a formatted string. The loop variable <code>i</code> represents the multiplier.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Count Even Numbers <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Given an array of integers: <code>{3, 8, 12, 5, 20, 7, 14, 9}</code>, write a program that counts how many even numbers are in the array.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] numbers = {3, 8, 12, 5, 20, 7, 14, 9};
+int evenCount = 0;
+
+// Loop through all numbers
+for (int i = 0; i < numbers.length; i++) {
+    // Check if number is even (divisible by 2)
+    if (numbers[i] % 2 == 0) {
+        evenCount++;  // Increment counter
+    }
+}
+
+System.out.println("Number of even numbers: " + evenCount);
+// Output: Number of even numbers: 4</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We initialize a counter to 0. Then we loop through each element in the array. The modulo operator (<code>%</code>) checks if a number is divisible by 2 (even). If it is, we increment our counter. After the loop, we display the total count.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Reverse a Number <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Write a program that reverses the digits of a number. For example, if the input is 12345, the output should be 54321.</p>
+                    <p class="question-text">Hint: Use a while loop and extract digits one by one using modulo and division operations.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int number = 12345;
+int reversed = 0;
+
+// Extract digits and build reversed number
+while (number > 0) {
+    int digit = number % 10;        // Get last digit (5, then 4, then 3...)
+    reversed = reversed * 10 + digit; // Add digit to reversed number
+    number = number / 10;           // Remove last digit (1234, then 123...)
+}
+
+System.out.println("Reversed: " + reversed);
+// Output: Reversed: 54321</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a while loop that continues until the number becomes 0. In each iteration:</p>
+                        <ol>
+                            <li>Extract the last digit using <code>number % 10</code></li>
+                            <li>Add it to the reversed number by multiplying reversed by 10 and adding the digit</li>
+                            <li>Remove the last digit from the original number using integer division</li>
+                        </ol>
+                        <p>This process continues until all digits are processed, resulting in the reversed number.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Loops</h4>
+                    <ul>
+                        <li><strong>Start with for loops:</strong> They're easier to understand because the iteration count is explicit</li>
+                        <li><strong>Trace through examples:</strong> Write down the values of variables at each iteration</li>
+                        <li><strong>Watch for infinite loops:</strong> Always ensure your loop condition will eventually become false</li>
+                        <li><strong>Practice with arrays:</strong> Loops and arrays work together naturally</li>
+                        <li><strong>Use debugger:</strong> Step through loops to see how they execute</li>
+                        <li><strong>Common pattern:</strong> Initialize → Check condition → Execute → Update → Repeat</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="roadmap.html" class="nav-button">← Back to Roadmap</a>
+                <a href="topic-arrays.html" class="nav-button next">Next: Arrays & Lists →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn recursion - functions that call themselves to solve problems elegantly.">
+    <title>Recursion - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 4: Algorithms</span>
+                    <span class="meta-badge">🌀 Recursion</span>
+                </div>
+                <h1>Recursion</h1>
+                <p class="topic-intro">Recursion is a powerful programming technique where a function calls itself to solve problems. It's elegant for problems that can be broken down into smaller, similar subproblems.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Recursion?</h3>
+                <p>Recursion is a programming technique where a function calls itself to solve a problem. Instead of using loops, recursion breaks a problem into smaller versions of itself until it reaches a base case that can be solved directly.</p>
+                
+                <h3>Why is Recursion Important?</h3>
+                <p>Recursion enables programs to:</p>
+                <ul>
+                    <li><strong>Solve complex problems elegantly:</strong> Break problems into smaller subproblems</li>
+                    <li><strong>Handle tree/graph structures:</strong> Naturally traverse hierarchical data</li>
+                    <li><strong>Write cleaner code:</strong> Often more concise than iterative solutions</li>
+                    <li><strong>Model mathematical concepts:</strong> Many mathematical functions are naturally recursive</li>
+                    <li><strong>Implement divide-and-conquer:</strong> Essential for algorithms like merge sort, quicksort</li>
+                </ul>
+
+                <h3>Where is Recursion Used in Real Life?</h3>
+                <p>Recursion appears in many programming scenarios:</p>
+                <ul>
+                    <li><strong>File systems:</strong> Traversing directory structures (folders within folders)</li>
+                    <li><strong>Tree operations:</strong> Searching, inserting, deleting in binary trees</li>
+                    <li><strong>Mathematical functions:</strong> Factorial, Fibonacci, power calculations</li>
+                    <li><strong>Sorting algorithms:</strong> Merge sort, quicksort use recursion</li>
+                    <li><strong>Parsing:</strong> Processing nested structures (JSON, XML, expressions)</li>
+                    <li><strong>Backtracking:</strong> Solving puzzles, generating permutations</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Key Components of Recursion</h3>
+                <p>Every recursive function has two essential parts:</p>
+                <ol>
+                    <li><strong>Base Case:</strong> The condition that stops the recursion (prevents infinite calls)</li>
+                    <li><strong>Recursive Case:</strong> The function calls itself with a smaller or simpler input</li>
+                </ol>
+
+                <h3>Example 1: Factorial</h3>
+                <p>The factorial of n (n!) is n × (n-1) × ... × 1. This is naturally recursive:</p>
+                <div class="code-block">
+                    <span class="code-label">Factorial - Recursive:</span>
+                    <pre><code>public static int factorial(int n) {
+    // Base case: 0! = 1 and 1! = 1
+    if (n <= 1) {
+        return 1;
+    }
+    // Recursive case: n! = n × (n-1)!
+    return n * factorial(n - 1);
+}
+
+// Example: factorial(5)
+// factorial(5) = 5 × factorial(4)
+// factorial(4) = 4 × factorial(3)
+// factorial(3) = 3 × factorial(2)
+// factorial(2) = 2 × factorial(1)
+// factorial(1) = 1 (base case)
+// Then it unwinds: 1 × 2 × 3 × 4 × 5 = 120</code></pre>
+                </div>
+
+                <h3>Example 2: Fibonacci Sequence</h3>
+                <p>Fibonacci: each number is the sum of the two preceding ones (0, 1, 1, 2, 3, 5, 8, ...)</p>
+                <div class="code-block">
+                    <span class="code-label">Fibonacci - Recursive:</span>
+                    <pre><code>public static int fibonacci(int n) {
+    // Base cases
+    if (n == 0) return 0;
+    if (n == 1) return 1;
+    
+    // Recursive case: fib(n) = fib(n-1) + fib(n-2)
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}</code></pre>
+                </div>
+
+                <h3>Example 3: Sum of Array</h3>
+                <p>Calculate sum of array elements recursively:</p>
+                <div class="code-block">
+                    <span class="code-label">Sum - Recursive:</span>
+                    <pre><code>public static int sum(int[] arr, int index) {
+    // Base case: reached end of array
+    if (index >= arr.length) {
+        return 0;
+    }
+    // Recursive case: current element + sum of rest
+    return arr[index] + sum(arr, index + 1);
+}
+
+// Usage: sum(new int[]{1, 2, 3, 4}, 0)
+// Returns: 1 + sum([2,3,4], 1)
+//         = 1 + 2 + sum([3,4], 2)
+//         = 1 + 2 + 3 + sum([4], 3)
+//         = 1 + 2 + 3 + 4 + sum([], 4)
+//         = 1 + 2 + 3 + 4 + 0 = 10</code></pre>
+                </div>
+
+                <h3>How Recursion Works</h3>
+                <p>When a recursive function is called:</p>
+                <ol>
+                    <li>Function calls itself with a smaller problem</li>
+                    <li>Each call is placed on the "call stack"</li>
+                    <li>When base case is reached, function returns a value</li>
+                    <li>Each previous call receives the return value and processes it</li>
+                    <li>Eventually, the original call gets the final result</li>
+                </ol>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of recursion like:</p>
+                <ul>
+                    <li><strong>Russian dolls:</strong> Opening a doll reveals a smaller doll inside, until you reach the smallest one</li>
+                    <li><strong>Mirrors facing each other:</strong> Each reflection shows a smaller version</li>
+                    <li><strong>Fractals:</strong> Patterns that repeat at different scales</li>
+                    <li><strong>Family tree:</strong> To find your ancestors, you recursively find your parents' ancestors</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think Recursively</h3>
+                <p>When solving problems with recursion:</p>
+                <ol>
+                    <li><strong>Identify the base case:</strong> What's the simplest version of this problem?</li>
+                    <li><strong>Identify the recursive case:</strong> How can you break this problem into smaller versions?</li>
+                    <li><strong>Assume recursion works:</strong> Trust that the recursive call solves the smaller problem</li>
+                    <li><strong>Combine results:</strong> How do you combine the result from recursion with current step?</li>
+                    <li><strong>Ensure progress:</strong> Make sure each recursive call moves toward the base case</li>
+                </ol>
+
+                <h3>When to Use Recursion</h3>
+                <ul>
+                    <li>Problem can be broken into smaller, similar subproblems</li>
+                    <li>Tree or graph traversal</li>
+                    <li>Divide-and-conquer algorithms</li>
+                    <li>Backtracking problems</li>
+                    <li>Mathematical functions (factorial, Fibonacci)</li>
+                    <li>Nested data structures</li>
+                </ul>
+
+                <h3>When NOT to Use Recursion</h3>
+                <ul>
+                    <li>Simple problems that are easier with loops</li>
+                    <li>When recursion depth could be very large (stack overflow risk)</li>
+                    <li>Performance-critical code (recursion has overhead)</li>
+                    <li>When iterative solution is clearer</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Missing base case:</strong> Function calls itself forever → Always have a base case!</li>
+                    <li><strong>Base case never reached:</strong> Recursive call doesn't progress toward base case → Check your recursive case!</li>
+                    <li><strong>Stack overflow:</strong> Too many recursive calls → Consider iterative solution or tail recursion!</li>
+                    <li><strong>Not returning values:</strong> Forgetting return statement → Recursive calls must return values!</li>
+                    <li><strong>Modifying wrong variables:</strong> Changing variables that should stay constant → Be careful with parameters!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Always define base case first</li>
+                    <li>Ensure recursive case makes progress toward base case</li>
+                    <li>Use meaningful parameter names</li>
+                    <li>Consider memoization for repeated calculations (like Fibonacci)</li>
+                    <li>Test with small inputs first</li>
+                    <li>Understand the call stack and how values are returned</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Power Calculation</h3>
+                <p>Calculate x raised to the power of n recursively:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public static int power(int x, int n) {
+    // Base case: any number to power 0 is 1
+    if (n == 0) {
+        return 1;
+    }
+    // Recursive case: x^n = x × x^(n-1)
+    return x * power(x, n - 1);
+}
+
+// Example: power(2, 3)
+// power(2, 3) = 2 × power(2, 2)
+// power(2, 2) = 2 × power(2, 1)
+// power(2, 1) = 2 × power(2, 0)
+// power(2, 0) = 1 (base case)
+// Unwinds: 1 × 2 × 2 × 2 = 8</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use the mathematical property that x^n = x × x^(n-1). The base case is when n=0 (any number to power 0 is 1). Each recursive call reduces n by 1 until we reach the base case.</p>
+
+                <h3>Example 2: Count Digits</h3>
+                <p>Count the number of digits in a number recursively:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public static int countDigits(int n) {
+    // Base case: single digit number
+    if (n < 10) {
+        return 1;
+    }
+    // Recursive case: 1 + count digits in n/10
+    return 1 + countDigits(n / 10);
+}
+
+// Example: countDigits(1234)
+// countDigits(1234) = 1 + countDigits(123)
+// countDigits(123) = 1 + countDigits(12)
+// countDigits(12) = 1 + countDigits(1)
+// countDigits(1) = 1 (base case)
+// Unwinds: 1 + 1 + 1 + 1 = 4</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We remove the last digit by dividing by 10, and count 1 for the removed digit. When the number becomes less than 10, we've reached a single digit (base case).</p>
+
+                <h3>Example 3: Reverse a String</h3>
+                <p>Reverse a string using recursion:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public static String reverse(String str) {
+    // Base case: empty string or single character
+    if (str.length() <= 1) {
+        return str;
+    }
+    // Recursive case: last char + reverse of rest
+    return str.charAt(str.length() - 1) + 
+           reverse(str.substring(0, str.length() - 1));
+}
+
+// Example: reverse("hello")
+// reverse("hello") = 'o' + reverse("hell")
+// reverse("hell") = 'l' + reverse("hel")
+// reverse("hel") = 'l' + reverse("he")
+// reverse("he") = 'e' + reverse("h")
+// reverse("h") = "h" (base case)
+// Unwinds: "h" + "e" + "l" + "l" + "o" = "olleh"</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We take the last character and append it to the reverse of the remaining string. The base case is when the string has 0 or 1 character (it's already reversed).</p>
+
+                <h3>Example 4: Binary Search (Recursive)</h3>
+                <p>Implement binary search using recursion:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public static int binarySearch(int[] arr, int target, int left, int right) {
+    // Base case: search space exhausted
+    if (left > right) {
+        return -1;  // Not found
+    }
+    
+    int mid = left + (right - left) / 2;
+    
+    // Base case: found target
+    if (arr[mid] == target) {
+        return mid;
+    }
+    
+    // Recursive cases: search left or right half
+    if (arr[mid] > target) {
+        return binarySearch(arr, target, left, mid - 1);
+    } else {
+        return binarySearch(arr, target, mid + 1, right);
+    }
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We recursively search either the left or right half of the array based on comparison with the middle element. Base cases are when we find the target or when the search space is exhausted.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Sum of Natural Numbers <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Write a recursive function to calculate the sum of first n natural numbers (1 + 2 + 3 + ... + n).</p>
+                    <p class="question-text">Example: sum(5) should return 15 (1+2+3+4+5)</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public static int sum(int n) {
+    // Base case: sum of 0 is 0
+    if (n <= 0) {
+        return 0;
+    }
+    // Recursive case: n + sum of (n-1)
+    return n + sum(n - 1);
+}
+
+// sum(5) = 5 + sum(4)
+// sum(4) = 4 + sum(3)
+// sum(3) = 3 + sum(2)
+// sum(2) = 2 + sum(1)
+// sum(1) = 1 + sum(0)
+// sum(0) = 0 (base case)
+// Unwinds: 0 + 1 + 2 + 3 + 4 + 5 = 15</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The sum of first n numbers is n plus the sum of first (n-1) numbers. The base case is when n is 0 (sum is 0). Each recursive call adds the current number to the sum of all previous numbers.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Greatest Common Divisor (GCD) <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Implement the Euclidean algorithm recursively to find the GCD of two numbers.</p>
+                    <p class="question-text">The Euclidean algorithm: GCD(a, b) = GCD(b, a % b) if b != 0, otherwise GCD(a, 0) = a</p>
+                    <p class="question-text">Example: GCD(48, 18) should return 6</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public static int gcd(int a, int b) {
+    // Base case: if b is 0, GCD is a
+    if (b == 0) {
+        return a;
+    }
+    // Recursive case: GCD(a, b) = GCD(b, a % b)
+    return gcd(b, a % b);
+}
+
+// gcd(48, 18)
+// gcd(48, 18) = gcd(18, 48 % 18) = gcd(18, 12)
+// gcd(18, 12) = gcd(12, 18 % 12) = gcd(12, 6)
+// gcd(12, 6) = gcd(6, 12 % 6) = gcd(6, 0)
+// gcd(6, 0) = 6 (base case)
+// Result: 6</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The Euclidean algorithm uses the property that GCD(a, b) = GCD(b, a % b). We keep applying this until b becomes 0, at which point a is the GCD. This is a classic example of recursion reducing a problem size.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Tower of Hanoi <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Solve the Tower of Hanoi puzzle recursively. Move n disks from source rod to destination rod using an auxiliary rod, following the rules:</p>
+                    <ul>
+                        <li>Only one disk can be moved at a time</li>
+                        <li>Only the top disk can be moved</li>
+                        <li>Larger disk cannot be placed on smaller disk</li>
+                    </ul>
+                    <p class="question-text">Print the moves needed to solve it.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public static void towerOfHanoi(int n, char source, char destination, char auxiliary) {
+    // Base case: only one disk
+    if (n == 1) {
+        System.out.println("Move disk 1 from " + source + " to " + destination);
+        return;
+    }
+    
+    // Step 1: Move n-1 disks from source to auxiliary
+    towerOfHanoi(n - 1, source, auxiliary, destination);
+    
+    // Step 2: Move largest disk from source to destination
+    System.out.println("Move disk " + n + " from " + source + " to " + destination);
+    
+    // Step 3: Move n-1 disks from auxiliary to destination
+    towerOfHanoi(n - 1, auxiliary, destination, source);
+}
+
+// Example: towerOfHanoi(3, 'A', 'C', 'B')
+// This will print all moves needed to move 3 disks from rod A to rod C</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The solution uses divide-and-conquer: to move n disks, we first move n-1 disks to the auxiliary rod, then move the largest disk to destination, then move n-1 disks from auxiliary to destination. The base case is moving a single disk. This is a classic recursive problem that demonstrates the power of recursion for complex problems.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Recursion</h4>
+                    <ul>
+                        <li><strong>Always define base case first:</strong> This prevents infinite recursion</li>
+                        <li><strong>Trust the recursion:</strong> Assume the recursive call works correctly</li>
+                        <li><strong>Trace through examples:</strong> Write out the call stack to understand flow</li>
+                        <li><strong>Start with simple problems:</strong> Factorial, sum, power are good starting points</li>
+                        <li><strong>Visualize the call stack:</strong> Understand how values are passed and returned</li>
+                        <li><strong>Practice with trees:</strong> Tree traversal is a natural fit for recursion</li>
+                        <li><strong>Watch for stack overflow:</strong> Deep recursion can cause stack overflow errors</li>
+                        <li><strong>Consider memoization:</strong> For problems with overlapping subproblems (like Fibonacci)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-sorting.html" class="nav-button">← Previous: Sorting Algorithms</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-classes-objects.html" class="nav-button next">Next: Classes & Objects →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

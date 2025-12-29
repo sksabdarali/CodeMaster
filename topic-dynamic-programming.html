@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn dynamic programming - solving complex problems efficiently by breaking them into overlapping subproblems.">
+    <title>Dynamic Programming - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 6: Problem Solving Techniques</span>
+                    <span class="meta-badge">⚡ Dynamic Programming</span>
+                </div>
+                <h1>Dynamic Programming</h1>
+                <p class="topic-intro">Dynamic Programming (DP) is a powerful technique for solving complex problems by breaking them into smaller overlapping subproblems, solving each once, and storing the results to avoid redundant calculations.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Dynamic Programming?</h3>
+                <p>Dynamic Programming is an optimization technique that solves problems by combining solutions to overlapping subproblems. Instead of solving the same subproblem multiple times, DP stores results in a table (memoization) and reuses them.</p>
+                
+                <h3>Why is Dynamic Programming Important?</h3>
+                <p>DP enables programs to:</p>
+                <ul>
+                    <li><strong>Optimize recursive solutions:</strong> Convert exponential time to polynomial time</li>
+                    <li><strong>Avoid redundant calculations:</strong> Solve each subproblem only once</li>
+                    <li><strong>Solve complex problems:</strong> Break down difficult problems into manageable parts</li>
+                    <li><strong>Improve efficiency:</strong> Often reduces time complexity from O(2^n) to O(n²) or O(n)</li>
+                    <li><strong>Essential for interviews:</strong> Frequently asked in coding interviews</li>
+                </ul>
+
+                <h3>Where is Dynamic Programming Used in Real Life?</h3>
+                <p>DP is used in many real-world applications:</p>
+                <ul>
+                    <li><strong>Optimization problems:</strong> Knapsack, scheduling, resource allocation</li>
+                    <li><strong>Sequence problems:</strong> Longest common subsequence, edit distance</li>
+                    <li><strong>Path finding:</strong> Shortest paths, route optimization</li>
+                    <li><strong>Game theory:</strong> Optimal strategies, minimax algorithms</li>
+                    <li><strong>Bioinformatics:</strong> DNA sequence alignment, protein folding</li>
+                    <li><strong>Financial modeling:</strong> Portfolio optimization, risk management</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Key Principles</h3>
+                <p>DP problems have two key characteristics:</p>
+                <ol>
+                    <li><strong>Overlapping Subproblems:</strong> The problem can be broken into subproblems that are reused multiple times</li>
+                    <li><strong>Optimal Substructure:</strong> The optimal solution contains optimal solutions to subproblems</li>
+                </ol>
+
+                <h3>Two Approaches to DP</h3>
+                
+                <h3>1. Top-Down (Memoization)</h3>
+                <p>Start with the original problem and recursively solve subproblems, storing results:</p>
+                <div class="code-block">
+                    <span class="code-label">Memoization Pattern:</span>
+                    <pre><code>HashMap&lt;Integer, Integer&gt; memo = new HashMap&lt;&gt;();
+
+public int solve(int n) {
+    // Base case
+    if (n <= 1) return n;
+    
+    // Check if already computed
+    if (memo.containsKey(n)) {
+        return memo.get(n);
+    }
+    
+    // Compute and store
+    int result = solve(n - 1) + solve(n - 2);
+    memo.put(n, result);
+    return result;
+}</code></pre>
+                </div>
+
+                <h3>2. Bottom-Up (Tabulation)</h3>
+                <p>Start with base cases and build up to the solution using a table:</p>
+                <div class="code-block">
+                    <span class="code-label">Tabulation Pattern:</span>
+                    <pre><code>int[] dp = new int[n + 1];
+
+// Base cases
+dp[0] = 0;
+dp[1] = 1;
+
+// Build up from base cases
+for (int i = 2; i <= n; i++) {
+    dp[i] = dp[i - 1] + dp[i - 2];
+}
+
+return dp[n];</code></pre>
+                </div>
+
+                <h3>DP Problem-Solving Framework</h3>
+                <ol>
+                    <li><strong>Identify the state:</strong> What information do we need to track?</li>
+                    <li><strong>Define the recurrence relation:</strong> How do we compute current state from previous states?</li>
+                    <li><strong>Set base cases:</strong> What are the smallest subproblems?</li>
+                    <li><strong>Choose approach:</strong> Memoization (top-down) or tabulation (bottom-up)?</li>
+                    <li><strong>Implement and optimize:</strong> Code the solution, optimize space if needed</li>
+                </ol>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of DP like:</p>
+                <ul>
+                    <li><strong>Building a pyramid:</strong> Each level depends on the level below it</li>
+                    <li><strong>Recipe with sub-recipes:</strong> Instead of making the same sub-recipe multiple times, make it once and reuse</li>
+                    <li><strong>Climbing stairs:</strong> To reach step n, you need to know how to reach steps n-1 and n-2</li>
+                    <li><strong>Filling a table:</strong> Each cell is computed from previous cells</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Dynamic Programming</h3>
+                <p>Use DP when:</p>
+                <ul>
+                    <li>Problem can be broken into overlapping subproblems</li>
+                    <li>Optimal solution contains optimal solutions to subproblems</li>
+                    <li>Naive recursive solution has exponential time complexity</li>
+                    <li>You see repeated calculations in recursive calls</li>
+                    <li>Problem asks for maximum, minimum, count, or optimal value</li>
+                </ul>
+
+                <h3>Common DP Patterns</h3>
+                <ul>
+                    <li><strong>1D DP:</strong> dp[i] depends on previous states (Fibonacci, climbing stairs)</li>
+                    <li><strong>2D DP:</strong> dp[i][j] depends on previous cells (grid problems, LCS)</li>
+                    <li><strong>Knapsack:</strong> Choosing items with constraints</li>
+                    <li><strong>Longest Increasing Subsequence:</strong> Finding longest sequence</li>
+                    <li><strong>Edit Distance:</strong> Minimum operations to transform strings</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Not identifying overlapping subproblems:</strong> Not all recursive problems need DP → Look for repeated calculations!</li>
+                    <li><strong>Wrong state definition:</strong> State doesn't capture necessary information → Rethink what to track!</li>
+                    <li><strong>Incorrect recurrence relation:</strong> Formula doesn't correctly relate states → Verify logic!</li>
+                    <li><strong>Missing base cases:</strong> Forgetting to initialize base cases → Always set base cases!</li>
+                    <li><strong>Array bounds errors:</strong> Accessing dp[-1] or dp[n+1] → Check indices carefully!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Start with recursive solution, then optimize with DP</li>
+                    <li>Draw out the state space to visualize subproblems</li>
+                    <li>Use meaningful variable names (dp, memo, cache)</li>
+                    <li>Test with small examples first</li>
+                    <li>Consider space optimization (can we reduce 2D to 1D?)</li>
+                    <li>Document the recurrence relation clearly</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Fibonacci Numbers (1D DP)</h3>
+                <p>Calculate nth Fibonacci number using DP:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example - Bottom-Up:</span>
+                    <pre><code>public static int fibonacci(int n) {
+    if (n <= 1) return n;
+    
+    int[] dp = new int[n + 1];
+    dp[0] = 0;
+    dp[1] = 1;
+    
+    for (int i = 2; i <= n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+    
+    return dp[n];
+}
+
+// Time: O(n), Space: O(n)
+// Can optimize to O(1) space by only keeping last two values</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Instead of recalculating Fibonacci numbers recursively (which would be O(2^n)), we build up from base cases. Each Fibonacci number is computed once and stored, making it O(n) time.</p>
+
+                <h3>Example 2: Climbing Stairs</h3>
+                <p>Count ways to reach top of n stairs (can climb 1 or 2 steps at a time):</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public static int climbStairs(int n) {
+    if (n <= 2) return n;
+    
+    int[] dp = new int[n + 1];
+    dp[1] = 1;  // One way: 1 step
+    dp[2] = 2;  // Two ways: 1+1 or 2
+    
+    for (int i = 3; i <= n; i++) {
+        // To reach step i, can come from step i-1 or i-2
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+    
+    return dp[n];
+}
+
+// This is actually Fibonacci sequence!
+// dp[n] = ways to reach step n</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> To reach step n, you can come from step n-1 (then take 1 step) or step n-2 (then take 2 steps). So ways[n] = ways[n-1] + ways[n-2]. This is the same recurrence as Fibonacci!</p>
+
+                <h3>Example 3: Coin Change (2D DP)</h3>
+                <p>Find minimum coins needed to make amount using given coin denominations:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public static int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, amount + 1);  // Initialize with large value
+    dp[0] = 0;  // Base case: 0 coins for amount 0
+    
+    for (int i = 1; i <= amount; i++) {
+        for (int coin : coins) {
+            if (coin <= i) {
+                // Use this coin + minimum coins for remaining amount
+                dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+            }
+        }
+    }
+    
+    return dp[amount] > amount ? -1 : dp[amount];
+}
+
+// dp[i] = minimum coins to make amount i
+// For each coin, try using it and see if it gives better solution</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> For each amount from 1 to target, we try each coin. If using a coin gives us a better (smaller) solution than what we have, we update dp[i]. This builds up the optimal solution from smaller amounts.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Fibonacci with Memoization <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Implement Fibonacci using top-down memoization. Calculate fib(10) efficiently.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>HashMap&lt;Integer, Integer&gt; memo = new HashMap&lt;&gt;();
+
+public int fibonacci(int n) {
+    // Base cases
+    if (n <= 1) {
+        return n;
+    }
+    
+    // Check memo
+    if (memo.containsKey(n)) {
+        return memo.get(n);
+    }
+    
+    // Compute and store
+    int result = fibonacci(n - 1) + fibonacci(n - 2);
+    memo.put(n, result);
+    return result;
+}
+
+// Usage
+int result = fibonacci(10);
+System.out.println("Fibonacci(10) = " + result);
+// Output: Fibonacci(10) = 55</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a HashMap to store previously computed Fibonacci numbers. When we need fib(n), we first check if we've computed it before. If yes, we return the stored value. If no, we compute it recursively and store it. This prevents recalculating the same values multiple times.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Maximum Subarray Sum <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Find the maximum sum of any contiguous subarray in <code>{-2, 1, -3, 4, -1, 2, 1, -5, 4}</code>.</p>
+                    <p class="question-text">This is Kadane's algorithm, a classic DP problem.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+
+int maxEndingHere = arr[0];  // Max sum ending at current position
+int maxSoFar = arr[0];       // Overall maximum sum
+
+for (int i = 1; i < arr.length; i++) {
+    // Either extend previous subarray or start new one
+    maxEndingHere = Math.max(arr[i], maxEndingHere + arr[i]);
+    maxSoFar = Math.max(maxSoFar, maxEndingHere);
+}
+
+System.out.println("Maximum subarray sum: " + maxSoFar);
+// Output: Maximum subarray sum: 6 (subarray: [4, -1, 2, 1])</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> At each position, we decide: should we extend the previous subarray or start a new one? We keep the maximum sum ending at the current position and the overall maximum. This is a space-optimized 1D DP solution - we only need the previous state, not the entire array.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Longest Common Subsequence <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Find the length of the longest common subsequence (LCS) between "ABCDGH" and "AEDFHR".</p>
+                    <p class="question-text">A subsequence doesn't need to be contiguous. Example: "ADH" is a subsequence of both.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public static int lcs(String s1, String s2) {
+    int m = s1.length();
+    int n = s2.length();
+    int[][] dp = new int[m + 1][n + 1];
+    
+    // Base case: LCS of empty strings is 0
+    // dp[0][j] = 0 and dp[i][0] = 0 (already initialized)
+    
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (s1.charAt(i - 1) == s2.charAt(j - 1)) {
+                // Characters match: extend LCS
+                dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+                // Characters don't match: take maximum
+                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+        }
+    }
+    
+    return dp[m][n];
+}
+
+// Usage
+int result = lcs("ABCDGH", "AEDFHR");
+System.out.println("LCS length: " + result);
+// Output: LCS length: 3 ("ADH")</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a 2D DP table where dp[i][j] represents the LCS length of first i characters of s1 and first j characters of s2. If characters match, we extend the LCS. If they don't match, we take the maximum of either skipping a character from s1 or s2. This builds up the solution from smaller subproblems.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Dynamic Programming</h4>
+                    <ul>
+                        <li><strong>Start with recursion:</strong> Understand the recursive solution first, then optimize</li>
+                        <li><strong>Look for patterns:</strong> Many DP problems follow similar patterns (1D, 2D, knapsack)</li>
+                        <li><strong>Draw the state space:</strong> Visualize how subproblems relate to each other</li>
+                        <li><strong>Identify overlapping subproblems:</strong> If you see repeated calculations, DP can help</li>
+                        <li><strong>Practice both approaches:</strong> Memoization (top-down) and tabulation (bottom-up)</li>
+                        <li><strong>Start simple:</strong> Begin with Fibonacci, climbing stairs before complex problems</li>
+                        <li><strong>Understand the recurrence:</strong> The formula relating states is key to DP</li>
+                        <li><strong>Space optimization:</strong> Often you can reduce space complexity by only keeping needed states</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-sliding-window.html" class="nav-button">← Previous: Sliding Window</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-time-complexity.html" class="nav-button next">Next: Time & Space Complexity →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

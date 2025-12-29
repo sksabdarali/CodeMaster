@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn the two pointers technique for efficient array and string manipulation.">
+    <title>Two Pointers Technique - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link">
+                    <h1 class="logo">📚 CodeMaster</h1>
+                </a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 6: Problem Solving Techniques</span>
+                    <span class="meta-badge">👆 Two Pointers Technique</span>
+                </div>
+                <h1>Two Pointers Technique</h1>
+                <p class="topic-intro">The two pointers technique uses two pointers (indices) to traverse an array or string simultaneously, often reducing time complexity from O(n²) to O(n).</p>
+            </div>
+
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is the Two Pointers Technique?</h3>
+                <p>Two pointers is an algorithmic pattern where you use two pointers (indices) that move through a data structure, typically from different positions or at different speeds.</p>
+                
+                <h3>Why is it Important?</h3>
+                <ul>
+                    <li><strong>Efficiency:</strong> Reduces time complexity significantly</li>
+                    <li><strong>Space optimization:</strong> Often uses O(1) extra space</li>
+                    <li><strong>Common pattern:</strong> Frequently used in coding interviews</li>
+                    <li><strong>Elegant solutions:</strong> Provides clean, readable code</li>
+                </ul>
+
+                <h3>Real-World Applications</h3>
+                <ul>
+                    <li>Finding pairs in sorted arrays</li>
+                    <li>Reversing strings/arrays</li>
+                    <li>Detecting palindromes</li>
+                    <li>Removing duplicates</li>
+                    <li>Merging sorted arrays</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Two Pointers</h3>
+                
+                <h4>1. Opposite Ends</h4>
+                <p>One pointer starts at the beginning, one at the end, moving toward each other.</p>
+                <div class="code-block">
+                    <span class="code-label">Pattern:</span>
+                    <pre><code>left = 0
+right = array.length - 1
+
+while (left < right) {
+    // Process elements
+    left++    // Move left pointer right
+    right--   // Move right pointer left
+}</code></pre>
+                </div>
+
+                <h4>2. Same Direction</h4>
+                <p>Both pointers start at the beginning, moving in the same direction at different speeds.</p>
+                <div class="code-block">
+                    <span class="code-label">Pattern:</span>
+                    <pre><code>slow = 0
+fast = 0
+
+while (fast < array.length) {
+    // Process elements
+    slow++    // Move slow pointer
+    fast++    // Move fast pointer (maybe faster)
+}</code></pre>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Two Pointers</h3>
+                <ul>
+                    <li>Sorted arrays or strings</li>
+                    <li>Need to find pairs or triplets</li>
+                    <li>Reversing or rearranging elements</li>
+                    <li>Removing duplicates in-place</li>
+                    <li>Problems that can be solved with nested loops (consider optimization)</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li>Not handling edge cases (empty array, single element)</li>
+                    <li>Incorrect boundary conditions (left <= right vs left < right)</li>
+                    <li>Moving pointers incorrectly</li>
+                    <li>Forgetting to check array bounds</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Reverse Array</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] arr = {1, 2, 3, 4, 5};
+int left = 0;
+int right = arr.length - 1;
+
+while (left < right) {
+    // Swap elements
+    int temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+    
+    left++;
+    right--;
+}
+// Array is now: {5, 4, 3, 2, 1}</code></pre>
+                </div>
+
+                <h3>Example 2: Find Pair Sum</h3>
+                <p>Find two numbers in sorted array that sum to target.</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] arr = {1, 3, 5, 7, 9};
+int target = 10;
+int left = 0;
+int right = arr.length - 1;
+
+while (left < right) {
+    int sum = arr[left] + arr[right];
+    if (sum == target) {
+        System.out.println("Found: " + arr[left] + " + " + arr[right]);
+        break;
+    } else if (sum < target) {
+        left++;  // Need larger sum
+    } else {
+        right--; // Need smaller sum
+    }
+}
+// Output: Found: 3 + 7</code></pre>
+                </div>
+
+                <h3>Example 3: Remove Duplicates</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] arr = {1, 1, 2, 2, 3, 4, 4, 5};
+int slow = 0;
+
+for (int fast = 1; fast < arr.length; fast++) {
+    if (arr[fast] != arr[slow]) {
+        slow++;
+        arr[slow] = arr[fast];
+    }
+}
+// First (slow + 1) elements are unique</code></pre>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Check Palindrome <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Check if a string is a palindrome using two pointers. Example: "racecar" is a palindrome.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>String str = "racecar";
+int left = 0;
+int right = str.length() - 1;
+boolean isPalindrome = true;
+
+while (left < right) {
+    if (str.charAt(left) != str.charAt(right)) {
+        isPalindrome = false;
+        break;
+    }
+    left++;
+    right--;
+}
+
+System.out.println("Is palindrome: " + isPalindrome);
+// Output: Is palindrome: true</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Three Sum <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Find three numbers in sorted array that sum to zero: <code>{-4, -1, 0, 1, 2, 3}</code></p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {-4, -1, 0, 1, 2, 3};
+
+for (int i = 0; i < arr.length - 2; i++) {
+    int left = i + 1;
+    int right = arr.length - 1;
+    
+    while (left < right) {
+        int sum = arr[i] + arr[left] + arr[right];
+        if (sum == 0) {
+            System.out.println(arr[i] + ", " + arr[left] + ", " + arr[right]);
+            break;
+        } else if (sum < 0) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+}
+// Output: -1, 0, 1</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Container With Most Water <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Given heights array <code>{1, 8, 6, 2, 5, 4, 8, 3, 7}</code>, find two lines that form a container holding the most water.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] heights = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+int left = 0;
+int right = heights.length - 1;
+int maxArea = 0;
+
+while (left < right) {
+    int width = right - left;
+    int height = Math.min(heights[left], heights[right]);
+    int area = width * height;
+    maxArea = Math.max(maxArea, area);
+    
+    if (heights[left] < heights[right]) {
+        left++;
+    } else {
+        right--;
+    }
+}
+
+System.out.println("Max area: " + maxArea);
+// Output: Max area: 49</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="topic-nav">
+                <a href="roadmap.html" class="nav-button">← Back to Roadmap</a>
+                <a href="topic-time-complexity.html" class="nav-button next">Next: Time & Space Complexity →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

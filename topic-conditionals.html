@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about conditional statements - making decisions in your programs with if-else and switch statements.">
+    <title>Conditional Statements - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 2: Control Flow & Logic</span>
+                    <span class="meta-badge">🔀 Conditional Statements</span>
+                </div>
+                <h1>Conditional Statements</h1>
+                <p class="topic-intro">Conditional statements allow your program to make decisions. They execute different code based on whether conditions are true or false, making programs dynamic and responsive.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Conditional Statements?</h3>
+                <p>Conditional statements are programming constructs that allow your code to make decisions. They check if a condition is true or false, and then execute different code blocks based on the result. Think of them as "if-then" logic in everyday life.</p>
+                
+                <h3>Why are Conditional Statements Important?</h3>
+                <p>Conditionals enable programs to:</p>
+                <ul>
+                    <li><strong>Make decisions:</strong> Choose different actions based on different situations</li>
+                    <li><strong>Handle different cases:</strong> Respond appropriately to various inputs or states</li>
+                    <li><strong>Validate data:</strong> Check if input meets certain requirements</li>
+                    <li><strong>Control program flow:</strong> Direct the program to take different paths</li>
+                </ul>
+
+                <h3>Where are Conditionals Used in Real Life?</h3>
+                <p>Conditionals are everywhere in programming! When you:</p>
+                <ul>
+                    <li>Log into a website → "If password is correct, allow access; else, show error"</li>
+                    <li>Get a discount → "If total > $100, apply 10% discount"</li>
+                    <li>Play a game → "If health <= 0, game over"</li>
+                    <li>Check weather app → "If temperature < 32°F, show snow icon"</li>
+                    <li>Validate forms → "If email is invalid, show error message"</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Conditional Statements</h3>
+                <p>There are three main types of conditionals:</p>
+                
+                <h3>1. If Statement</h3>
+                <p>Executes code only if a condition is true:</p>
+                <div class="code-block">
+                    <span class="code-label">If Statement Structure:</span>
+                    <pre><code>if (condition) {
+    // code to execute if condition is true
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Check if a number is positive</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int number = 5;
+if (number > 0) {
+    System.out.println("The number is positive");
+}</code></pre>
+                </div>
+
+                <h3>2. If-Else Statement</h3>
+                <p>Executes one block if condition is true, another if false:</p>
+                <div class="code-block">
+                    <span class="code-label">If-Else Structure:</span>
+                    <pre><code>if (condition) {
+    // code if condition is true
+} else {
+    // code if condition is false
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Determine if a number is even or odd</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int number = 7;
+if (number % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}</code></pre>
+                </div>
+
+                <h3>3. If-Else If-Else Statement</h3>
+                <p>Handles multiple conditions in sequence:</p>
+                <div class="code-block">
+                    <span class="code-label">If-Else If-Else Structure:</span>
+                    <pre><code>if (condition1) {
+    // code if condition1 is true
+} else if (condition2) {
+    // code if condition2 is true
+} else {
+    // code if all conditions are false
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Grade classification</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int score = 85;
+if (score >= 90) {
+    System.out.println("Grade: A");
+} else if (score >= 80) {
+    System.out.println("Grade: B");
+} else if (score >= 70) {
+    System.out.println("Grade: C");
+} else {
+    System.out.println("Grade: F");
+}</code></pre>
+                </div>
+
+                <h3>4. Switch Statement</h3>
+                <p>Useful when checking a variable against multiple specific values:</p>
+                <div class="code-block">
+                    <span class="code-label">Switch Structure:</span>
+                    <pre><code>switch (variable) {
+    case value1:
+        // code for value1
+        break;
+    case value2:
+        // code for value2
+        break;
+    default:
+        // code if no case matches
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Day of week</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int day = 3;
+switch (day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+    default:
+        System.out.println("Other day");
+}</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of conditionals like decision-making in real life:</p>
+                <ul>
+                    <li><strong>If statement:</strong> "If it's raining, bring an umbrella"</li>
+                    <li><strong>If-else:</strong> "If it's raining, bring an umbrella; else, bring sunglasses"</li>
+                    <li><strong>If-else if:</strong> "If temperature > 80°F, wear shorts; else if > 60°F, wear pants; else, wear jacket"</li>
+                    <li><strong>Switch:</strong> "If day is Monday, go to work; if Tuesday, go to gym; if Wednesday, go to class..."</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think About Conditionals</h3>
+                <p>When solving problems with conditionals:</p>
+                <ol>
+                    <li><strong>Identify the decision:</strong> What choice does your program need to make?</li>
+                    <li><strong>Define the condition:</strong> What must be true or false?</li>
+                    <li><strong>List all cases:</strong> What are all possible outcomes?</li>
+                    <li><strong>Choose the right structure:</strong> Simple if? If-else? Multiple conditions? Switch?</li>
+                    <li><strong>Order conditions carefully:</strong> Check more specific conditions first</li>
+                </ol>
+
+                <h3>When to Use Each Type</h3>
+                <ul>
+                    <li><strong>If:</strong> Single condition, only need to do something when true</li>
+                    <li><strong>If-else:</strong> Two outcomes, need to handle both true and false cases</li>
+                    <li><strong>If-else if:</strong> Multiple conditions that are mutually exclusive</li>
+                    <li><strong>Switch:</strong> Checking one variable against many specific constant values</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Using = instead of ==:</strong> <code>=</code> assigns, <code>==</code> compares → Use == for comparisons!</li>
+                    <li><strong>Missing braces:</strong> Always use braces even for single statements</li>
+                    <li><strong>Forgetting break in switch:</strong> Without break, execution falls through to next case</li>
+                    <li><strong>Wrong condition order:</strong> Check specific conditions before general ones</li>
+                    <li><strong>Overlapping conditions:</strong> Make sure conditions don't overlap unintentionally</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use clear, descriptive condition names</li>
+                    <li>Always use braces for code blocks, even single statements</li>
+                    <li>Order conditions from most specific to most general</li>
+                    <li>Use switch for multiple constant value checks</li>
+                    <li>Include default/else cases when appropriate</li>
+                    <li>Keep conditions simple and readable</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Age Verification</h3>
+                <p>Check if a person is old enough to vote:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int age = 20;
+int votingAge = 18;
+
+if (age >= votingAge) {
+    System.out.println("You are eligible to vote!");
+} else {
+    int yearsToWait = votingAge - age;
+    System.out.println("You need to wait " + yearsToWait + " more years to vote.");
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use an if-else statement to check if the age meets the voting requirement. If true, we display eligibility; if false, we calculate and display how many years remain.</p>
+
+                <h3>Example 2: Grade Calculator</h3>
+                <p>Determine letter grade based on score:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int score = 87;
+
+if (score >= 90) {
+    System.out.println("Grade: A");
+} else if (score >= 80) {
+    System.out.println("Grade: B");
+} else if (score >= 70) {
+    System.out.println("Grade: C");
+} else if (score >= 60) {
+    System.out.println("Grade: D");
+} else {
+    System.out.println("Grade: F");
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use if-else if to check multiple grade ranges. The conditions are ordered from highest to lowest, so once a condition is true, the rest are skipped. This ensures each score gets the correct grade.</p>
+
+                <h3>Example 3: Day of Week with Switch</h3>
+                <p>Display the day name based on a number:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int dayNumber = 5;
+
+switch (dayNumber) {
+    case 1:
+        System.out.println("Monday");
+        break;
+    case 2:
+        System.out.println("Tuesday");
+        break;
+    case 3:
+        System.out.println("Wednesday");
+        break;
+    case 4:
+        System.out.println("Thursday");
+        break;
+    case 5:
+        System.out.println("Friday");
+        break;
+    case 6:
+        System.out.println("Saturday");
+        break;
+    case 7:
+        System.out.println("Sunday");
+        break;
+    default:
+        System.out.println("Invalid day number");
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Switch is perfect for checking one variable against multiple constant values. Each case handles a specific day number, and the default case handles invalid input. The <code>break</code> statements prevent execution from falling through to the next case.</p>
+
+                <h3>Example 4: Login Validation</h3>
+                <p>Check username and password:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>String username = "admin";
+String password = "secret123";
+String correctUsername = "admin";
+String correctPassword = "secret123";
+
+if (username.equals(correctUsername) && password.equals(correctPassword)) {
+    System.out.println("Login successful!");
+} else if (!username.equals(correctUsername)) {
+    System.out.println("Invalid username");
+} else {
+    System.out.println("Invalid password");
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use logical AND (&&) to check both conditions together. If both are correct, login succeeds. Otherwise, we check which one is wrong and display an appropriate error message. Notice we use <code>.equals()</code> for string comparison, not ==.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Positive or Negative <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Write a program that checks if a number is positive, negative, or zero. Display an appropriate message for each case.</p>
+                    <p class="question-text">Test with: number = -5, number = 0, number = 10</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int number = -5;  // Try with -5, 0, and 10
+
+if (number > 0) {
+    System.out.println("The number is positive");
+} else if (number < 0) {
+    System.out.println("The number is negative");
+} else {
+    System.out.println("The number is zero");
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use if-else if-else to handle three cases: positive (> 0), negative (< 0), and zero (== 0). The else case handles zero since it's the only remaining possibility after checking positive and negative.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Discount Calculator <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create a program that calculates the final price after applying a discount based on purchase amount:</p>
+                    <ul>
+                        <li>If purchase >= $100: 20% discount</li>
+                        <li>Else if purchase >= $50: 10% discount</li>
+                        <li>Else if purchase >= $25: 5% discount</li>
+                        <li>Else: No discount</li>
+                    </ul>
+                    <p class="question-text">Calculate and display the original price, discount percentage, discount amount, and final price.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>double purchaseAmount = 75.0;
+double discountPercent = 0;
+double discountAmount = 0;
+
+// Determine discount based on purchase amount
+if (purchaseAmount >= 100) {
+    discountPercent = 20;
+} else if (purchaseAmount >= 50) {
+    discountPercent = 10;
+} else if (purchaseAmount >= 25) {
+    discountPercent = 5;
+} else {
+    discountPercent = 0;
+}
+
+// Calculate discount and final price
+discountAmount = purchaseAmount * (discountPercent / 100.0);
+double finalPrice = purchaseAmount - discountAmount;
+
+// Display results
+System.out.println("Original Price: $" + purchaseAmount);
+System.out.println("Discount: " + discountPercent + "%");
+System.out.println("Discount Amount: $" + discountAmount);
+System.out.println("Final Price: $" + finalPrice);</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use if-else if to check purchase amount ranges from highest to lowest. Once we determine the discount percentage, we calculate the discount amount and subtract it from the original price to get the final price. The conditions are ordered correctly so higher amounts get checked first.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Season Detector <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Create a program that determines the season based on the month number (1-12):</p>
+                    <ul>
+                        <li>December (12), January (1), February (2): Winter</li>
+                        <li>March (3), April (4), May (5): Spring</li>
+                        <li>June (6), July (7), August (8): Summer</li>
+                        <li>September (9), October (10), November (11): Fall</li>
+                    </ul>
+                    <p class="question-text">Use a switch statement to solve this problem. Handle invalid month numbers as well.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int month = 7;
+
+switch (month) {
+    case 12:
+    case 1:
+    case 2:
+        System.out.println("Winter");
+        break;
+    case 3:
+    case 4:
+    case 5:
+        System.out.println("Spring");
+        break;
+    case 6:
+    case 7:
+    case 8:
+        System.out.println("Summer");
+        break;
+    case 9:
+    case 10:
+    case 11:
+        System.out.println("Fall");
+        break;
+    default:
+        System.out.println("Invalid month number");
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a switch statement with multiple cases for each season. Notice how we can list multiple case labels before a code block - this is called "fall-through" and is useful when multiple values should execute the same code. Each season group ends with a break to prevent falling through to the next season. The default case handles invalid month numbers.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Conditionals</h4>
+                    <ul>
+                        <li><strong>Start with simple if:</strong> Master basic conditionals before moving to complex nested structures</li>
+                        <li><strong>Remember == vs =:</strong> == compares, = assigns - this is a very common mistake!</li>
+                        <li><strong>Use braces always:</strong> Even for single statements, braces make code clearer and prevent bugs</li>
+                        <li><strong>Order matters:</strong> Check specific conditions before general ones in if-else if chains</li>
+                        <li><strong>Don't forget break:</strong> In switch statements, break prevents falling through to next case</li>
+                        <li><strong>Test all branches:</strong> Make sure you test both true and false paths of your conditionals</li>
+                        <li><strong>Use switch for constants:</strong> Switch is great for checking one variable against multiple constant values</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-input-output.html" class="nav-button">← Previous: Input & Output</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-loops.html" class="nav-button next">Next: Loops →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

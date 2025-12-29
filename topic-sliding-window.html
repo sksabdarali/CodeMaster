@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn the sliding window technique for optimizing subarray and substring problems.">
+    <title>Sliding Window - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 6: Problem Solving Techniques</span>
+                    <span class="meta-badge">🪟 Sliding Window</span>
+                </div>
+                <h1>Sliding Window</h1>
+                <p class="topic-intro">The sliding window technique maintains a window (subarray/substring) that slides through the data structure, efficiently solving problems involving contiguous subarrays or substrings.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is the Sliding Window Technique?</h3>
+                <p>The sliding window technique uses a window (a range of elements) that "slides" through an array or string. Instead of recalculating everything for each window position, we efficiently update the window by adding new elements and removing old ones.</p>
+                
+                <h3>Why is Sliding Window Important?</h3>
+                <p>Sliding window enables programs to:</p>
+                <ul>
+                    <li><strong>Optimize subarray problems:</strong> Reduce O(n²) or O(n³) to O(n)</li>
+                    <li><strong>Efficient processing:</strong> Avoid recalculating overlapping regions</li>
+                    <li><strong>Space efficiency:</strong> Often uses O(1) or O(k) extra space</li>
+                    <li><strong>Common pattern:</strong> Frequently appears in coding interviews</li>
+                    <li><strong>Real-world applications:</strong> Used in network protocols, data streaming</li>
+                </ul>
+
+                <h3>Where is Sliding Window Used in Real Life?</h3>
+                <p>Sliding window is everywhere in programming:</p>
+                <ul>
+                    <li><strong>Network protocols:</strong> TCP window size management</li>
+                    <li><strong>Data streaming:</strong> Processing data in chunks</li>
+                    <li><strong>String matching:</strong> Finding patterns in text</li>
+                    <li><strong>Time series analysis:</strong> Moving averages, maximums</li>
+                    <li><strong>Subarray problems:</strong> Maximum sum, longest substring</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Sliding Windows</h3>
+                <p>There are two main types:</p>
+                
+                <h3>1. Fixed Size Window</h3>
+                <p>The window size remains constant as it slides:</p>
+                <div class="code-block">
+                    <span class="code-label">Fixed Window Pattern:</span>
+                    <pre><code>int windowSize = k;
+int left = 0;
+int right = 0;
+
+// Expand window to size k
+while (right < k) {
+    // Add arr[right] to window
+    right++;
+}
+
+// Slide the window
+while (right < arr.length) {
+    // Process current window
+    // Remove arr[left], add arr[right]
+    left++;
+    right++;
+}</code></pre>
+                </div>
+
+                <h3>2. Variable Size Window</h3>
+                <p>The window size changes based on conditions:</p>
+                <div class="code-block">
+                    <span class="code-label">Variable Window Pattern:</span>
+                    <pre><code>int left = 0;
+int right = 0;
+
+while (right < arr.length) {
+    // Add arr[right] to window
+    right++;
+    
+    // Shrink window if condition violated
+    while (condition is violated) {
+        // Remove arr[left]
+        left++;
+    }
+    
+    // Process/update result
+}</code></pre>
+                </div>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Window:</strong> The current subarray/substring being considered</li>
+                    <li><strong>Left pointer:</strong> Start of the window</li>
+                    <li><strong>Right pointer:</strong> End of the window</li>
+                    <li><strong>Expansion:</strong> Moving right pointer to include new elements</li>
+                    <li><strong>Contraction:</strong> Moving left pointer to exclude elements</li>
+                    <li><strong>Invariant:</strong> Property that must be maintained in the window</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of sliding window like:</p>
+                <ul>
+                    <li><strong>Moving average:</strong> Like calculating average temperature over a week - as days pass, you remove the oldest day and add the newest</li>
+                    <li><strong>Security camera:</strong> The camera view "slides" along, always showing a fixed-width view</li>
+                    <li><strong>Reading a book:</strong> Your reading window moves forward, but you only focus on the current page</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Sliding Window</h3>
+                <p>Use sliding window when:</p>
+                <ul>
+                    <li>Problem involves subarrays or substrings</li>
+                    <li>You need to find maximum/minimum/longest/shortest subarray</li>
+                    <li>Problem asks for contiguous elements</li>
+                    <li>You can optimize a nested loop solution</li>
+                    <li>Window condition can be maintained incrementally</li>
+                </ul>
+
+                <h3>Problem-Solving Steps</h3>
+                <ol>
+                    <li><strong>Identify the window:</strong> What subarray/substring are we looking for?</li>
+                    <li><strong>Determine window type:</strong> Fixed size or variable size?</li>
+                    <li><strong>Define the condition:</strong> What property must the window maintain?</li>
+                    <li><strong>Initialize pointers:</strong> Set left and right pointers</li>
+                    <li><strong>Expand window:</strong> Move right pointer, add elements</li>
+                    <li><strong>Contract window:</strong> Move left pointer if condition violated</li>
+                    <li><strong>Update result:</strong> Track the best window found</li>
+                </ol>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Not updating window state:</strong> Forgetting to remove left element when sliding → Always update!</li>
+                    <li><strong>Wrong boundary conditions:</strong> Off-by-one errors with indices → Double-check bounds!</li>
+                    <li><strong>Not handling empty window:</strong> Edge case when no valid window exists → Check for empty!</li>
+                    <li><strong>Inefficient updates:</strong> Recalculating entire window → Update incrementally!</li>
+                    <li><strong>Wrong window type:</strong> Using fixed when variable needed → Understand problem requirements!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Maintain window state incrementally (don't recalculate from scratch)</li>
+                    <li>Use hash maps or arrays to track window contents efficiently</li>
+                    <li>Handle edge cases: empty array, window larger than array</li>
+                    <li>Think about what to track: sum, count, frequency, etc.</li>
+                    <li>Update result at appropriate times (after expansion, after contraction, or both)</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Maximum Sum of Subarray (Fixed Window)</h3>
+                <p>Find maximum sum of any subarray of size k:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] arr = {2, 1, 5, 1, 3, 2};
+int k = 3;  // Window size
+int maxSum = 0;
+int windowSum = 0;
+
+// Calculate sum of first window
+for (int i = 0; i < k; i++) {
+    windowSum += arr[i];
+}
+maxSum = windowSum;
+
+// Slide the window
+for (int i = k; i < arr.length; i++) {
+    windowSum = windowSum - arr[i - k] + arr[i];  // Remove left, add right
+    maxSum = Math.max(maxSum, windowSum);
+}
+
+System.out.println("Maximum sum: " + maxSum);
+// Output: Maximum sum: 9 (subarray: [5, 1, 3])</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We calculate the sum of the first window, then slide it by subtracting the leftmost element and adding the new rightmost element. This avoids recalculating the entire sum each time.</p>
+
+                <h3>Example 2: Longest Substring Without Repeating Characters (Variable Window)</h3>
+                <p>Find the length of longest substring without repeating characters:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>String s = "abcabcbb";
+HashMap&lt;Character, Integer&gt; map = new HashMap&lt;&gt;();
+int left = 0;
+int maxLength = 0;
+
+for (int right = 0; right < s.length(); right++) {
+    char c = s.charAt(right);
+    
+    // If character already in window, move left pointer
+    if (map.containsKey(c) && map.get(c) >= left) {
+        left = map.get(c) + 1;
+    }
+    
+    map.put(c, right);
+    maxLength = Math.max(maxLength, right - left + 1);
+}
+
+System.out.println("Longest substring length: " + maxLength);
+// Output: Longest substring length: 3 ("abc")</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We expand the window by moving the right pointer. When we encounter a duplicate character, we contract the window by moving the left pointer past the previous occurrence. We track the maximum window size seen.</p>
+
+                <h3>Example 3: Minimum Size Subarray Sum (Variable Window)</h3>
+                <p>Find the minimum length subarray with sum >= target:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] arr = {2, 3, 1, 2, 4, 3};
+int target = 7;
+int left = 0;
+int minLength = Integer.MAX_VALUE;
+int windowSum = 0;
+
+for (int right = 0; right < arr.length; right++) {
+    windowSum += arr[right];  // Expand window
+    
+    // Shrink window while sum >= target
+    while (windowSum >= target) {
+        minLength = Math.min(minLength, right - left + 1);
+        windowSum -= arr[left];  // Remove left element
+        left++;  // Shrink window
+    }
+}
+
+System.out.println("Minimum length: " + minLength);
+// Output: Minimum length: 2 (subarray: [4, 3])</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We expand the window until the sum meets or exceeds the target. Then we shrink the window from the left while the condition is still satisfied, tracking the minimum length. This finds the smallest valid subarray.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Average of Subarrays <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Given array <code>{1, 3, 2, 6, -1, 4, 1, 8, 2}</code> and k=5, find the average of all subarrays of size 5.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {1, 3, 2, 6, -1, 4, 1, 8, 2};
+int k = 5;
+double[] averages = new double[arr.length - k + 1];
+double windowSum = 0;
+
+// Calculate first window
+for (int i = 0; i < k; i++) {
+    windowSum += arr[i];
+}
+averages[0] = windowSum / k;
+
+// Slide window
+for (int i = k; i < arr.length; i++) {
+    windowSum = windowSum - arr[i - k] + arr[i];
+    averages[i - k + 1] = windowSum / k;
+}
+
+// Output averages
+for (double avg : averages) {
+    System.out.print(avg + " ");
+}
+// Output: 2.2 2.8 2.4 3.6 2.8</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a fixed-size sliding window. We calculate the sum of the first window, then slide it by removing the leftmost element and adding the new rightmost element. We divide by k to get the average.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Longest Substring with K Distinct Characters <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Find the length of the longest substring with at most k distinct characters in string "araaci" with k=2.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>String s = "araaci";
+int k = 2;
+HashMap&lt;Character, Integer&gt; charCount = new HashMap&lt;&gt;();
+int left = 0;
+int maxLength = 0;
+
+for (int right = 0; right < s.length(); right++) {
+    char c = s.charAt(right);
+    charCount.put(c, charCount.getOrDefault(c, 0) + 1);
+    
+    // Shrink window if more than k distinct characters
+    while (charCount.size() > k) {
+        char leftChar = s.charAt(left);
+        charCount.put(leftChar, charCount.get(leftChar) - 1);
+        if (charCount.get(leftChar) == 0) {
+            charCount.remove(leftChar);
+        }
+        left++;
+    }
+    
+    maxLength = Math.max(maxLength, right - left + 1);
+}
+
+System.out.println("Longest substring length: " + maxLength);
+// Output: Longest substring length: 4 ("araa")</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a variable-size window. We expand by adding characters and tracking their frequencies. When we have more than k distinct characters, we shrink the window from the left until we're back to k distinct characters. We track the maximum window size.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Maximum Sum Subarray of Size K <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Given array <code>{1, 4, 2, 10, 23, 3, 1, 0, 20}</code> and k=4, find the maximum sum subarray of size k.</p>
+                    <p class="question-text">Also find the starting index of this subarray.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] arr = {1, 4, 2, 10, 23, 3, 1, 0, 20};
+int k = 4;
+int maxSum = 0;
+int windowSum = 0;
+int startIndex = 0;
+
+// Calculate first window
+for (int i = 0; i < k; i++) {
+    windowSum += arr[i];
+}
+maxSum = windowSum;
+
+// Slide window
+for (int i = k; i < arr.length; i++) {
+    windowSum = windowSum - arr[i - k] + arr[i];
+    if (windowSum > maxSum) {
+        maxSum = windowSum;
+        startIndex = i - k + 1;  // Update start index
+    }
+}
+
+System.out.println("Maximum sum: " + maxSum);
+System.out.println("Starting index: " + startIndex);
+System.out.println("Subarray: [" + arr[startIndex] + ", " + 
+                   arr[startIndex + 1] + ", " + 
+                   arr[startIndex + 2] + ", " + 
+                   arr[startIndex + 3] + "]");
+// Output: Maximum sum: 39
+//         Starting index: 1
+//         Subarray: [4, 2, 10, 23]</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a fixed-size sliding window. We calculate the sum of the first window, then slide it efficiently. When we find a larger sum, we update both the maximum sum and the starting index. This allows us to track not just the maximum value but also where it occurs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Sliding Window</h4>
+                    <ul>
+                        <li><strong>Identify the pattern:</strong> Look for subarray/substring problems</li>
+                        <li><strong>Choose window type:</strong> Fixed size for known size, variable for conditions</li>
+                        <li><strong>Maintain state efficiently:</strong> Update incrementally, don't recalculate</li>
+                        <li><strong>Use hash maps:</strong> Track frequencies or counts in the window</li>
+                        <li><strong>Handle edge cases:</strong> Empty array, window larger than array</li>
+                        <li><strong>Practice both types:</strong> Fixed and variable size windows</li>
+                        <li><strong>Visualize the window:</strong> Draw out how the window moves</li>
+                        <li><strong>Track invariants:</strong> Know what property the window must maintain</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-two-pointers.html" class="nav-button">← Previous: Two Pointers Technique</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-dynamic-programming.html" class="nav-button next">Next: Dynamic Programming →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

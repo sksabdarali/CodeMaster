@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about trees and graphs - hierarchical and network data structures.">
+    <title>Trees & Graphs - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 7: Advanced Concepts & Optimization</span>
+                    <span class="meta-badge">🌲 Trees & Graphs</span>
+                </div>
+                <h1>Trees & Graphs</h1>
+                <p class="topic-intro">Trees and graphs are fundamental data structures for representing hierarchical relationships and networks. They're essential for modeling complex relationships in computer science.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Trees and Graphs?</h3>
+                <p>A <strong>tree</strong> is a hierarchical data structure with nodes connected by edges, with exactly one path between any two nodes. A <strong>graph</strong> is a more general structure where nodes (vertices) can be connected in any way, allowing multiple paths and cycles.</p>
+                
+                <h3>Why are Trees and Graphs Important?</h3>
+                <p>Trees and graphs enable programs to:</p>
+                <ul>
+                    <li><strong>Model relationships:</strong> Represent hierarchical and network structures</li>
+                    <li><strong>Organize data:</strong> Efficiently store and retrieve information</li>
+                    <li><strong>Solve complex problems:</strong> Many algorithms rely on tree/graph traversal</li>
+                    <li><strong>Optimize searches:</strong> Binary search trees provide fast lookups</li>
+                    <li><strong>Represent real-world systems:</strong> Social networks, file systems, networks</li>
+                </ul>
+
+                <h3>Where are Trees and Graphs Used in Real Life?</h3>
+                <p>Trees and graphs are everywhere:</p>
+                <ul>
+                    <li><strong>Trees:</strong> File systems, organization charts, decision trees, HTML DOM, database indexes</li>
+                    <li><strong>Graphs:</strong> Social networks, maps/navigation, web pages (links), dependency graphs, neural networks</li>
+                    <li><strong>Both:</strong> Compilers (syntax trees), game AI (game trees), network routing</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Tree Basics</h3>
+                <p>Key tree concepts:</p>
+                <ul>
+                    <li><strong>Node:</strong> Element in the tree containing data</li>
+                    <li><strong>Root:</strong> Topmost node (no parent)</li>
+                    <li><strong>Parent/Child:</strong> Nodes connected by edges</li>
+                    <li><strong>Leaf:</strong> Node with no children</li>
+                    <li><strong>Depth:</strong> Distance from root to node</li>
+                    <li><strong>Height:</strong> Maximum depth in tree</li>
+                </ul>
+
+                <h3>Binary Tree</h3>
+                <p>Each node has at most two children (left and right):</p>
+                <div class="code-block">
+                    <span class="code-label">Binary Tree Node Structure:</span>
+                    <pre><code>class TreeNode {
+    int data;
+    TreeNode left;
+    TreeNode right;
+    
+    TreeNode(int data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+    }
+}</code></pre>
+                </div>
+
+                <h3>Tree Traversal</h3>
+                <p>Three main ways to visit all nodes:</p>
+                <div class="code-block">
+                    <span class="code-label">Tree Traversal Methods:</span>
+                    <pre><code>// Inorder: Left, Root, Right
+void inorder(TreeNode root) {
+    if (root != null) {
+        inorder(root.left);
+        System.out.print(root.data + " ");
+        inorder(root.right);
+    }
+}
+
+// Preorder: Root, Left, Right
+void preorder(TreeNode root) {
+    if (root != null) {
+        System.out.print(root.data + " ");
+        preorder(root.left);
+        preorder(root.right);
+    }
+}
+
+// Postorder: Left, Right, Root
+void postorder(TreeNode root) {
+    if (root != null) {
+        postorder(root.left);
+        postorder(root.right);
+        System.out.print(root.data + " ");
+    }
+}</code></pre>
+                </div>
+
+                <h3>Graph Basics</h3>
+                <p>Key graph concepts:</p>
+                <ul>
+                    <li><strong>Vertex (Node):</strong> Element in the graph</li>
+                    <li><strong>Edge:</strong> Connection between vertices</li>
+                    <li><strong>Directed/Undirected:</strong> Edges with or without direction</li>
+                    <li><strong>Weighted/Unweighted:</strong> Edges with or without weights</li>
+                    <li><strong>Path:</strong> Sequence of connected vertices</li>
+                    <li><strong>Cycle:</strong> Path that starts and ends at same vertex</li>
+                </ul>
+
+                <h3>Graph Representation</h3>
+                <p>Two common ways to represent graphs:</p>
+                
+                <h4>1. Adjacency List</h4>
+                <div class="code-block">
+                    <span class="code-label">Adjacency List:</span>
+                    <pre><code>// List of lists: graph[i] contains neighbors of vertex i
+List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+
+// For vertex 0: neighbors are [1, 2]
+graph.add(Arrays.asList(1, 2));
+// For vertex 1: neighbors are [0, 3]
+graph.add(Arrays.asList(0, 3));</code></pre>
+                </div>
+
+                <h4>2. Adjacency Matrix</h4>
+                <div class="code-block">
+                    <span class="code-label">Adjacency Matrix:</span>
+                    <pre><code>// Matrix: matrix[i][j] = 1 if edge exists, 0 otherwise
+int[][] graph = new int[n][n];
+
+// Edge from 0 to 1
+graph[0][1] = 1;
+// Edge from 1 to 0 (undirected)
+graph[1][0] = 1;</code></pre>
+                </div>
+
+                <h3>Graph Traversal</h3>
+                <p>Two main traversal algorithms:</p>
+                
+                <h4>Depth-First Search (DFS)</h4>
+                <div class="code-block">
+                    <span class="code-label">DFS - Recursive:</span>
+                    <pre><code>void dfs(int vertex, boolean[] visited, List&lt;List&lt;Integer&gt;&gt; graph) {
+    visited[vertex] = true;
+    System.out.print(vertex + " ");
+    
+    for (int neighbor : graph.get(vertex)) {
+        if (!visited[neighbor]) {
+            dfs(neighbor, visited, graph);
+        }
+    }
+}</code></pre>
+                </div>
+
+                <h4>Breadth-First Search (BFS)</h4>
+                <div class="code-block">
+                    <span class="code-label">BFS - Using Queue:</span>
+                    <pre><code>void bfs(int start, List&lt;List&lt;Integer&gt;&gt; graph) {
+    Queue&lt;Integer&gt; queue = new LinkedList&lt;&gt;();
+    boolean[] visited = new boolean[graph.size()];
+    
+    queue.offer(start);
+    visited[start] = true;
+    
+    while (!queue.isEmpty()) {
+        int vertex = queue.poll();
+        System.out.print(vertex + " ");
+        
+        for (int neighbor : graph.get(vertex)) {
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                queue.offer(neighbor);
+            }
+        }
+    }
+}</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of them like:</p>
+                <ul>
+                    <li><strong>Tree:</strong> Family tree - one parent, hierarchical structure</li>
+                    <li><strong>Graph:</strong> Road map - cities (vertices) connected by roads (edges)</li>
+                    <li><strong>Tree traversal:</strong> Visiting every room in a house (systematic order)</li>
+                    <li><strong>Graph traversal:</strong> Exploring a city, visiting all connected places</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Trees</h3>
+                <ul>
+                    <li>Hierarchical data (file systems, organization charts)</li>
+                    <li>Need fast search/insert/delete (binary search trees)</li>
+                    <li>Decision making (decision trees)</li>
+                    <li>Expression evaluation (expression trees)</li>
+                </ul>
+
+                <h3>When to Use Graphs</h3>
+                <ul>
+                    <li>Network relationships (social networks, web pages)</li>
+                    <li>Path finding (shortest path, route planning)</li>
+                    <li>Dependencies (course prerequisites, build systems)</li>
+                    <li>Cyclic relationships (circular dependencies)</li>
+                </ul>
+
+                <h3>Common Tree Problems</h3>
+                <ul>
+                    <li>Finding maximum/minimum depth</li>
+                    <li>Checking if tree is balanced</li>
+                    <li>Finding lowest common ancestor</li>
+                    <li>Validating binary search tree</li>
+                    <li>Level-order traversal</li>
+                </ul>
+
+                <h3>Common Graph Problems</h3>
+                <ul>
+                    <li>Finding shortest path (Dijkstra's, BFS)</li>
+                    <li>Detecting cycles</li>
+                    <li>Finding connected components</li>
+                    <li>Topological sorting</li>
+                    <li>Minimum spanning tree</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Forgetting visited array:</strong> In graph traversal → Always mark visited!</li>
+                    <li><strong>Stack overflow:</strong> Deep recursion in trees → Use iterative or increase stack size!</li>
+                    <li><strong>Null pointer:</strong> Not checking if node is null → Always check null!</li>
+                    <li><strong>Wrong traversal:</strong> Using DFS when BFS needed → Understand problem requirements!</li>
+                    <li><strong>Infinite loops:</strong> Not marking visited in cycles → Mark before processing!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Always check for null nodes before accessing</li>
+                    <li>Use visited array/map for graph traversal</li>
+                    <li>Choose appropriate traversal (DFS vs BFS) based on problem</li>
+                    <li>Consider iterative solutions for deep trees (avoid stack overflow)</li>
+                    <li>Use appropriate data structure (adjacency list vs matrix)</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Binary Tree Maximum Depth</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public int maxDepth(TreeNode root) {
+    if (root == null) {
+        return 0;  // Base case: empty tree has depth 0
+    }
+    
+    int leftDepth = maxDepth(root.left);
+    int rightDepth = maxDepth(root.right);
+    
+    return Math.max(leftDepth, rightDepth) + 1;
+}
+
+// Time: O(n) - visit each node once
+// Space: O(h) - recursion stack, h = height</code></pre>
+                </div>
+
+                <h3>Example 2: Graph - Count Connected Components</h3>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>public int countComponents(int n, int[][] edges) {
+    List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+    for (int i = 0; i < n; i++) {
+        graph.add(new ArrayList&lt;&gt;());
+    }
+    
+    // Build graph
+    for (int[] edge : edges) {
+        graph.get(edge[0]).add(edge[1]);
+        graph.get(edge[1]).add(edge[0]);  // Undirected
+    }
+    
+    boolean[] visited = new boolean[n];
+    int components = 0;
+    
+    // Count components using DFS
+    for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+            dfs(i, graph, visited);
+            components++;
+        }
+    }
+    
+    return components;
+}
+
+void dfs(int node, List&lt;List&lt;Integer&gt;&gt; graph, boolean[] visited) {
+    visited[node] = true;
+    for (int neighbor : graph.get(node)) {
+        if (!visited[neighbor]) {
+            dfs(neighbor, graph, visited);
+        }
+    }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Sum of All Nodes <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Write a function to calculate the sum of all node values in a binary tree.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public int sumNodes(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+    
+    return root.data + 
+           sumNodes(root.left) + 
+           sumNodes(root.right);
+}
+
+// Time: O(n) - visit each node once
+// Space: O(h) - recursion stack depth</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We recursively sum the current node's value plus the sum of left and right subtrees. Base case is when root is null (return 0).</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Check if Graph has Path <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Given a graph and two vertices, check if there's a path from source to destination using DFS.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public boolean hasPath(int source, int destination, 
+                       List&lt;List&lt;Integer&gt;&gt; graph) {
+    boolean[] visited = new boolean[graph.size()];
+    return dfs(source, destination, graph, visited);
+}
+
+boolean dfs(int current, int destination, 
+            List&lt;List&lt;Integer&gt;&gt; graph, boolean[] visited) {
+    if (current == destination) {
+        return true;  // Found path
+    }
+    
+    visited[current] = true;
+    
+    for (int neighbor : graph.get(current)) {
+        if (!visited[neighbor]) {
+            if (dfs(neighbor, destination, graph, visited)) {
+                return true;
+            }
+        }
+    }
+    
+    return false;  // No path found
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use DFS to explore the graph from source. If we reach destination, return true. We mark nodes as visited to avoid cycles. If we explore all paths without finding destination, return false.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Level Order Traversal <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Print binary tree nodes level by level (breadth-first).</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>public void levelOrder(TreeNode root) {
+    if (root == null) return;
+    
+    Queue&lt;TreeNode&gt; queue = new LinkedList&lt;&gt;();
+    queue.offer(root);
+    
+    while (!queue.isEmpty()) {
+        int levelSize = queue.size();
+        
+        for (int i = 0; i < levelSize; i++) {
+            TreeNode node = queue.poll();
+            System.out.print(node.data + " ");
+            
+            if (node.left != null) queue.offer(node.left);
+            if (node.right != null) queue.offer(node.right);
+        }
+        
+        System.out.println();  // New line for each level
+    }
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use a queue to process nodes level by level. We process all nodes at current level before moving to next level. This gives us breadth-first traversal, printing each level on a separate line.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Trees & Graphs</h4>
+                    <ul>
+                        <li><strong>Visualize first:</strong> Draw trees and graphs to understand structure</li>
+                        <li><strong>Master traversal:</strong> DFS and BFS are fundamental for many problems</li>
+                        <li><strong>Practice recursion:</strong> Most tree problems use recursion naturally</li>
+                        <li><strong>Always check null:</strong> Trees can have null children → Always validate!</li>
+                        <li><strong>Use visited tracking:</strong> Graphs can have cycles → Mark visited nodes!</li>
+                        <li><strong>Start with trees:</strong> Trees are simpler, master them before graphs</li>
+                        <li><strong>Understand representations:</strong> Know when to use adjacency list vs matrix</li>
+                        <li><strong>Practice common problems:</strong> Depth, path finding, traversal are common</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-time-complexity.html" class="nav-button">← Previous: Time & Space Complexity</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-design-patterns.html" class="nav-button next">Next: Design Patterns →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

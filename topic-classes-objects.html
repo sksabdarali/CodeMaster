@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about classes and objects - the foundation of object-oriented programming.">
+    <title>Classes & Objects - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 5: Object-Oriented Concepts</span>
+                    <span class="meta-badge">🏗️ Classes & Objects</span>
+                </div>
+                <h1>Classes & Objects</h1>
+                <p class="topic-intro">Classes and objects are the foundation of object-oriented programming. A class is a blueprint for creating objects, and an object is an instance of a class that contains data and methods.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Classes and Objects?</h3>
+                <p>A <strong>class</strong> is a template or blueprint that defines the structure and behavior of objects. An <strong>object</strong> is a specific instance of a class that has its own data (attributes) and can perform actions (methods).</p>
+                
+                <h3>Why are Classes and Objects Important?</h3>
+                <p>Object-oriented programming enables programs to:</p>
+                <ul>
+                    <li><strong>Organize code:</strong> Group related data and functions together</li>
+                    <li><strong>Reuse code:</strong> Create multiple objects from the same class</li>
+                    <li><strong>Model real-world entities:</strong> Represent things like cars, students, bank accounts</li>
+                    <li><strong>Encapsulate data:</strong> Control access to data through methods</li>
+                    <li><strong>Build complex systems:</strong> Structure large applications effectively</li>
+                </ul>
+
+                <h3>Where are Classes and Objects Used in Real Life?</h3>
+                <p>Object-oriented programming is everywhere:</p>
+                <ul>
+                    <li><strong>Web applications:</strong> User objects, product objects, order objects</li>
+                    <li><strong>Games:</strong> Player objects, enemy objects, weapon objects</li>
+                    <li><strong>Mobile apps:</strong> Contact objects, message objects, photo objects</li>
+                    <li><strong>Banking systems:</strong> Account objects, transaction objects</li>
+                    <li><strong>E-commerce:</strong> Shopping cart objects, product objects, customer objects</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Class Structure</h3>
+                <p>A class typically contains:</p>
+                <ul>
+                    <li><strong>Attributes/Fields:</strong> Variables that store data (e.g., name, age, color)</li>
+                    <li><strong>Methods:</strong> Functions that define behavior (e.g., drive(), calculate(), display())</li>
+                    <li><strong>Constructor:</strong> Special method that initializes objects when created</li>
+                </ul>
+
+                <h3>Simple Class Example</h3>
+                <div class="code-block">
+                    <span class="code-label">Basic Class Structure:</span>
+                    <pre><code>class Car {
+    // Attributes (fields)
+    String brand;
+    String color;
+    int speed;
+    
+    // Constructor
+    public Car(String brand, String color) {
+        this.brand = brand;
+        this.color = color;
+        this.speed = 0;
+    }
+    
+    // Methods
+    public void accelerate() {
+        speed += 10;
+    }
+    
+    public void displayInfo() {
+        System.out.println(brand + " " + color + " - Speed: " + speed);
+    }
+}</code></pre>
+                </div>
+
+                <h3>Creating and Using Objects</h3>
+                <div class="code-block">
+                    <span class="code-label">Creating Objects:</span>
+                    <pre><code>// Create objects (instances of the Car class)
+Car car1 = new Car("Toyota", "Red");
+Car car2 = new Car("Honda", "Blue");
+
+// Use objects
+car1.accelerate();
+car1.displayInfo();  // Output: Toyota Red - Speed: 10
+
+car2.accelerate();
+car2.accelerate();
+car2.displayInfo();  // Output: Honda Blue - Speed: 20</code></pre>
+                </div>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Instance:</strong> Each object is an instance (specific example) of a class</li>
+                    <li><strong>this keyword:</strong> Refers to the current object instance</li>
+                    <li><strong>Encapsulation:</strong> Bundling data and methods together in a class</li>
+                    <li><strong>State:</strong> The current values of an object's attributes</li>
+                    <li><strong>Behavior:</strong> The actions an object can perform (methods)</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of classes and objects like:</p>
+                <ul>
+                    <li><strong>Class = Cookie cutter:</strong> The template that defines the shape</li>
+                    <li><strong>Object = Cookie:</strong> A specific instance made from the cutter</li>
+                    <li><strong>Attributes = Cookie properties:</strong> Size, flavor, decoration</li>
+                    <li><strong>Methods = Cookie actions:</strong> Can be eaten, can be decorated</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Design Classes</h3>
+                <p>When creating classes:</p>
+                <ol>
+                    <li><strong>Identify the entity:</strong> What real-world thing are you modeling?</li>
+                    <li><strong>Identify attributes:</strong> What properties does it have? (nouns)</li>
+                    <li><strong>Identify behaviors:</strong> What can it do? (verbs)</li>
+                    <li><strong>Define the class:</strong> Write the class with attributes and methods</li>
+                    <li><strong>Create constructor:</strong> Initialize objects with necessary data</li>
+                    <li><strong>Add methods:</strong> Implement behaviors that manipulate the data</li>
+                </ol>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use descriptive class names (nouns, PascalCase: Student, BankAccount)</li>
+                    <li>Use descriptive method names (verbs, camelCase: calculateTotal, displayInfo)</li>
+                    <li>Keep classes focused - one class should represent one concept</li>
+                    <li>Use access modifiers (public, private) to control access</li>
+                    <li>Initialize attributes in constructors</li>
+                    <li>Use getters and setters for controlled access to private attributes</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Forgetting 'new' keyword:</strong> <code>Car car = Car(...)</code> → Use <code>new Car(...)</code>!</li>
+                    <li><strong>Not using 'this':</strong> When parameter names match attributes → Use this.attribute!</li>
+                    <li><strong>Accessing non-static members statically:</strong> Instance variables need objects → Create objects first!</li>
+                    <li><strong>Not initializing attributes:</strong> Using uninitialized variables → Initialize in constructor!</li>
+                    <li><strong>Too many responsibilities:</strong> One class doing too much → Split into multiple classes!</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Student Class</h3>
+                <p>Create a Student class to represent students:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class Student {
+    // Attributes
+    String name;
+    int age;
+    double gpa;
+    
+    // Constructor
+    public Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+        this.gpa = 0.0;
+    }
+    
+    // Methods
+    public void updateGPA(double newGPA) {
+        if (newGPA >= 0.0 && newGPA <= 4.0) {
+            this.gpa = newGPA;
+        }
+    }
+    
+    public void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("GPA: " + gpa);
+    }
+    
+    public boolean isHonorStudent() {
+        return gpa >= 3.5;
+    }
+}
+
+// Usage
+Student student1 = new Student("Alice", 20);
+student1.updateGPA(3.8);
+student1.displayInfo();
+System.out.println("Honor student: " + student1.isHonorStudent());</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> The Student class has attributes (name, age, gpa), a constructor to initialize them, and methods to update GPA, display info, and check if the student is an honor student. Each Student object has its own values for these attributes.</p>
+
+                <h3>Example 2: Bank Account Class</h3>
+                <p>Create a BankAccount class with deposit and withdraw functionality:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class BankAccount {
+    private String accountNumber;
+    private double balance;
+    
+    // Constructor
+    public BankAccount(String accountNumber, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.balance = initialBalance;
+    }
+    
+    // Methods
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: $" + amount);
+        }
+    }
+    
+    public boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrew: $" + amount);
+            return true;
+        } else {
+            System.out.println("Insufficient funds");
+            return false;
+        }
+    }
+    
+    public double getBalance() {
+        return balance;
+    }
+    
+    public void displayAccount() {
+        System.out.println("Account: " + accountNumber);
+        System.out.println("Balance: $" + balance);
+    }
+}
+
+// Usage
+BankAccount account = new BankAccount("12345", 1000.0);
+account.deposit(500.0);
+account.withdraw(200.0);
+account.displayAccount();</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> The BankAccount class uses private attributes to encapsulate data. Methods provide controlled access - you can only modify balance through deposit() and withdraw() methods, which include validation logic.</p>
+
+                <h3>Example 3: Rectangle Class</h3>
+                <p>Create a Rectangle class with area and perimeter calculations:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class Rectangle {
+    private double length;
+    private double width;
+    
+    // Constructor
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+    
+    // Getter methods
+    public double getLength() {
+        return length;
+    }
+    
+    public double getWidth() {
+        return width;
+    }
+    
+    // Setter methods
+    public void setLength(double length) {
+        if (length > 0) {
+            this.length = length;
+        }
+    }
+    
+    public void setWidth(double width) {
+        if (width > 0) {
+            this.width = width;
+        }
+    }
+    
+    // Calculation methods
+    public double calculateArea() {
+        return length * width;
+    }
+    
+    public double calculatePerimeter() {
+        return 2 * (length + width);
+    }
+    
+    public void displayInfo() {
+        System.out.println("Rectangle: " + length + " x " + width);
+        System.out.println("Area: " + calculateArea());
+        System.out.println("Perimeter: " + calculatePerimeter());
+    }
+}
+
+// Usage
+Rectangle rect = new Rectangle(5.0, 3.0);
+rect.displayInfo();</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> This example shows getters and setters for accessing private attributes. The class encapsulates the rectangle's dimensions and provides methods to calculate area and perimeter. Setters include validation to ensure positive values.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Create a Book Class <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create a Book class with:</p>
+                    <ul>
+                        <li>Attributes: title, author, pages, price</li>
+                        <li>Constructor to initialize all attributes</li>
+                        <li>Method displayInfo() to print all book information</li>
+                        <li>Method isExpensive() that returns true if price > 50</li>
+                    </ul>
+                    <p class="question-text">Create two Book objects and display their information.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Book {
+    String title;
+    String author;
+    int pages;
+    double price;
+    
+    public Book(String title, String author, int pages, double price) {
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.price = price;
+    }
+    
+    public void displayInfo() {
+        System.out.println("Title: " + title);
+        System.out.println("Author: " + author);
+        System.out.println("Pages: " + pages);
+        System.out.println("Price: $" + price);
+    }
+    
+    public boolean isExpensive() {
+        return price > 50;
+    }
+}
+
+// Create objects
+Book book1 = new Book("1984", "George Orwell", 328, 12.99);
+Book book2 = new Book("The Great Gatsby", "F. Scott Fitzgerald", 180, 55.00);
+
+book1.displayInfo();
+System.out.println("Expensive: " + book1.isExpensive());
+
+book2.displayInfo();
+System.out.println("Expensive: " + book2.isExpensive());</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We define a Book class with four attributes, a constructor to initialize them, and two methods. Each Book object has its own values for title, author, pages, and price. The isExpensive() method checks if the price exceeds $50.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Circle Class with Calculations <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create a Circle class with:</p>
+                    <ul>
+                        <li>Private attribute: radius</li>
+                        <li>Constructor to set radius</li>
+                        <li>Getter and setter for radius (setter should validate radius > 0)</li>
+                        <li>Method calculateArea() that returns π × radius²</li>
+                        <li>Method calculateCircumference() that returns 2 × π × radius</li>
+                    </ul>
+                    <p class="question-text">Use Math.PI for π. Create a circle with radius 5 and display its area and circumference.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Circle {
+    private double radius;
+    
+    public Circle(double radius) {
+        this.setRadius(radius);
+    }
+    
+    public double getRadius() {
+        return radius;
+    }
+    
+    public void setRadius(double radius) {
+        if (radius > 0) {
+            this.radius = radius;
+        } else {
+            System.out.println("Radius must be positive");
+        }
+    }
+    
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    public double calculateCircumference() {
+        return 2 * Math.PI * radius;
+    }
+    
+    public void displayInfo() {
+        System.out.println("Circle with radius: " + radius);
+        System.out.println("Area: " + calculateArea());
+        System.out.println("Circumference: " + calculateCircumference());
+    }
+}
+
+// Usage
+Circle circle = new Circle(5.0);
+circle.displayInfo();</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The Circle class uses private attributes and provides getters/setters for controlled access. The setter validates that radius is positive. Methods use Math.PI for the constant π. This demonstrates encapsulation - the radius is private but can be accessed through methods.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Library Management System <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Create a Library class that manages books:</p>
+                    <ul>
+                        <li>Attribute: array of Book objects (max 100 books)</li>
+                        <li>Attribute: current number of books</li>
+                        <li>Method addBook(Book book) to add a book</li>
+                        <li>Method findBook(String title) that returns the Book or null</li>
+                        <li>Method displayAllBooks() that shows all books</li>
+                        <li>Method countBooks() that returns total number of books</li>
+                    </ul>
+                    <p class="question-text">Create a library, add 3 books, and test all methods.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Library {
+    private Book[] books;
+    private int bookCount;
+    private static final int MAX_BOOKS = 100;
+    
+    public Library() {
+        this.books = new Book[MAX_BOOKS];
+        this.bookCount = 0;
+    }
+    
+    public void addBook(Book book) {
+        if (bookCount < MAX_BOOKS) {
+            books[bookCount] = book;
+            bookCount++;
+            System.out.println("Book added: " + book.title);
+        } else {
+            System.out.println("Library is full!");
+        }
+    }
+    
+    public Book findBook(String title) {
+        for (int i = 0; i < bookCount; i++) {
+            if (books[i].title.equalsIgnoreCase(title)) {
+                return books[i];
+            }
+        }
+        return null;
+    }
+    
+    public void displayAllBooks() {
+        System.out.println("Library Books (" + bookCount + " total):");
+        for (int i = 0; i < bookCount; i++) {
+            books[i].displayInfo();
+            System.out.println("---");
+        }
+    }
+    
+    public int countBooks() {
+        return bookCount;
+    }
+}
+
+// Usage
+Library library = new Library();
+library.addBook(new Book("1984", "George Orwell", 328, 12.99));
+library.addBook(new Book("To Kill a Mockingbird", "Harper Lee", 281, 14.99));
+library.addBook(new Book("The Great Gatsby", "F. Scott Fitzgerald", 180, 55.00));
+
+library.displayAllBooks();
+Book found = library.findBook("1984");
+if (found != null) {
+    System.out.println("Found: " + found.title);
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The Library class manages a collection of Book objects. It uses an array to store books and tracks the current count. Methods allow adding books, searching by title, and displaying all books. This demonstrates how objects can contain collections of other objects, creating more complex data structures.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Classes & Objects</h4>
+                    <ul>
+                        <li><strong>Think in real-world terms:</strong> Classes represent types of things, objects are specific instances</li>
+                        <li><strong>Use 'new' keyword:</strong> Always use 'new' when creating objects</li>
+                        <li><strong>Understand 'this':</strong> 'this' refers to the current object instance</li>
+                        <li><strong>Start simple:</strong> Begin with classes that have a few attributes and methods</li>
+                        <li><strong>Practice encapsulation:</strong> Use private attributes with public getters/setters</li>
+                        <li><strong>Name clearly:</strong> Class names are nouns (Student, Car), method names are verbs (drive, calculate)</li>
+                        <li><strong>One class, one purpose:</strong> Keep classes focused on a single concept</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-recursion.html" class="nav-button">← Previous: Recursion</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-inheritance.html" class="nav-button next">Next: Inheritance →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

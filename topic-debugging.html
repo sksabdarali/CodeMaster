@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn debugging techniques - systematic approaches to finding and fixing bugs in your code.">
+    <title>Debugging Techniques - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 8: Real-World Coding & Interview Preparation</span>
+                    <span class="meta-badge">🐛 Debugging Techniques</span>
+                </div>
+                <h1>Debugging Techniques</h1>
+                <p class="topic-intro">Debugging is the process of finding and fixing errors in code. Learning systematic debugging techniques helps you solve problems efficiently and become a better programmer.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Debugging?</h3>
+                <p>Debugging is the process of identifying, locating, and fixing errors (bugs) in computer programs. It's a critical skill that involves systematic investigation, logical thinking, and problem-solving.</p>
+                
+                <h3>Why is Debugging Important?</h3>
+                <p>Effective debugging enables you to:</p>
+                <ul>
+                    <li><strong>Fix errors quickly:</strong> Resolve bugs efficiently and systematically</li>
+                    <li><strong>Understand code better:</strong> Deepen your understanding through investigation</li>
+                    <li><strong>Improve code quality:</strong> Prevent similar bugs in the future</li>
+                    <li><strong>Save time:</strong> Avoid random changes that don't fix the problem</li>
+                    <li><strong>Build confidence:</strong> Feel capable of solving any problem</li>
+                </ul>
+
+                <h3>Where is Debugging Used in Real Life?</h3>
+                <p>Debugging is essential in:</p>
+                <ul>
+                    <li><strong>Development:</strong> Fixing bugs during coding</li>
+                    <li><strong>Testing:</strong> Investigating test failures</li>
+                    <li><strong>Production issues:</strong> Resolving bugs in live systems</li>
+                    <li><strong>Code reviews:</strong> Finding issues in others' code</li>
+                    <li><strong>Learning:</strong> Understanding why code doesn't work</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Common Types of Bugs</h3>
+                <ul>
+                    <li><strong>Syntax errors:</strong> Code that doesn't compile (missing semicolons, brackets)</li>
+                    <li><strong>Logic errors:</strong> Code runs but produces wrong results</li>
+                    <li><strong>Runtime errors:</strong> Code crashes during execution (NullPointerException, ArrayIndexOutOfBounds)</li>
+                    <li><strong>Off-by-one errors:</strong> Incorrect loop boundaries or array indices</li>
+                    <li><strong>Type errors:</strong> Using wrong data types or incorrect type conversions</li>
+                </ul>
+
+                <h3>Debugging Process</h3>
+                <ol>
+                    <li><strong>Reproduce the bug:</strong> Make the error happen consistently</li>
+                    <li><strong>Understand the error:</strong> Read error messages carefully</li>
+                    <li><strong>Isolate the problem:</strong> Narrow down where the bug occurs</li>
+                    <li><strong>Hypothesize:</strong> Form theories about what's wrong</li>
+                    <li><strong>Test hypothesis:</strong> Verify your theories</li>
+                    <li><strong>Fix the bug:</strong> Implement the solution</li>
+                    <li><strong>Verify the fix:</strong> Test that the bug is resolved</li>
+                </ol>
+
+                <h3>Debugging Tools and Techniques</h3>
+                
+                <h4>1. Print Statements (Logging)</h4>
+                <div class="code-block">
+                    <span class="code-label">Using Print Statements:</span>
+                    <pre><code>public int calculateSum(int[] arr) {
+    System.out.println("Array length: " + arr.length);
+    
+    int sum = 0;
+    for (int i = 0; i < arr.length; i++) {
+        System.out.println("i=" + i + ", arr[i]=" + arr[i] + ", sum=" + sum);
+        sum += arr[i];
+    }
+    
+    System.out.println("Final sum: " + sum);
+    return sum;
+}</code></pre>
+                </div>
+
+                <h4>2. Debugger</h4>
+                <p>Use IDE debugger to:</p>
+                <ul>
+                    <li>Set breakpoints (pause execution at specific lines)</li>
+                    <li>Step through code line by line</li>
+                    <li>Inspect variable values</li>
+                    <li>Watch expressions</li>
+                    <li>Evaluate expressions</li>
+                </ul>
+
+                <h4>3. Binary Search Debugging</h4>
+                <p>Narrow down the problem by testing the middle:</p>
+                <div class="code-block">
+                    <span class="code-label">Binary Search Approach:</span>
+                    <pre><code>// If bug occurs in large function:
+// 1. Test first half - does bug occur?
+// 2. If yes, bug is in first half; if no, in second half
+// 3. Repeat with the problematic half
+// 4. Continue until you find the exact line</code></pre>
+                </div>
+
+                <h4>4. Rubber Duck Debugging</h4>
+                <p>Explain your code to someone (or a rubber duck) line by line. Often, explaining helps you spot the error yourself.</p>
+
+                <h3>Reading Error Messages</h3>
+                <p>Error messages provide valuable information:</p>
+                <ul>
+                    <li><strong>Error type:</strong> What kind of error occurred</li>
+                    <li><strong>Location:</strong> File name and line number</li>
+                    <li><strong>Stack trace:</strong> Call sequence that led to error</li>
+                    <li><strong>Message:</strong> Description of what went wrong</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of debugging like:</p>
+                <ul>
+                    <li><strong>Detective work:</strong> Gathering clues, forming theories, testing them</li>
+                    <li><strong>Medical diagnosis:</strong> Observing symptoms, running tests, identifying the cause</li>
+                    <li><strong>Finding a lost item:</strong> Systematically checking places where it might be</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>Systematic Debugging Steps</h3>
+                <ol>
+                    <li><strong>Read the error message:</strong> Understand what the error says</li>
+                    <li><strong>Check the stack trace:</strong> See where the error occurred</li>
+                    <li><strong>Reproduce consistently:</strong> Make sure you can trigger the bug</li>
+                    <li><strong>Simplify the problem:</strong> Remove unnecessary code to isolate the issue</li>
+                    <li><strong>Add logging:</strong> Print values to see what's happening</li>
+                    <li><strong>Use debugger:</strong> Step through code to inspect state</li>
+                    <li><strong>Check assumptions:</strong> Verify your assumptions about the code</li>
+                    <li><strong>Fix and test:</strong> Make the fix and verify it works</li>
+                </ol>
+
+                <h3>Common Debugging Strategies</h3>
+                <ul>
+                    <li><strong>Start from the error:</strong> Work backwards from the error message</li>
+                    <li><strong>Check recent changes:</strong> What did you change before the bug appeared?</li>
+                    <li><strong>Test with simple inputs:</strong> Use minimal test cases first</li>
+                    <li><strong>Compare with working code:</strong> If similar code works, compare differences</li>
+                    <li><strong>Take breaks:</strong> Fresh eyes often spot what you missed</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Not reading error messages:</strong> Error messages tell you what's wrong → Read them carefully!</li>
+                    <li><strong>Making random changes:</strong> Changing code without understanding → Understand first!</li>
+                    <li><strong>Not testing incrementally:</strong> Making many changes at once → Change one thing at a time!</li>
+                    <li><strong>Ignoring warnings:</strong> Warnings often lead to bugs → Fix warnings!</li>
+                    <li><strong>Not using debugger:</strong> Relying only on print statements → Learn to use debugger!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Read error messages completely - they contain valuable information</li>
+                    <li>Use version control to compare working vs broken code</li>
+                    <li>Write tests to reproduce bugs before fixing</li>
+                    <li>Fix one thing at a time and test after each fix</li>
+                    <li>Document what you learn during debugging</li>
+                    <li>Use appropriate logging levels (debug, info, error)</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: NullPointerException</h3>
+                <p><strong>Buggy Code:</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Problem Code:</span>
+                    <pre><code>public int getLength(String str) {
+    return str.length();  // Crashes if str is null
+}
+
+// Error: NullPointerException at line 2</code></pre>
+                </div>
+
+                <p><strong>Debugging Process:</strong></p>
+                <ol>
+                    <li>Error message: NullPointerException - something is null</li>
+                    <li>Stack trace points to line 2: str.length()</li>
+                    <li>Hypothesis: str parameter is null</li>
+                    <li>Fix: Add null check</li>
+                </ol>
+
+                <p><strong>Fixed Code:</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Fixed Code:</span>
+                    <pre><code>public int getLength(String str) {
+    if (str == null) {
+        return 0;  // or throw IllegalArgumentException
+    }
+    return str.length();
+}</code></pre>
+                </div>
+
+                <h3>Example 2: Off-by-One Error</h3>
+                <p><strong>Buggy Code:</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Problem Code:</span>
+                    <pre><code>// Trying to print array elements
+int[] arr = {1, 2, 3, 4, 5};
+for (int i = 0; i <= arr.length; i++) {  // Should be < not <=
+    System.out.println(arr[i]);
+}
+// Error: ArrayIndexOutOfBoundsException</code></pre>
+                </div>
+
+                <p><strong>Debugging:</strong></p>
+                <ul>
+                    <li>Error: ArrayIndexOutOfBoundsException</li>
+                    <li>Check: Loop condition uses <= instead of <</li>
+                    <li>Array indices: 0 to length-1, but loop goes to length</li>
+                    <li>Fix: Change <= to <</li>
+                </ul>
+
+                <h3>Example 3: Logic Error</h3>
+                <p><strong>Buggy Code:</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Problem Code:</span>
+                    <pre><code>// Trying to find maximum
+int max = 0;
+for (int num : numbers) {
+    if (num > max) {
+        max = num;
+    }
+}
+// Problem: If all numbers are negative, returns 0 (wrong!)</code></pre>
+                </div>
+
+                <p><strong>Debugging:</strong></p>
+                <ul>
+                    <li>Test with negative numbers: [-5, -2, -10] → returns 0 (wrong!)</li>
+                    <li>Problem: Initializing max to 0 assumes positive numbers</li>
+                    <li>Fix: Initialize max to first element or Integer.MIN_VALUE</li>
+                </ul>
+
+                <p><strong>Fixed Code:</strong></p>
+                <div class="code-block">
+                    <span class="code-label">Fixed Code:</span>
+                    <pre><code>if (numbers.length == 0) {
+    throw new IllegalArgumentException("Array is empty");
+}
+
+int max = numbers[0];  // Start with first element
+for (int i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+        max = numbers[i];
+    }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Find the Bug <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">What's wrong with this code? How would you debug it?</p>
+                    <pre><code>public int divide(int a, int b) {
+    return a / b;
+}
+
+// When called with divide(10, 0), it crashes</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <p><strong>Bug:</strong> Division by zero causes ArithmeticException</p>
+                        <p><strong>Debugging steps:</strong></p>
+                        <ol>
+                            <li>Error message: ArithmeticException: / by zero</li>
+                            <li>Identify: b parameter is 0</li>
+                            <li>Fix: Add check for zero divisor</li>
+                        </ol>
+                        <div class="code-block">
+                            <span class="code-label">Fixed Code:</span>
+                            <pre><code>public int divide(int a, int b) {
+    if (b == 0) {
+        throw new IllegalArgumentException("Cannot divide by zero");
+    }
+    return a / b;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Debug Logic Error <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">This code is supposed to count even numbers, but it's not working correctly. Debug it.</p>
+                    <pre><code>int[] numbers = {1, 2, 3, 4, 5, 6};
+int count = 0;
+for (int i = 0; i < numbers.length; i++) {
+    if (numbers[i] % 2 == 0) {
+        count = count + 1;  // This line seems fine
+    }
+}
+System.out.println("Even numbers: " + count);
+// Expected: 3, but getting wrong result</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <p><strong>Debugging approach:</strong></p>
+                        <ol>
+                            <li>Add print statements to see what's happening</li>
+                            <li>Check: Is the condition correct? (numbers[i] % 2 == 0)</li>
+                            <li>Check: Is count being incremented?</li>
+                            <li>Actually, the code looks correct! Let's trace through:
+                                <ul>
+                                    <li>i=0: numbers[0]=1, 1%2=1, not even, count=0</li>
+                                    <li>i=1: numbers[1]=2, 2%2=0, even, count=1</li>
+                                    <li>i=2: numbers[2]=3, 3%2=1, not even, count=1</li>
+                                    <li>i=3: numbers[3]=4, 4%2=0, even, count=2</li>
+                                    <li>i=4: numbers[4]=5, 5%2=1, not even, count=2</li>
+                                    <li>i=5: numbers[5]=6, 6%2=0, even, count=3</li>
+                                </ul>
+                            </li>
+                            <li>Code is actually correct! If getting wrong result, check if numbers array is what you expect</li>
+                        </ol>
+                        <p><strong>Note:</strong> Sometimes the "bug" is in our expectations. Always verify inputs and test with known values.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Complex Bug <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Debug this function that's supposed to reverse an array in-place:</p>
+                    <pre><code>public void reverse(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        int temp = arr[i];
+        arr[i] = arr[arr.length - i];
+        arr[arr.length - i] = temp;
+    }
+}
+// Crashes with ArrayIndexOutOfBoundsException</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <p><strong>Multiple bugs found:</strong></p>
+                        <ol>
+                            <li><strong>Index out of bounds:</strong> arr.length - i when i=0 gives arr.length (invalid index)</li>
+                            <li><strong>Double swapping:</strong> Loop goes through entire array, swapping elements twice (reverses then reverses back)</li>
+                            <li><strong>Wrong index calculation:</strong> Should be arr.length - 1 - i</li>
+                        </ol>
+                        <div class="code-block">
+                            <span class="code-label">Fixed Code:</span>
+                            <pre><code>public void reverse(int[] arr) {
+    int left = 0;
+    int right = arr.length - 1;
+    
+    while (left < right) {
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        left++;
+        right--;
+    }
+}
+
+// Or using for loop:
+public void reverse(int[] arr) {
+    for (int i = 0; i < arr.length / 2; i++) {
+        int temp = arr[i];
+        arr[i] = arr[arr.length - 1 - i];
+        arr[arr.length - 1 - i] = temp;
+    }
+}</code></pre>
+                        </div>
+                        <p><strong>Key fixes:</strong> Use arr.length - 1 - i (not arr.length - i), and only swap first half (i < arr.length / 2) to avoid double swapping.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Effective Debugging</h4>
+                    <ul>
+                        <li><strong>Read error messages:</strong> They tell you exactly what's wrong</li>
+                        <li><strong>Use debugger:</strong> Step through code to see what's happening</li>
+                        <li><strong>Add print statements:</strong> See variable values at different points</li>
+                        <li><strong>Simplify:</strong> Remove code to isolate the problem</li>
+                        <li><strong>Test incrementally:</strong> Test after each change</li>
+                        <li><strong>Check assumptions:</strong> Verify what you think is true</li>
+                        <li><strong>Use version control:</strong> Compare working vs broken code</li>
+                        <li><strong>Take breaks:</strong> Fresh perspective helps find bugs</li>
+                        <li><strong>Learn from mistakes:</strong> Each bug teaches you something</li>
+                        <li><strong>Document solutions:</strong> Write down what you learned</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-code-review.html" class="nav-button">← Previous: Code Review & Best Practices</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

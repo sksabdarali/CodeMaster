@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about variables and data types - the fundamental building blocks of programming.">
+    <title>Variables & Data Types - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link">
+                    <h1 class="logo">📚 CodeMaster</h1>
+                </a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 1: Programming Foundations</span>
+                    <span class="meta-badge">📦 Variables & Data Types</span>
+                </div>
+                <h1>Variables & Data Types</h1>
+                <p class="topic-intro">Variables are like containers that store information in your program. Understanding how to use variables and different data types is the first step in learning to code.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Variables?</h3>
+                <p>Think of a variable as a labeled box where you can store something. Just like you might label a box "Books" or "Toys", a variable has a name and stores a value. For example, you might have a variable called <code>age</code> that stores the number <code>25</code>.</p>
+                
+                <h3>Why are Variables Important?</h3>
+                <p>Variables allow programs to:</p>
+                <ul>
+                    <li><strong>Store data:</strong> Keep information that can be used later</li>
+                    <li><strong>Make code reusable:</strong> Use the same code with different values</li>
+                    <li><strong>Make programs dynamic:</strong> Change behavior based on stored values</li>
+                    <li><strong>Organize information:</strong> Give meaningful names to data</li>
+                </ul>
+
+                <h3>Where are Variables Used in Real Life?</h3>
+                <p>Every program uses variables! When you:</p>
+                <ul>
+                    <li>Enter your name on a website → stored in a variable</li>
+                    <li>Add items to a shopping cart → each item is stored in variables</li>
+                    <li>Play a game → your score, health, and position are all variables</li>
+                    <li>Use a calculator → the numbers you enter are stored in variables</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Understanding Variables</h3>
+                <p>A variable has three parts:</p>
+                <ol>
+                    <li><strong>Name:</strong> The identifier you use to refer to it (e.g., <code>userName</code>, <code>count</code>)</li>
+                    <li><strong>Type:</strong> What kind of data it stores (number, text, true/false, etc.)</li>
+                    <li><strong>Value:</strong> The actual data stored in it</li>
+                </ol>
+
+                <h3>Common Data Types</h3>
+                <p>Different programming languages have different data types, but these are universal concepts:</p>
+                
+                <div class="code-block">
+                    <span class="code-label">Common Data Types:</span>
+                    <pre><code>1. Integer (int)     → Whole numbers: 5, -10, 1000
+2. Float/Double      → Decimal numbers: 3.14, -0.5, 99.9
+3. String (text)     → Text: "Hello", "John", "123" (as text)
+4. Boolean           → True or False: true, false
+5. Character (char)  → Single character: 'A', 'b', '5'</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Imagine you're organizing a party:</p>
+                <ul>
+                    <li><code>guestCount</code> (integer) = 50 → stores how many guests</li>
+                    <li><code>partyName</code> (string) = "Birthday Bash" → stores the party name</li>
+                    <li><code>isCatered</code> (boolean) = true → stores whether food is provided</li>
+                    <li><code>budget</code> (float) = 500.75 → stores the budget amount</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think About Variables</h3>
+                <p>When solving a problem with variables:</p>
+                <ol>
+                    <li><strong>Identify what data you need:</strong> What information does your program need to store?</li>
+                    <li><strong>Choose appropriate names:</strong> Use clear, descriptive names (e.g., <code>studentAge</code> not <code>sa</code>)</li>
+                    <li><strong>Select the right data type:</strong> Choose the type that best represents your data</li>
+                    <li><strong>Initialize variables:</strong> Give them starting values when needed</li>
+                </ol>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Using unclear names:</strong> <code>x</code>, <code>temp</code>, <code>data</code> → Use descriptive names!</li>
+                    <li><strong>Wrong data type:</strong> Storing a phone number as a number (loses leading zeros) → Use string!</li>
+                    <li><strong>Not initializing:</strong> Using a variable before giving it a value → Always initialize!</li>
+                    <li><strong>Type mismatch:</strong> Trying to do math with text → Understand your data types!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use camelCase for variable names: <code>firstName</code>, <code>totalAmount</code></li>
+                    <li>Make names descriptive: <code>numberOfStudents</code> is better than <code>num</code></li>
+                    <li>Initialize variables with meaningful default values</li>
+                    <li>Choose the simplest data type that works for your needs</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Basic Variable Declaration</h3>
+                <p>Let's create variables to store information about a student:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Declaring and initializing variables
+String studentName = "Alice";
+int studentAge = 20;
+double gpa = 3.85;
+boolean isGraduated = false;
+
+// Using the variables
+System.out.println("Student: " + studentName);
+System.out.println("Age: " + studentAge);
+System.out.println("GPA: " + gpa);
+System.out.println("Graduated: " + isGraduated);</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We create four variables of different types. Each stores a specific piece of information about the student. The program then displays all this information.</p>
+
+                <h3>Example 2: Variable Operations</h3>
+                <p>Variables can be used in calculations and their values can change:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Store prices
+double itemPrice = 29.99;
+double taxRate = 0.08;  // 8% tax
+int quantity = 3;
+
+// Calculate total
+double subtotal = itemPrice * quantity;
+double tax = subtotal * taxRate;
+double total = subtotal + tax;
+
+// Display results
+System.out.println("Subtotal: $" + subtotal);
+System.out.println("Tax: $" + tax);
+System.out.println("Total: $" + total);</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use variables to store prices and quantities, then perform calculations. The variables can be reused and modified as needed.</p>
+
+                <h3>Example 3: String Concatenation</h3>
+                <p>Combining text variables to create messages:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>String firstName = "John";
+String lastName = "Doe";
+int age = 25;
+
+// Combine strings
+String fullName = firstName + " " + lastName;
+String introduction = "Hello, I'm " + fullName + 
+                     " and I'm " + age + " years old.";
+
+System.out.println(introduction);
+// Output: Hello, I'm John Doe and I'm 25 years old.</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We combine multiple string variables and a number to create a complete introduction message. Notice how numbers are automatically converted to strings when concatenated.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Basic Variables <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create variables to store the following information about a book:</p>
+                    <ul>
+                        <li>Title: "The Great Adventure"</li>
+                        <li>Author: "Jane Smith"</li>
+                        <li>Pages: 350</li>
+                        <li>Price: $24.99</li>
+                        <li>Is available: true</li>
+                    </ul>
+                    <p class="question-text">Write code to declare and initialize these variables, then display them.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>// Declare and initialize variables
+String bookTitle = "The Great Adventure";
+String bookAuthor = "Jane Smith";
+int numberOfPages = 350;
+double bookPrice = 24.99;
+boolean isAvailable = true;
+
+// Display the information
+System.out.println("Title: " + bookTitle);
+System.out.println("Author: " + bookAuthor);
+System.out.println("Pages: " + numberOfPages);
+System.out.println("Price: $" + bookPrice);
+System.out.println("Available: " + isAvailable);</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use appropriate data types for each piece of information. Notice that the price uses <code>double</code> for decimal values, pages uses <code>int</code> for whole numbers, and availability uses <code>boolean</code> for true/false.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Variable Calculations <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">You're running a coffee shop. Create variables for:</p>
+                    <ul>
+                        <li>Coffee price per cup: $4.50</li>
+                        <li>Number of cups sold today: 120</li>
+                        <li>Cost per cup (ingredients): $1.20</li>
+                    </ul>
+                    <p class="question-text">Calculate and display:</p>
+                    <ul>
+                        <li>Total revenue (price × cups sold)</li>
+                        <li>Total cost (cost per cup × cups sold)</li>
+                        <li>Profit (revenue - cost)</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>// Store the given values
+double coffeePrice = 4.50;
+int cupsSold = 120;
+double costPerCup = 1.20;
+
+// Calculate revenue, cost, and profit
+double totalRevenue = coffeePrice * cupsSold;
+double totalCost = costPerCup * cupsSold;
+double profit = totalRevenue - totalCost;
+
+// Display results
+System.out.println("Coffee Shop Daily Report:");
+System.out.println("Total Revenue: $" + totalRevenue);
+System.out.println("Total Cost: $" + totalCost);
+System.out.println("Profit: $" + profit);</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use multiplication to calculate revenue and total cost, then subtraction to find profit. All monetary values use <code>double</code> to handle decimals accurately. The calculations are stored in new variables for clarity.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: String Manipulation <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Create a program that generates a personalized email address:</p>
+                    <ul>
+                        <li>First name: "Sarah"</li>
+                        <li>Last name: "Johnson"</li>
+                        <li>Birth year: 1995</li>
+                    </ul>
+                    <p class="question-text">Generate an email in the format: firstname.lastname.birthyear@example.com</p>
+                    <p class="question-text">Also create a username: first letter of first name + last name + last two digits of birth year (all lowercase).</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>// Store the given information
+String firstName = "Sarah";
+String lastName = "Johnson";
+int birthYear = 1995;
+
+// Extract first letter and convert to lowercase
+String firstInitial = firstName.substring(0, 1).toLowerCase();
+
+// Get last two digits of birth year
+String yearSuffix = String.valueOf(birthYear).substring(2);
+
+// Create email address
+String email = firstName.toLowerCase() + "." + 
+               lastName.toLowerCase() + "." + 
+               birthYear + "@example.com";
+
+// Create username
+String username = firstInitial + lastName.toLowerCase() + yearSuffix;
+
+// Display results
+System.out.println("Email: " + email);
+System.out.println("Username: " + username);
+
+// Output:
+// Email: sarah.johnson.1995@example.com
+// Username: sjohnson95</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use string methods like <code>substring()</code> to extract parts of strings, <code>toLowerCase()</code> to convert to lowercase, and <code>String.valueOf()</code> to convert the integer year to a string. Then we concatenate all parts together to form the email and username.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Variables</h4>
+                    <ul>
+                        <li><strong>Start simple:</strong> Begin with basic variable declarations before moving to complex operations</li>
+                        <li><strong>Practice naming:</strong> Always use descriptive names - it makes code much easier to understand</li>
+                        <li><strong>Understand types:</strong> Know when to use integers vs. floats, strings vs. characters</li>
+                        <li><strong>Experiment:</strong> Try changing variable values and see what happens</li>
+                        <li><strong>Common errors:</strong> Watch out for type mismatches and uninitialized variables</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="roadmap.html" class="nav-button">← Back to Roadmap</a>
+                <a href="topic-operators.html" class="nav-button next">Next: Operators & Expressions →</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

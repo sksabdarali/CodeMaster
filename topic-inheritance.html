@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about inheritance - extending and reusing classes in object-oriented programming.">
+    <title>Inheritance - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 5: Object-Oriented Concepts</span>
+                    <span class="meta-badge">🌳 Inheritance</span>
+                </div>
+                <h1>Inheritance</h1>
+                <p class="topic-intro">Inheritance allows a class to inherit attributes and methods from another class. It promotes code reuse and creates hierarchical relationships between classes.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Inheritance?</h3>
+                <p>Inheritance is a mechanism where a new class (child/subclass) can inherit attributes and methods from an existing class (parent/superclass). The child class can add new features or override existing ones, while automatically getting all the parent's functionality.</p>
+                
+                <h3>Why is Inheritance Important?</h3>
+                <p>Inheritance enables programs to:</p>
+                <ul>
+                    <li><strong>Reuse code:</strong> Avoid duplicating code by inheriting from parent classes</li>
+                    <li><strong>Create hierarchies:</strong> Model "is-a" relationships (Dog is an Animal)</li>
+                    <li><strong>Extend functionality:</strong> Add new features to existing classes without modifying them</li>
+                    <li><strong>Organize code:</strong> Create logical class hierarchies</li>
+                    <li><strong>Maintain consistency:</strong> Ensure related classes share common behavior</li>
+                </ul>
+
+                <h3>Where is Inheritance Used in Real Life?</h3>
+                <p>Inheritance is fundamental in object-oriented design:</p>
+                <ul>
+                    <li><strong>UI frameworks:</strong> Button, TextField inherit from Component</li>
+                    <li><strong>Game development:</strong> Player, Enemy inherit from Character</li>
+                    <li><strong>Database systems:</strong> Different table classes inherit from BaseModel</li>
+                    <li><strong>Shape hierarchies:</strong> Circle, Rectangle inherit from Shape</li>
+                    <li><strong>Vehicle systems:</strong> Car, Truck, Motorcycle inherit from Vehicle</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Basic Inheritance Syntax</h3>
+                <p>In Java, use the <code>extends</code> keyword to create inheritance:</p>
+                <div class="code-block">
+                    <span class="code-label">Inheritance Syntax:</span>
+                    <pre><code>// Parent class (superclass)
+class Animal {
+    String name;
+    
+    public void eat() {
+        System.out.println(name + " is eating");
+    }
+}
+
+// Child class (subclass)
+class Dog extends Animal {
+    public void bark() {
+        System.out.println(name + " is barking");
+    }
+}</code></pre>
+                </div>
+
+                <h3>Key Terms</h3>
+                <ul>
+                    <li><strong>Superclass/Parent class:</strong> The class being inherited from (Animal)</li>
+                    <li><strong>Subclass/Child class:</strong> The class that inherits (Dog)</li>
+                    <li><strong>extends keyword:</strong> Used to establish inheritance relationship</li>
+                    <li><strong>Inherited members:</strong> Attributes and methods from parent class</li>
+                    <li><strong>Override:</strong> Redefining a parent method in child class</li>
+                </ul>
+
+                <h3>What Gets Inherited?</h3>
+                <ul>
+                    <li><strong>Public and protected attributes:</strong> Accessible in child class</li>
+                    <li><strong>Public and protected methods:</strong> Can be called on child objects</li>
+                    <li><strong>NOT inherited:</strong> Private members (unless using getters/setters)</li>
+                    <li><strong>NOT inherited:</strong> Constructors (but can call parent constructor)</li>
+                </ul>
+
+                <h3>Example: Animal Hierarchy</h3>
+                <div class="code-block">
+                    <span class="code-label">Complete Example:</span>
+                    <pre><code>// Parent class
+class Animal {
+    protected String name;
+    protected int age;
+    
+    public Animal(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    public void eat() {
+        System.out.println(name + " is eating");
+    }
+    
+    public void sleep() {
+        System.out.println(name + " is sleeping");
+    }
+}
+
+// Child class
+class Dog extends Animal {
+    private String breed;
+    
+    public Dog(String name, int age, String breed) {
+        super(name, age);  // Call parent constructor
+        this.breed = breed;
+    }
+    
+    public void bark() {
+        System.out.println(name + " is barking");
+    }
+    
+    public void displayInfo() {
+        System.out.println(name + " is a " + breed + " dog, age " + age);
+    }
+}
+
+// Usage
+Dog myDog = new Dog("Buddy", 3, "Golden Retriever");
+myDog.eat();        // Inherited from Animal
+myDog.sleep();      // Inherited from Animal
+myDog.bark();       // Defined in Dog
+myDog.displayInfo();</code></pre>
+                </div>
+
+                <h3>super Keyword</h3>
+                <p>The <code>super</code> keyword refers to the parent class:</p>
+                <ul>
+                    <li><strong>super()</strong> - Calls parent constructor</li>
+                    <li><strong>super.methodName()</strong> - Calls parent method</li>
+                    <li><strong>super.attribute</strong> - Accesses parent attribute</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of inheritance like:</p>
+                <ul>
+                    <li><strong>Family tree:</strong> Children inherit traits from parents</li>
+                    <li><strong>Categories:</strong> "Dog" is a type of "Animal" - inherits animal properties</li>
+                    <li><strong>Blueprints:</strong> A house blueprint extends a building blueprint</li>
+                    <li><strong>Specialization:</strong> A sports car is a specialized type of car</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Inheritance</h3>
+                <p>Use inheritance when:</p>
+                <ul>
+                    <li>You have an "is-a" relationship (Dog IS-A Animal)</li>
+                    <li>Multiple classes share common attributes/methods</li>
+                    <li>You want to extend functionality without modifying existing code</li>
+                    <li>You need to create a class hierarchy</li>
+                </ul>
+
+                <h3>Design Guidelines</h3>
+                <ol>
+                    <li><strong>Identify commonality:</strong> What do classes share?</li>
+                    <li><strong>Create parent class:</strong> Extract common code to parent</li>
+                    <li><strong>Create child classes:</strong> Inherit and add specific features</li>
+                    <li><strong>Use protected:</strong> For attributes that child classes need access to</li>
+                    <li><strong>Call super constructor:</strong> Initialize parent attributes properly</li>
+                </ol>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Forgetting super():</strong> Not calling parent constructor → Use super() in child constructor!</li>
+                    <li><strong>Wrong access modifiers:</strong> Private members not accessible → Use protected or public!</li>
+                    <li><strong>Forcing inheritance:</strong> Using inheritance for "has-a" relationships → Use composition instead!</li>
+                    <li><strong>Deep hierarchies:</strong> Too many levels of inheritance → Keep it shallow (2-3 levels)!</li>
+                    <li><strong>Not using super:</strong> When overriding, forgetting to call parent method → Use super.method()!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use inheritance for "is-a" relationships, composition for "has-a"</li>
+                    <li>Keep inheritance hierarchies shallow (avoid deep nesting)</li>
+                    <li>Use protected for attributes that subclasses need</li>
+                    <li>Always call super() in child constructors</li>
+                    <li>Override methods when child needs different behavior</li>
+                    <li>Use @Override annotation in Java to catch errors</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Shape Hierarchy</h3>
+                <p>Create a Shape class and have Circle and Rectangle inherit from it:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Parent class
+class Shape {
+    protected String color;
+    
+    public Shape(String color) {
+        this.color = color;
+    }
+    
+    public double calculateArea() {
+        return 0;  // Default implementation
+    }
+    
+    public void displayInfo() {
+        System.out.println("Shape color: " + color);
+    }
+}
+
+// Child class 1
+class Circle extends Shape {
+    private double radius;
+    
+    public Circle(String color, double radius) {
+        super(color);
+        this.radius = radius;
+    }
+    
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+    
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Circle radius: " + radius);
+        System.out.println("Area: " + calculateArea());
+    }
+}
+
+// Child class 2
+class Rectangle extends Shape {
+    private double length;
+    private double width;
+    
+    public Rectangle(String color, double length, double width) {
+        super(color);
+        this.length = length;
+        this.width = width;
+    }
+    
+    @Override
+    public double calculateArea() {
+        return length * width;
+    }
+    
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Rectangle: " + length + " x " + width);
+        System.out.println("Area: " + calculateArea());
+    }
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Both Circle and Rectangle inherit from Shape, getting the color attribute and displayInfo() method. Each overrides calculateArea() with its own implementation. This demonstrates polymorphism - different shapes calculate area differently.</p>
+
+                <h3>Example 2: Employee Hierarchy</h3>
+                <p>Create an Employee class with Manager and Developer subclasses:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Parent class
+class Employee {
+    protected String name;
+    protected double salary;
+    
+    public Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+    
+    public void work() {
+        System.out.println(name + " is working");
+    }
+    
+    public void displayInfo() {
+        System.out.println("Employee: " + name + ", Salary: $" + salary);
+    }
+}
+
+// Child class 1
+class Manager extends Employee {
+    private int teamSize;
+    
+    public Manager(String name, double salary, int teamSize) {
+        super(name, salary);
+        this.teamSize = teamSize;
+    }
+    
+    public void conductMeeting() {
+        System.out.println(name + " is conducting a meeting with " + teamSize + " team members");
+    }
+    
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Team size: " + teamSize);
+    }
+}
+
+// Child class 2
+class Developer extends Employee {
+    private String programmingLanguage;
+    
+    public Developer(String name, double salary, String language) {
+        super(name, salary);
+        this.programmingLanguage = language;
+    }
+    
+    public void writeCode() {
+        System.out.println(name + " is writing code in " + programmingLanguage);
+    }
+    
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Programming language: " + programmingLanguage);
+    }
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Manager and Developer both inherit from Employee, getting name, salary, and work() method. Each adds its own specific methods (conductMeeting, writeCode) and overrides displayInfo() to show additional information.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Vehicle Inheritance <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create a Vehicle class with:</p>
+                    <ul>
+                        <li>Attributes: brand, year</li>
+                        <li>Method: startEngine() that prints "Engine started"</li>
+                    </ul>
+                    <p class="question-text">Create a Car class that extends Vehicle and adds:</p>
+                    <ul>
+                        <li>Attribute: numberOfDoors</li>
+                        <li>Method: honk() that prints "Beep beep!"</li>
+                    </ul>
+                    <p class="question-text">Create a Car object and test all methods.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Vehicle {
+    protected String brand;
+    protected int year;
+    
+    public Vehicle(String brand, int year) {
+        this.brand = brand;
+        this.year = year;
+    }
+    
+    public void startEngine() {
+        System.out.println("Engine started");
+    }
+}
+
+class Car extends Vehicle {
+    private int numberOfDoors;
+    
+    public Car(String brand, int year, int numberOfDoors) {
+        super(brand, year);
+        this.numberOfDoors = numberOfDoors;
+    }
+    
+    public void honk() {
+        System.out.println("Beep beep!");
+    }
+    
+    public void displayInfo() {
+        System.out.println(brand + " " + year + " with " + numberOfDoors + " doors");
+    }
+}
+
+// Usage
+Car myCar = new Car("Toyota", 2023, 4);
+myCar.startEngine();  // Inherited from Vehicle
+myCar.honk();          // Defined in Car
+myCar.displayInfo();</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Car extends Vehicle, inheriting brand, year, and startEngine() method. It adds its own numberOfDoors attribute and honk() method. The constructor calls super() to initialize parent attributes.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Bank Account Hierarchy <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create a BankAccount class with:</p>
+                    <ul>
+                        <li>Attributes: accountNumber, balance</li>
+                        <li>Methods: deposit(amount), withdraw(amount), getBalance()</li>
+                    </ul>
+                    <p class="question-text">Create a SavingsAccount class that extends BankAccount and:</p>
+                    <ul>
+                        <li>Adds interest rate attribute</li>
+                        <li>Overrides withdraw() to prevent withdrawal if balance < 100</li>
+                        <li>Adds calculateInterest() method</li>
+                    </ul>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class BankAccount {
+    protected String accountNumber;
+    protected double balance;
+    
+    public BankAccount(String accountNumber, double initialBalance) {
+        this.accountNumber = accountNumber;
+        this.balance = initialBalance;
+    }
+    
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+    
+    public boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            return true;
+        }
+        return false;
+    }
+    
+    public double getBalance() {
+        return balance;
+    }
+}
+
+class SavingsAccount extends BankAccount {
+    private double interestRate;
+    
+    public SavingsAccount(String accountNumber, double initialBalance, double interestRate) {
+        super(accountNumber, initialBalance);
+        this.interestRate = interestRate;
+    }
+    
+    @Override
+    public boolean withdraw(double amount) {
+        // Minimum balance requirement
+        if (balance - amount < 100) {
+            System.out.println("Cannot withdraw: minimum balance must be $100");
+            return false;
+        }
+        return super.withdraw(amount);
+    }
+    
+    public double calculateInterest() {
+        return balance * interestRate / 100;
+    }
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> SavingsAccount inherits from BankAccount and overrides withdraw() to add a minimum balance requirement. It uses super.withdraw() to call the parent method after validation. This demonstrates method overriding and the use of super keyword.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Animal Hierarchy with Multiple Levels <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Create a three-level inheritance hierarchy:</p>
+                    <ul>
+                        <li>Animal (parent): name, age, eat(), sleep()</li>
+                        <li>Mammal extends Animal: hasFur, giveBirth()</li>
+                        <li>Dog extends Mammal: breed, bark()</li>
+                        <li>Cat extends Mammal: isIndoor, meow()</li>
+                    </ul>
+                    <p class="question-text">Create objects of Dog and Cat and demonstrate all inherited methods.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Animal {
+    protected String name;
+    protected int age;
+    
+    public Animal(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    public void eat() {
+        System.out.println(name + " is eating");
+    }
+    
+    public void sleep() {
+        System.out.println(name + " is sleeping");
+    }
+}
+
+class Mammal extends Animal {
+    protected boolean hasFur;
+    
+    public Mammal(String name, int age, boolean hasFur) {
+        super(name, age);
+        this.hasFur = hasFur;
+    }
+    
+    public void giveBirth() {
+        System.out.println(name + " gives birth to live young");
+    }
+}
+
+class Dog extends Mammal {
+    private String breed;
+    
+    public Dog(String name, int age, String breed) {
+        super(name, age, true);  // Dogs have fur
+        this.breed = breed;
+    }
+    
+    public void bark() {
+        System.out.println(name + " is barking");
+    }
+    
+    public void displayInfo() {
+        System.out.println(name + " is a " + breed + " dog, age " + age);
+    }
+}
+
+class Cat extends Mammal {
+    private boolean isIndoor;
+    
+    public Cat(String name, int age, boolean isIndoor) {
+        super(name, age, true);  // Cats have fur
+        this.isIndoor = isIndoor;
+    }
+    
+    public void meow() {
+        System.out.println(name + " is meowing");
+    }
+    
+    public void displayInfo() {
+        System.out.println(name + " is a " + (isIndoor ? "indoor" : "outdoor") + " cat, age " + age);
+    }
+}
+
+// Usage
+Dog dog = new Dog("Buddy", 3, "Golden Retriever");
+dog.eat();        // From Animal
+dog.sleep();      // From Animal
+dog.giveBirth();  // From Mammal
+dog.bark();       // From Dog
+dog.displayInfo();
+
+Cat cat = new Cat("Whiskers", 2, true);
+cat.eat();        // From Animal
+cat.giveBirth();  // From Mammal
+cat.meow();       // From Cat
+cat.displayInfo();</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> This demonstrates multi-level inheritance. Dog and Cat inherit from Mammal, which inherits from Animal. So Dog and Cat have access to methods from both Animal and Mammal. Each level adds more specific functionality, creating a natural hierarchy.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Inheritance</h4>
+                    <ul>
+                        <li><strong>Remember "is-a" relationship:</strong> Child IS-A parent (Dog IS-A Animal)</li>
+                        <li><strong>Use extends keyword:</strong> class Child extends Parent</li>
+                        <li><strong>Call super() first:</strong> Always call super() in child constructor before child-specific code</li>
+                        <li><strong>Protected access:</strong> Use protected for attributes that children need</li>
+                        <li><strong>Override methods:</strong> Use @Override annotation when redefining parent methods</li>
+                        <li><strong>Use super.method():</strong> Call parent method when overriding if needed</li>
+                        <li><strong>Avoid deep hierarchies:</strong> Keep inheritance levels reasonable (2-3 levels)</li>
+                        <li><strong>Composition vs inheritance:</strong> Use composition for "has-a" relationships</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-classes-objects.html" class="nav-button">← Previous: Classes & Objects</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-polymorphism.html" class="nav-button next">Next: Polymorphism →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

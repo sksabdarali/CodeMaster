@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn design patterns - proven solutions to common software design problems.">
+    <title>Design Patterns - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 7: Advanced Concepts & Optimization</span>
+                    <span class="meta-badge">🎨 Design Patterns</span>
+                </div>
+                <h1>Design Patterns</h1>
+                <p class="topic-intro">Design patterns are reusable solutions to common software design problems. They provide templates for solving recurring design challenges and help create maintainable, scalable code.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Design Patterns?</h3>
+                <p>Design patterns are proven solutions to common problems in software design. They're not code you can copy directly, but rather templates or blueprints for solving specific design problems. They represent best practices evolved over time by experienced developers.</p>
+                
+                <h3>Why are Design Patterns Important?</h3>
+                <p>Design patterns enable programs to:</p>
+                <ul>
+                    <li><strong>Solve common problems:</strong> Provide tested solutions to recurring design challenges</li>
+                    <li><strong>Improve code quality:</strong> Promote clean, maintainable, and scalable code</li>
+                    <li><strong>Facilitate communication:</strong> Common vocabulary for discussing design solutions</li>
+                    <li><strong>Reduce complexity:</strong> Simplify complex design problems</li>
+                    <li><strong>Enable reuse:</strong> Reusable solutions that work across different contexts</li>
+                </ul>
+
+                <h3>Where are Design Patterns Used in Real Life?</h3>
+                <p>Design patterns are everywhere in software development:</p>
+                <ul>
+                    <li><strong>Frameworks:</strong> Spring, React, Angular use many patterns</li>
+                    <li><strong>Libraries:</strong> Standard libraries implement common patterns</li>
+                    <li><strong>Enterprise software:</strong> Large applications rely heavily on patterns</li>
+                    <li><strong>Game development:</strong> State patterns, observer patterns</li>
+                    <li><strong>Web development:</strong> MVC, singleton, factory patterns</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Categories of Design Patterns</h3>
+                <p>Design patterns are typically categorized into three types:</p>
+                <ol>
+                    <li><strong>Creational:</strong> Deal with object creation mechanisms</li>
+                    <li><strong>Structural:</strong> Deal with object composition and relationships</li>
+                    <li><strong>Behavioral:</strong> Deal with communication between objects</li>
+                </ol>
+
+                <h3>Common Design Patterns</h3>
+                
+                <h3>1. Singleton Pattern (Creational)</h3>
+                <p>Ensures a class has only one instance and provides global access:</p>
+                <div class="code-block">
+                    <span class="code-label">Singleton Example:</span>
+                    <pre><code>class DatabaseConnection {
+    private static DatabaseConnection instance;
+    
+    private DatabaseConnection() {
+        // Private constructor prevents instantiation
+    }
+    
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+}
+
+// Usage: Only one instance exists
+DatabaseConnection db = DatabaseConnection.getInstance();</code></pre>
+                </div>
+                <p><strong>Use case:</strong> Database connections, logging, configuration managers</p>
+
+                <h3>2. Factory Pattern (Creational)</h3>
+                <p>Creates objects without specifying the exact class:</p>
+                <div class="code-block">
+                    <span class="code-label">Factory Example:</span>
+                    <pre><code>interface Animal {
+    void makeSound();
+}
+
+class Dog implements Animal {
+    public void makeSound() {
+        System.out.println("Woof!");
+    }
+}
+
+class Cat implements Animal {
+    public void makeSound() {
+        System.out.println("Meow!");
+    }
+}
+
+class AnimalFactory {
+    public static Animal createAnimal(String type) {
+        if (type.equals("dog")) {
+            return new Dog();
+        } else if (type.equals("cat")) {
+            return new Cat();
+        }
+        return null;
+    }
+}
+
+// Usage
+Animal animal = AnimalFactory.createAnimal("dog");</code></pre>
+                </div>
+                <p><strong>Use case:</strong> Creating objects based on configuration, plugin systems</p>
+
+                <h3>3. Observer Pattern (Behavioral)</h3>
+                <p>Notifies multiple objects about state changes:</p>
+                <div class="code-block">
+                    <span class="code-label">Observer Example:</span>
+                    <pre><code>interface Observer {
+    void update(String message);
+}
+
+class NewsAgency {
+    private List&lt;Observer&gt; observers = new ArrayList&lt;&gt;();
+    
+    public void addObserver(Observer observer) {
+        observers.add(observer);
+    }
+    
+    public void notifyObservers(String news) {
+        for (Observer observer : observers) {
+            observer.update(news);
+        }
+    }
+}
+
+class NewsChannel implements Observer {
+    public void update(String message) {
+        System.out.println("Breaking news: " + message);
+    }
+}
+
+// Usage
+NewsAgency agency = new NewsAgency();
+agency.addObserver(new NewsChannel());
+agency.notifyObservers("Important event!");</code></pre>
+                </div>
+                <p><strong>Use case:</strong> Event handling, model-view architectures, publish-subscribe systems</p>
+
+                <h3>4. Strategy Pattern (Behavioral)</h3>
+                <p>Defines a family of algorithms and makes them interchangeable:</p>
+                <div class="code-block">
+                    <span class="code-label">Strategy Example:</span>
+                    <pre><code>interface PaymentStrategy {
+    void pay(double amount);
+}
+
+class CreditCardPayment implements PaymentStrategy {
+    public void pay(double amount) {
+        System.out.println("Paid $" + amount + " using credit card");
+    }
+}
+
+class PayPalPayment implements PaymentStrategy {
+    public void pay(double amount) {
+        System.out.println("Paid $" + amount + " using PayPal");
+    }
+}
+
+class ShoppingCart {
+    private PaymentStrategy paymentStrategy;
+    
+    public void setPaymentStrategy(PaymentStrategy strategy) {
+        this.paymentStrategy = strategy;
+    }
+    
+    public void checkout(double amount) {
+        paymentStrategy.pay(amount);
+    }
+}
+
+// Usage
+ShoppingCart cart = new ShoppingCart();
+cart.setPaymentStrategy(new CreditCardPayment());
+cart.checkout(100.0);</code></pre>
+                </div>
+                <p><strong>Use case:</strong> Payment processing, sorting algorithms, compression strategies</p>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of design patterns like:</p>
+                <ul>
+                    <li><strong>Singleton:</strong> Only one president of a country at a time</li>
+                    <li><strong>Factory:</strong> A factory that produces different types of cars based on order</li>
+                    <li><strong>Observer:</strong> News subscribers getting notified when news breaks</li>
+                    <li><strong>Strategy:</strong> Different routes to the same destination (GPS strategies)</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>When to Use Design Patterns</h3>
+                <p>Use design patterns when:</p>
+                <ul>
+                    <li>You recognize a common problem that patterns solve</li>
+                    <li>You need to improve code maintainability</li>
+                    <li>You want to follow proven best practices</li>
+                    <li>You need to make code more flexible and extensible</li>
+                    <li>You're working in a team and need common vocabulary</li>
+                </ul>
+
+                <h3>Common Patterns by Problem Type</h3>
+                <ul>
+                    <li><strong>Object creation:</strong> Singleton, Factory, Builder</li>
+                    <li><strong>Object structure:</strong> Adapter, Decorator, Facade</li>
+                    <li><strong>Behavior:</strong> Observer, Strategy, Command</li>
+                    <li><strong>Communication:</strong> Mediator, Chain of Responsibility</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Overusing patterns:</strong> Not every problem needs a pattern → Use when appropriate!</li>
+                    <li><strong>Forcing patterns:</strong> Trying to fit patterns where they don't belong → Keep it simple!</li>
+                    <li><strong>Not understanding:</strong> Using patterns without understanding why → Learn the problem first!</li>
+                    <li><strong>Premature optimization:</strong> Adding patterns before they're needed → Start simple!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Understand the problem before applying a pattern</li>
+                    <li>Start simple, add patterns when needed</li>
+                    <li>Don't force patterns - use them when they naturally fit</li>
+                    <li>Learn patterns gradually - master a few before learning more</li>
+                    <li>Understand trade-offs - patterns add complexity</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Logger Singleton</h3>
+                <p>Create a logger that ensures only one instance exists:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class Logger {
+    private static Logger instance;
+    private List&lt;String&gt; logs;
+    
+    private Logger() {
+        this.logs = new ArrayList&lt;&gt;();
+    }
+    
+    public static Logger getInstance() {
+        if (instance == null) {
+            instance = new Logger();
+        }
+        return instance;
+    }
+    
+    public void log(String message) {
+        logs.add(message);
+        System.out.println("LOG: " + message);
+    }
+}
+
+// Usage - always same instance
+Logger logger1 = Logger.getInstance();
+Logger logger2 = Logger.getInstance();
+// logger1 == logger2 (same instance)</code></pre>
+                </div>
+
+                <h3>Example 2: Notification System (Observer)</h3>
+                <p>Implement a notification system where users get notified of updates:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>interface Subscriber {
+    void notify(String message);
+}
+
+class User implements Subscriber {
+    private String name;
+    
+    public User(String name) {
+        this.name = name;
+    }
+    
+    public void notify(String message) {
+        System.out.println(name + " received: " + message);
+    }
+}
+
+class NotificationService {
+    private List&lt;Subscriber&gt; subscribers = new ArrayList&lt;&gt;();
+    
+    public void subscribe(Subscriber subscriber) {
+        subscribers.add(subscriber);
+    }
+    
+    public void notifyAll(String message) {
+        for (Subscriber sub : subscribers) {
+            sub.notify(message);
+        }
+    }
+}
+
+// Usage
+NotificationService service = new NotificationService();
+service.subscribe(new User("Alice"));
+service.subscribe(new User("Bob"));
+service.notifyAll("New feature available!");</code></pre>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Implement Singleton <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create a Configuration class using Singleton pattern that stores application settings. Ensure only one instance can exist.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Configuration {
+    private static Configuration instance;
+    private HashMap&lt;String, String&gt; settings;
+    
+    private Configuration() {
+        this.settings = new HashMap&lt;&gt;();
+    }
+    
+    public static Configuration getInstance() {
+        if (instance == null) {
+            instance = new Configuration();
+        }
+        return instance;
+    }
+    
+    public void setSetting(String key, String value) {
+        settings.put(key, value);
+    }
+    
+    public String getSetting(String key) {
+        return settings.get(key);
+    }
+}
+
+// Usage
+Configuration config = Configuration.getInstance();
+config.setSetting("theme", "dark");
+String theme = config.getSetting("theme");</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The private constructor prevents direct instantiation. getInstance() ensures only one Configuration object exists. All code accesses the same instance, maintaining consistent settings across the application.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Shape Factory <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create a ShapeFactory that creates different shapes (Circle, Rectangle, Triangle) based on a type string. Use Factory pattern.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>interface Shape {
+    void draw();
+}
+
+class Circle implements Shape {
+    public void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+
+class Rectangle implements Shape {
+    public void draw() {
+        System.out.println("Drawing Rectangle");
+    }
+}
+
+class Triangle implements Shape {
+    public void draw() {
+        System.out.println("Drawing Triangle");
+    }
+}
+
+class ShapeFactory {
+    public static Shape createShape(String type) {
+        switch (type.toLowerCase()) {
+            case "circle":
+                return new Circle();
+            case "rectangle":
+                return new Rectangle();
+            case "triangle":
+                return new Triangle();
+            default:
+                throw new IllegalArgumentException("Unknown shape type");
+        }
+    }
+}
+
+// Usage
+Shape shape = ShapeFactory.createShape("circle");
+shape.draw();</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The factory encapsulates object creation logic. Clients don't need to know the specific shape classes - they just request a shape by type. This makes it easy to add new shapes without changing client code.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Shopping Cart with Strategy <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Implement a shopping cart that can use different discount strategies (NoDiscount, PercentageDiscount, FixedDiscount) using Strategy pattern.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>interface DiscountStrategy {
+    double applyDiscount(double price);
+}
+
+class NoDiscount implements DiscountStrategy {
+    public double applyDiscount(double price) {
+        return price;
+    }
+}
+
+class PercentageDiscount implements DiscountStrategy {
+    private double percentage;
+    
+    public PercentageDiscount(double percentage) {
+        this.percentage = percentage;
+    }
+    
+    public double applyDiscount(double price) {
+        return price * (1 - percentage / 100);
+    }
+}
+
+class FixedDiscount implements DiscountStrategy {
+    private double amount;
+    
+    public FixedDiscount(double amount) {
+        this.amount = amount;
+    }
+    
+    public double applyDiscount(double price) {
+        return Math.max(0, price - amount);
+    }
+}
+
+class ShoppingCart {
+    private double total;
+    private DiscountStrategy discountStrategy;
+    
+    public ShoppingCart() {
+        this.discountStrategy = new NoDiscount();
+    }
+    
+    public void setDiscountStrategy(DiscountStrategy strategy) {
+        this.discountStrategy = strategy;
+    }
+    
+    public void addItem(double price) {
+        total += price;
+    }
+    
+    public double getTotal() {
+        return discountStrategy.applyDiscount(total);
+    }
+}
+
+// Usage
+ShoppingCart cart = new ShoppingCart();
+cart.addItem(100.0);
+cart.addItem(50.0);
+cart.setDiscountStrategy(new PercentageDiscount(10));
+System.out.println("Total: $" + cart.getTotal());</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The Strategy pattern allows the shopping cart to use different discount algorithms interchangeably. The discount logic is separated from the cart, making it easy to add new discount types or change discount behavior at runtime without modifying the cart class.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Design Patterns</h4>
+                    <ul>
+                        <li><strong>Understand the problem:</strong> Learn what problem each pattern solves</li>
+                        <li><strong>Start with common ones:</strong> Singleton, Factory, Observer are good starting points</li>
+                        <li><strong>Practice implementation:</strong> Code examples yourself to understand deeply</li>
+                        <li><strong>Don't overuse:</strong> Not every problem needs a pattern - keep it simple</li>
+                        <li><strong>Learn gradually:</strong> Master a few patterns before learning more</li>
+                        <li><strong>See real examples:</strong> Look for patterns in frameworks and libraries you use</li>
+                        <li><strong>Understand trade-offs:</strong> Patterns add structure but also complexity</li>
+                        <li><strong>Focus on principles:</strong> Understand the underlying design principles</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-trees-graphs.html" class="nav-button">← Previous: Trees & Graphs</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-interview-prep.html" class="nav-button next">Next: Interview Preparation →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

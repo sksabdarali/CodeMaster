@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about time and space complexity - Big O notation and algorithm analysis.">
+    <title>Time & Space Complexity - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 7: Advanced Concepts & Optimization</span>
+                    <span class="meta-badge">⏱️ Time & Space Complexity</span>
+                </div>
+                <h1>Time & Space Complexity</h1>
+                <p class="topic-intro">Time and space complexity analysis helps you understand how algorithms perform as input size grows. Big O notation provides a standardized way to express algorithm efficiency.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Complexity Analysis?</h3>
+                <p>Complexity analysis measures how the runtime (time complexity) and memory usage (space complexity) of an algorithm change as the input size increases. It helps predict algorithm performance and compare different solutions.</p>
+                
+                <h3>Why is Complexity Analysis Important?</h3>
+                <p>Understanding complexity enables you to:</p>
+                <ul>
+                    <li><strong>Choose the right algorithm:</strong> Select the most efficient solution for your problem</li>
+                    <li><strong>Predict performance:</strong> Estimate how algorithms will scale with larger inputs</li>
+                    <li><strong>Optimize code:</strong> Identify bottlenecks and areas for improvement</li>
+                    <li><strong>Pass interviews:</strong> Essential skill for technical interviews</li>
+                    <li><strong>Design systems:</strong> Make informed decisions about algorithm selection</li>
+                </ul>
+
+                <h3>Where is Complexity Analysis Used in Real Life?</h3>
+                <p>Complexity analysis is everywhere in software development:</p>
+                <ul>
+                    <li><strong>Algorithm selection:</strong> Choosing between different sorting/searching algorithms</li>
+                    <li><strong>System design:</strong> Designing scalable systems that handle large datasets</li>
+                    <li><strong>Database queries:</strong> Optimizing queries for performance</li>
+                    <li><strong>API design:</strong> Ensuring APIs can handle expected load</li>
+                    <li><strong>Code reviews:</strong> Evaluating code efficiency</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Big O Notation</h3>
+                <p>Big O notation describes the upper bound of an algorithm's complexity in the worst case. It focuses on how complexity grows as input size approaches infinity.</p>
+                
+                <h3>Common Time Complexities</h3>
+                <div class="code-block">
+                    <span class="code-label">Time Complexity Comparison:</span>
+                    <pre><code>O(1)        → Constant time    (best)
+O(log n)    → Logarithmic      (excellent)
+O(n)        → Linear           (good)
+O(n log n)  → Linearithmic     (acceptable)
+O(n²)       → Quadratic        (slow)
+O(n³)       → Cubic            (very slow)
+O(2^n)      → Exponential      (terrible)
+O(n!)       → Factorial        (worst)</code></pre>
+                </div>
+
+                <h3>Examples of Each Complexity</h3>
+                
+                <h4>O(1) - Constant Time</h4>
+                <div class="code-block">
+                    <span class="code-label">Example:</span>
+                    <pre><code>int getFirst(int[] arr) {
+    return arr[0];  // Always takes same time
+}</code></pre>
+                </div>
+
+                <h4>O(log n) - Logarithmic</h4>
+                <div class="code-block">
+                    <span class="code-label">Example:</span>
+                    <pre><code>int binarySearch(int[] arr, int target) {
+    // Each iteration eliminates half the search space
+    // Time: O(log n)
+}</code></pre>
+                </div>
+
+                <h4>O(n) - Linear</h4>
+                <div class="code-block">
+                    <span class="code-label">Example:</span>
+                    <pre><code>int findMax(int[] arr) {
+    int max = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        if (arr[i] > max) max = arr[i];
+    }
+    return max;  // Visits each element once
+}</code></pre>
+                </div>
+
+                <h4>O(n log n) - Linearithmic</h4>
+                <div class="code-block">
+                    <span class="code-label">Example:</span>
+                    <pre><code>void mergeSort(int[] arr) {
+    // Divide: O(log n) levels
+    // Merge: O(n) per level
+    // Total: O(n log n)
+}</code></pre>
+                </div>
+
+                <h4>O(n²) - Quadratic</h4>
+                <div class="code-block">
+                    <span class="code-label">Example:</span>
+                    <pre><code>void bubbleSort(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        for (int j = 0; j < arr.length - 1; j++) {
+            // Nested loops: O(n²)
+        }
+    }
+}</code></pre>
+                </div>
+
+                <h3>Space Complexity</h3>
+                <p>Space complexity measures how much extra memory an algorithm uses relative to input size:</p>
+                <ul>
+                    <li><strong>O(1):</strong> Constant space (no extra arrays/variables)</li>
+                    <li><strong>O(n):</strong> Linear space (array of size n, recursion stack of depth n)</li>
+                    <li><strong>O(n²):</strong> Quadratic space (2D array of size n×n)</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of complexity like:</p>
+                <ul>
+                    <li><strong>O(1):</strong> Finding a book by its exact shelf number</li>
+                    <li><strong>O(log n):</strong> Finding a word in a dictionary (binary search)</li>
+                    <li><strong>O(n):</strong> Reading every page of a book</li>
+                    <li><strong>O(n²):</strong> Comparing every person with every other person in a room</li>
+                    <li><strong>O(2^n):</strong> Trying every possible combination of items</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Analyze Complexity</h3>
+                <ol>
+                    <li><strong>Identify input size:</strong> What is 'n'? (array length, string length, etc.)</li>
+                    <li><strong>Count operations:</strong> How many times does each operation execute?</li>
+                    <li><strong>Consider loops:</strong> Single loop = O(n), nested loops = O(n²), etc.</li>
+                    <li><strong>Consider recursion:</strong> Depth × work per level</li>
+                    <li><strong>Drop constants and lower terms:</strong> O(2n + 5) = O(n)</li>
+                    <li><strong>Use worst case:</strong> Big O describes worst-case scenario</li>
+                </ol>
+
+                <h3>Rules for Big O</h3>
+                <ul>
+                    <li><strong>Drop constants:</strong> O(5n) = O(n)</li>
+                    <li><strong>Drop lower order terms:</strong> O(n² + n) = O(n²)</li>
+                    <li><strong>Different terms for inputs:</strong> O(n + m) if n and m are different sizes</li>
+                    <li><strong>Multiplication for nested:</strong> O(n × m) for nested loops</li>
+                    <li><strong>Addition for sequential:</strong> O(n + m) for sequential operations</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Confusing best/average/worst case:</strong> Big O is worst case → Always consider worst!</li>
+                    <li><strong>Including constants:</strong> O(3n) should be O(n) → Drop constants!</li>
+                    <li><strong>Not considering space:</strong> Only analyzing time → Consider both time and space!</li>
+                    <li><strong>Overcomplicating:</strong> Simple operations are usually O(1) → Don't overthink!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Always consider worst-case scenario for Big O</li>
+                    <li>Focus on dominant term (highest order)</li>
+                    <li>Analyze both time and space complexity</li>
+                    <li>Understand that Big O describes growth rate, not exact time</li>
+                    <li>Compare algorithms using Big O when choosing solutions</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Linear Search</h3>
+                <div class="code-block">
+                    <span class="code-label">Time Complexity Analysis:</span>
+                    <pre><code>int linearSearch(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {  // Loop: n iterations
+        if (arr[i] == target) {              // O(1) operation
+            return i;                         // O(1) operation
+        }
+    }
+    return -1;                                // O(1) operation
+}
+// Time: O(n) - worst case checks all n elements
+// Space: O(1) - only uses a few variables</code></pre>
+                </div>
+
+                <h3>Example 2: Nested Loops</h3>
+                <div class="code-block">
+                    <span class="code-label">Time Complexity Analysis:</span>
+                    <pre><code>void printPairs(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {        // n iterations
+        for (int j = 0; j < arr.length; j++) {    // n iterations
+            System.out.println(arr[i] + ", " + arr[j]);  // O(1)
+        }
+    }
+}
+// Time: O(n²) - outer loop runs n times, inner runs n times each
+// Total: n × n = n² operations
+// Space: O(1) - no extra space used</code></pre>
+                </div>
+
+                <h3>Example 3: Recursive Fibonacci</h3>
+                <div class="code-block">
+                    <span class="code-label">Time Complexity Analysis:</span>
+                    <pre><code>int fibonacci(int n) {
+    if (n <= 1) return n;                    // Base case: O(1)
+    return fibonacci(n-1) + fibonacci(n-2);  // Two recursive calls
+}
+// Time: O(2^n) - each call makes 2 more calls
+// Space: O(n) - recursion stack depth is n</code></pre>
+                </div>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Analyze Simple Loop <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">What is the time complexity of this code?</p>
+                    <pre><code>int sum = 0;
+for (int i = 0; i < n; i++) {
+    sum += i;
+}</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <p><strong>Time Complexity: O(n)</strong></p>
+                        <p><strong>Explanation:</strong> The loop runs n times, and each iteration performs a constant-time operation (addition). Therefore, the total time is proportional to n, making it O(n).</p>
+                        <p><strong>Space Complexity: O(1)</strong></p>
+                        <p><strong>Explanation:</strong> Only a constant amount of extra space is used (variables sum and i), regardless of input size.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Analyze Nested Loop <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">What is the time complexity of this code?</p>
+                    <pre><code>int count = 0;
+for (int i = 0; i < n; i++) {
+    for (int j = i; j < n; j++) {
+        count++;
+    }
+}</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <p><strong>Time Complexity: O(n²)</strong></p>
+                        <p><strong>Explanation:</strong> The outer loop runs n times. The inner loop runs (n-i) times for each i. Total iterations: n + (n-1) + (n-2) + ... + 1 = n(n+1)/2 = O(n²).</p>
+                        <p><strong>Space Complexity: O(1)</strong></p>
+                        <p><strong>Explanation:</strong> Only constant extra space is used.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Analyze Array Operations <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">What is the time and space complexity of this code?</p>
+                    <pre><code>int[] result = new int[n];
+for (int i = 0; i < n; i++) {
+    result[i] = i * 2;
+}
+for (int i = 0; i < n; i++) {
+    System.out.println(result[i]);
+}</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <p><strong>Time Complexity: O(n)</strong></p>
+                        <p><strong>Explanation:</strong> We have two sequential loops, each running n times. O(n) + O(n) = O(n).</p>
+                        <p><strong>Space Complexity: O(n)</strong></p>
+                        <p><strong>Explanation:</strong> We create an array of size n to store results, so space complexity is O(n).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Complexity Analysis</h4>
+                    <ul>
+                        <li><strong>Start simple:</strong> Analyze basic loops before complex algorithms</li>
+                        <li><strong>Count operations:</strong> Count how many times operations execute</li>
+                        <li><strong>Focus on worst case:</strong> Big O describes worst-case performance</li>
+                        <li><strong>Drop constants:</strong> O(5n) = O(n), focus on growth rate</li>
+                        <li><strong>Practice regularly:</strong> Analyze complexity of code you write</li>
+                        <li><strong>Understand common patterns:</strong> Loop = O(n), nested loops = O(n²)</li>
+                        <li><strong>Consider both:</strong> Analyze both time and space complexity</li>
+                        <li><strong>Use it practically:</strong> Choose algorithms based on complexity</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-dynamic-programming.html" class="nav-button">← Previous: Dynamic Programming</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-trees-graphs.html" class="nav-button next">Next: Trees & Graphs →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

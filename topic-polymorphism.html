@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about polymorphism - one interface, multiple implementations in object-oriented programming.">
+    <title>Polymorphism - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 5: Object-Oriented Concepts</span>
+                    <span class="meta-badge">🎭 Polymorphism</span>
+                </div>
+                <h1>Polymorphism</h1>
+                <p class="topic-intro">Polymorphism means "many forms." It allows objects of different classes to be treated as objects of a common parent class, enabling one interface to work with multiple implementations.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What is Polymorphism?</h3>
+                <p>Polymorphism is the ability of objects of different types to be accessed through the same interface. It allows you to write code that works with the parent class type, but behaves differently based on the actual object type at runtime.</p>
+                
+                <h3>Why is Polymorphism Important?</h3>
+                <p>Polymorphism enables programs to:</p>
+                <ul>
+                    <li><strong>Write flexible code:</strong> Code that works with parent class works with all child classes</li>
+                    <li><strong>Reduce coupling:</strong> Depend on abstractions, not concrete implementations</li>
+                    <li><strong>Enable extensibility:</strong> Add new types without modifying existing code</li>
+                    <li><strong>Simplify code:</strong> One method can handle multiple object types</li>
+                    <li><strong>Support runtime behavior:</strong> Method called depends on actual object type</li>
+                </ul>
+
+                <h3>Where is Polymorphism Used in Real Life?</h3>
+                <p>Polymorphism is everywhere in object-oriented programming:</p>
+                <ul>
+                    <li><strong>UI frameworks:</strong> All components (Button, TextField) treated as Component</li>
+                    <li><strong>Collections:</strong> ArrayList, LinkedList treated as List</li>
+                    <li><strong>Payment systems:</strong> CreditCard, PayPal treated as PaymentMethod</li>
+                    <li><strong>Shape drawing:</strong> Circle, Rectangle treated as Shape</li>
+                    <li><strong>Animal behaviors:</strong> Dog, Cat treated as Animal</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Polymorphism</h3>
+                <p>There are two main types:</p>
+                <ol>
+                    <li><strong>Compile-time polymorphism (Method Overloading):</strong> Multiple methods with same name but different parameters</li>
+                    <li><strong>Runtime polymorphism (Method Overriding):</strong> Child class provides different implementation of parent method</li>
+                </ol>
+
+                <h3>Runtime Polymorphism (Method Overriding)</h3>
+                <p>This is the most common form. The method called depends on the actual object type, not the reference type:</p>
+                <div class="code-block">
+                    <span class="code-label">Runtime Polymorphism Example:</span>
+                    <pre><code>class Animal {
+    public void makeSound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Cat meows");
+    }
+}
+
+// Polymorphism in action
+Animal animal1 = new Dog();  // Parent reference, child object
+Animal animal2 = new Cat();  // Parent reference, child object
+
+animal1.makeSound();  // Output: "Dog barks" (calls Dog's method)
+animal2.makeSound();  // Output: "Cat meows" (calls Cat's method)</code></pre>
+                </div>
+
+                <h3>Compile-time Polymorphism (Method Overloading)</h3>
+                <p>Multiple methods with same name but different parameters:</p>
+                <div class="code-block">
+                    <span class="code-label">Method Overloading Example:</span>
+                    <pre><code>class Calculator {
+    // Different number of parameters
+    public int add(int a, int b) {
+        return a + b;
+    }
+    
+    public int add(int a, int b, int c) {
+        return a + b + c;
+    }
+    
+    // Different parameter types
+    public double add(double a, double b) {
+        return a + b;
+    }
+}
+
+Calculator calc = new Calculator();
+calc.add(5, 3);        // Calls first method
+calc.add(5, 3, 2);     // Calls second method
+calc.add(5.5, 3.2);    // Calls third method</code></pre>
+                </div>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Upcasting:</strong> Treating child object as parent type (Animal animal = new Dog())</li>
+                    <li><strong>Dynamic method dispatch:</strong> Method called based on actual object type at runtime</li>
+                    <li><strong>Virtual methods:</strong> Methods that can be overridden (all non-static, non-final methods in Java)</li>
+                    <li><strong>@Override annotation:</strong> Indicates method is overriding parent method</li>
+                </ul>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of polymorphism like:</p>
+                <ul>
+                    <li><strong>Remote control:</strong> Same button (method) does different things for different devices (objects)</li>
+                    <li><strong>Transportation:</strong> "Go to destination" works for car, bike, or walk - same interface, different implementation</li>
+                    <li><strong>Musical instruments:</strong> "Play" means different things for piano vs guitar</li>
+                    <li><strong>Payment:</strong> "Pay" works the same way whether using credit card or cash</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Use Polymorphism</h3>
+                <p>When designing with polymorphism:</p>
+                <ol>
+                    <li><strong>Identify common interface:</strong> What do different classes have in common?</li>
+                    <li><strong>Create parent class/interface:</strong> Define common methods</li>
+                    <li><strong>Override in child classes:</strong> Each child provides its own implementation</li>
+                    <li><strong>Use parent references:</strong> Write code that works with parent type</li>
+                    <li><strong>Let runtime decide:</strong> Actual method called depends on object type</li>
+                </ol>
+
+                <h3>When to Use Polymorphism</h3>
+                <ul>
+                    <li>You have multiple classes with similar behavior but different implementations</li>
+                    <li>You want to write code that works with multiple types</li>
+                    <li>You need to add new types without changing existing code</li>
+                    <li>You want to reduce code duplication</li>
+                    <li>You're building extensible systems</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Not using @Override:</strong> Missing annotation makes errors hard to catch → Always use @Override!</li>
+                    <li><strong>Accessing child-specific methods:</strong> Can't call child methods through parent reference → Cast or use child reference!</li>
+                    <li><strong>Forgetting to override:</strong> Method not overridden uses parent implementation → Make sure to override!</li>
+                    <li><strong>Wrong access modifiers:</strong> Overriding with more restrictive access → Keep same or less restrictive!</li>
+                    <li><strong>Confusing overloading and overriding:</strong> Overloading = same name different params, Overriding = same signature → Understand the difference!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Always use @Override annotation when overriding methods</li>
+                    <li>Keep method signatures consistent when overriding</li>
+                    <li>Use parent class references when you don't need child-specific features</li>
+                    <li>Design parent classes with polymorphism in mind</li>
+                    <li>Use interfaces for maximum flexibility</li>
+                    <li>Document which methods are meant to be overridden</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Shape Drawing</h3>
+                <p>Different shapes draw themselves differently:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class Shape {
+    public void draw() {
+        System.out.println("Drawing a shape");
+    }
+    
+    public double calculateArea() {
+        return 0;
+    }
+}
+
+class Circle extends Shape {
+    private double radius;
+    
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing a circle with radius " + radius);
+    }
+    
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+}
+
+class Rectangle extends Shape {
+    private double length, width;
+    
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+    
+    @Override
+    public void draw() {
+        System.out.println("Drawing a rectangle " + length + " x " + width);
+    }
+    
+    @Override
+    public double calculateArea() {
+        return length * width;
+    }
+}
+
+// Polymorphism in action
+Shape[] shapes = {
+    new Circle(5.0),
+    new Rectangle(4.0, 6.0),
+    new Circle(3.0)
+};
+
+// Same method call, different behaviors
+for (Shape shape : shapes) {
+    shape.draw();
+    System.out.println("Area: " + shape.calculateArea());
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We can treat Circle and Rectangle objects as Shape objects. When we call draw() or calculateArea(), the correct method is called based on the actual object type. This allows us to process different shapes uniformly.</p>
+
+                <h3>Example 2: Payment Methods</h3>
+                <p>Different payment methods process payments differently:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class PaymentMethod {
+    protected double amount;
+    
+    public PaymentMethod(double amount) {
+        this.amount = amount;
+    }
+    
+    public void processPayment() {
+        System.out.println("Processing payment of $" + amount);
+    }
+}
+
+class CreditCard extends PaymentMethod {
+    private String cardNumber;
+    
+    public CreditCard(double amount, String cardNumber) {
+        super(amount);
+        this.cardNumber = cardNumber;
+    }
+    
+    @Override
+    public void processPayment() {
+        System.out.println("Processing credit card payment of $" + amount);
+        System.out.println("Card: ****" + cardNumber.substring(cardNumber.length() - 4));
+    }
+}
+
+class PayPal extends PaymentMethod {
+    private String email;
+    
+    public PayPal(double amount, String email) {
+        super(amount);
+        this.email = email;
+    }
+    
+    @Override
+    public void processPayment() {
+        System.out.println("Processing PayPal payment of $" + amount);
+        System.out.println("Email: " + email);
+    }
+}
+
+// Polymorphism allows treating all payments the same way
+PaymentMethod[] payments = {
+    new CreditCard(100.0, "1234567890123456"),
+    new PayPal(50.0, "user@example.com")
+};
+
+for (PaymentMethod payment : payments) {
+    payment.processPayment();
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> Both CreditCard and PayPal can be treated as PaymentMethod. The processPayment() method behaves differently for each, but we can call it the same way. This makes it easy to add new payment methods without changing existing code.</p>
+
+                <h3>Example 3: Animal Sounds</h3>
+                <p>Different animals make different sounds:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>class Animal {
+    protected String name;
+    
+    public Animal(String name) {
+        this.name = name;
+    }
+    
+    public void makeSound() {
+        System.out.println(name + " makes a sound");
+    }
+    
+    public void displayInfo() {
+        System.out.println("Animal: " + name);
+    }
+}
+
+class Dog extends Animal {
+    public Dog(String name) {
+        super(name);
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " barks: Woof!");
+    }
+}
+
+class Cat extends Animal {
+    public Cat(String name) {
+        super(name);
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " meows: Meow!");
+    }
+}
+
+class Bird extends Animal {
+    public Bird(String name) {
+        super(name);
+    }
+    
+    @Override
+    public void makeSound() {
+        System.out.println(name + " chirps: Tweet!");
+    }
+}
+
+// Polymorphism demonstration
+Animal[] animals = {
+    new Dog("Buddy"),
+    new Cat("Whiskers"),
+    new Bird("Tweety")
+};
+
+for (Animal animal : animals) {
+    animal.displayInfo();
+    animal.makeSound();  // Different sound for each animal
+    System.out.println();
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> All animals are treated as Animal objects, but each makes a different sound. The makeSound() method is polymorphic - it behaves differently based on the actual object type. This is the power of runtime polymorphism.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Vehicle Polymorphism <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Create a Vehicle class with startEngine() method. Create Car and Motorcycle classes that extend Vehicle and override startEngine() with different messages.</p>
+                    <p class="question-text">Create an array of Vehicle objects containing both Car and Motorcycle, and call startEngine() on each to demonstrate polymorphism.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Vehicle {
+    public void startEngine() {
+        System.out.println("Vehicle engine starts");
+    }
+}
+
+class Car extends Vehicle {
+    @Override
+    public void startEngine() {
+        System.out.println("Car engine roars to life");
+    }
+}
+
+class Motorcycle extends Vehicle {
+    @Override
+    public void startEngine() {
+        System.out.println("Motorcycle engine revs up");
+    }
+}
+
+// Polymorphism demonstration
+Vehicle[] vehicles = {
+    new Car(),
+    new Motorcycle(),
+    new Car()
+};
+
+for (Vehicle vehicle : vehicles) {
+    vehicle.startEngine();
+}
+
+// Output:
+// Car engine roars to life
+// Motorcycle engine revs up
+// Car engine roars to life</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We create an array of Vehicle references that hold Car and Motorcycle objects. When we call startEngine(), the correct method is called based on the actual object type, not the reference type. This demonstrates runtime polymorphism.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Employee Salary Calculation <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Create an Employee class with calculateSalary() method. Create FullTimeEmployee and PartTimeEmployee classes that extend Employee.</p>
+                    <ul>
+                        <li>FullTimeEmployee: salary = baseSalary</li>
+                        <li>PartTimeEmployee: salary = hoursWorked × hourlyRate</li>
+                    </ul>
+                    <p class="question-text">Override calculateSalary() in each subclass. Create a list of employees and calculate total payroll using polymorphism.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class Employee {
+    protected String name;
+    
+    public Employee(String name) {
+        this.name = name;
+    }
+    
+    public double calculateSalary() {
+        return 0;
+    }
+}
+
+class FullTimeEmployee extends Employee {
+    private double baseSalary;
+    
+    public FullTimeEmployee(String name, double baseSalary) {
+        super(name);
+        this.baseSalary = baseSalary;
+    }
+    
+    @Override
+    public double calculateSalary() {
+        return baseSalary;
+    }
+}
+
+class PartTimeEmployee extends Employee {
+    private double hoursWorked;
+    private double hourlyRate;
+    
+    public PartTimeEmployee(String name, double hoursWorked, double hourlyRate) {
+        super(name);
+        this.hoursWorked = hoursWorked;
+        this.hourlyRate = hourlyRate;
+    }
+    
+    @Override
+    public double calculateSalary() {
+        return hoursWorked * hourlyRate;
+    }
+}
+
+// Calculate total payroll using polymorphism
+Employee[] employees = {
+    new FullTimeEmployee("Alice", 5000),
+    new PartTimeEmployee("Bob", 20, 25),
+    new FullTimeEmployee("Charlie", 6000),
+    new PartTimeEmployee("Diana", 15, 30)
+};
+
+double totalPayroll = 0;
+for (Employee emp : employees) {
+    totalPayroll += emp.calculateSalary();
+}
+
+System.out.println("Total payroll: $" + totalPayroll);</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> Both FullTimeEmployee and PartTimeEmployee override calculateSalary() with different calculations. We can treat them all as Employee objects and call calculateSalary() uniformly. The correct calculation method is called based on the actual object type, demonstrating polymorphism's power for handling different types uniformly.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Media Player System <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Create a MediaPlayer class with play() and stop() methods. Create AudioPlayer and VideoPlayer classes that extend MediaPlayer.</p>
+                    <ul>
+                        <li>AudioPlayer: play() prints "Playing audio: [filename]", stop() prints "Stopping audio"</li>
+                        <li>VideoPlayer: play() prints "Playing video: [filename]", stop() prints "Stopping video"</li>
+                    </ul>
+                    <p class="question-text">Create a MediaController class with a playMedia(MediaPlayer player, String filename) method that works with any MediaPlayer. Demonstrate polymorphism by playing both audio and video through the same controller method.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>class MediaPlayer {
+    protected String filename;
+    
+    public void play() {
+        System.out.println("Playing media");
+    }
+    
+    public void stop() {
+        System.out.println("Stopping media");
+    }
+    
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
+}
+
+class AudioPlayer extends MediaPlayer {
+    @Override
+    public void play() {
+        System.out.println("Playing audio: " + filename);
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Stopping audio");
+    }
+}
+
+class VideoPlayer extends MediaPlayer {
+    @Override
+    public void play() {
+        System.out.println("Playing video: " + filename);
+    }
+    
+    @Override
+    public void stop() {
+        System.out.println("Stopping video");
+    }
+}
+
+class MediaController {
+    public void playMedia(MediaPlayer player, String filename) {
+        player.setFilename(filename);
+        player.play();
+    }
+    
+    public void stopMedia(MediaPlayer player) {
+        player.stop();
+    }
+}
+
+// Demonstrate polymorphism
+MediaController controller = new MediaController();
+AudioPlayer audio = new AudioPlayer();
+VideoPlayer video = new VideoPlayer();
+
+// Same controller method works with different player types
+controller.playMedia(audio, "song.mp3");
+controller.playMedia(video, "movie.mp4");
+controller.stopMedia(audio);
+controller.stopMedia(video);</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> The MediaController's playMedia() method accepts a MediaPlayer reference, but works with both AudioPlayer and VideoPlayer objects. This demonstrates polymorphism's power - the controller doesn't need to know the specific player type, it just calls play() and the correct implementation is executed. This makes the code flexible and extensible - you can add new player types without modifying the controller.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Polymorphism</h4>
+                    <ul>
+                        <li><strong>Remember "one interface, many forms":</strong> Same method call, different behaviors</li>
+                        <li><strong>Use parent references:</strong> Write code that works with parent type</li>
+                        <li><strong>Runtime decision:</strong> Method called depends on actual object type, not reference type</li>
+                        <li><strong>Always use @Override:</strong> Helps catch errors and makes intent clear</li>
+                        <li><strong>Understand upcasting:</strong> Child object can be treated as parent type</li>
+                        <li><strong>Practice with arrays:</strong> Arrays of parent type holding child objects</li>
+                        <li><strong>Method overriding vs overloading:</strong> Overriding = same signature, Overloading = different parameters</li>
+                        <li><strong>Design for extensibility:</strong> Polymorphism makes adding new types easy</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-inheritance.html" class="nav-button">← Previous: Inheritance</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-two-pointers.html" class="nav-button next">Next: Two Pointers Technique →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+

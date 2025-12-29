@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about nested control structures - combining loops and conditionals to solve complex problems.">
+    <title>Nested Control Structures - CodeMaster</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo-link"><h1 class="logo">📚 CodeMaster</h1></a>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="roadmap.html">Roadmap</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="topic-main">
+        <div class="container">
+            <div class="topic-header">
+                <div class="topic-meta">
+                    <span class="meta-badge">Level 2: Control Flow & Logic</span>
+                    <span class="meta-badge">🎯 Nested Control Structures</span>
+                </div>
+                <h1>Nested Control Structures</h1>
+                <p class="topic-intro">Nested control structures combine loops and conditionals to solve complex problems. By placing one control structure inside another, you can create powerful logic patterns.</p>
+            </div>
+
+            <!-- Introduction Section -->
+            <section class="content-section">
+                <h2>Introduction</h2>
+                <h3>What are Nested Control Structures?</h3>
+                <p>Nested control structures occur when you place one control structure (like an if statement or loop) inside another control structure. This allows you to create complex logic patterns that can handle multiple conditions and iterations simultaneously.</p>
+                
+                <h3>Why are Nested Structures Important?</h3>
+                <p>Nested structures enable programs to:</p>
+                <ul>
+                    <li><strong>Handle complex logic:</strong> Check conditions within loops, or loop within conditions</li>
+                    <li><strong>Process multi-dimensional data:</strong> Work with grids, tables, or nested arrays</li>
+                    <li><strong>Create sophisticated algorithms:</strong> Build complex decision-making processes</li>
+                    <li><strong>Solve real-world problems:</strong> Many problems require combining loops and conditionals</li>
+                </ul>
+
+                <h3>Where are Nested Structures Used in Real Life?</h3>
+                <p>Nested structures are everywhere in programming:</p>
+                <ul>
+                    <li><strong>Games:</strong> Check each enemy's position (loop) and if it's in range (conditional)</li>
+                    <li><strong>Data processing:</strong> Loop through rows (outer loop) and columns (inner loop) of a spreadsheet</li>
+                    <li><strong>Search algorithms:</strong> Loop through items and check if each matches criteria</li>
+                    <li><strong>User interfaces:</strong> Display lists (loop) and highlight selected items (conditional)</li>
+                    <li><strong>Validation:</strong> Check multiple conditions (nested ifs) for each item in a list (loop)</li>
+                </ul>
+            </section>
+
+            <!-- Concept Explanation Section -->
+            <section class="content-section">
+                <h2>Concept Explanation</h2>
+                <h3>Types of Nesting</h3>
+                <p>There are several common nesting patterns:</p>
+                
+                <h3>1. Conditionals Inside Loops</h3>
+                <p>Check conditions for each iteration of a loop:</p>
+                <div class="code-block">
+                    <span class="code-label">Conditional Inside Loop:</span>
+                    <pre><code>for (int i = 0; i < numbers.length; i++) {
+    if (numbers[i] > 0) {
+        // Process positive numbers
+    } else {
+        // Process non-positive numbers
+    }
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Count positive and negative numbers</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] numbers = {5, -3, 8, -1, 12};
+int positiveCount = 0;
+int negativeCount = 0;
+
+for (int i = 0; i < numbers.length; i++) {
+    if (numbers[i] > 0) {
+        positiveCount++;
+    } else {
+        negativeCount++;
+    }
+}
+
+System.out.println("Positive: " + positiveCount);
+System.out.println("Negative: " + negativeCount);</code></pre>
+                </div>
+
+                <h3>2. Loops Inside Loops (Nested Loops)</h3>
+                <p>Use one loop inside another to process multi-dimensional data:</p>
+                <div class="code-block">
+                    <span class="code-label">Nested Loops:</span>
+                    <pre><code>for (int i = 0; i < rows; i++) {
+    for (int j = 0; j < columns; j++) {
+        // Process element at position [i][j]
+    }
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Print a multiplication table</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>// Print multiplication table 1-5
+for (int i = 1; i <= 5; i++) {
+    for (int j = 1; j <= 5; j++) {
+        System.out.print(i * j + "\t");
+    }
+    System.out.println(); // New line after each row
+}</code></pre>
+                </div>
+
+                <h3>3. Nested Conditionals</h3>
+                <p>Place if statements inside other if statements for complex decision trees:</p>
+                <div class="code-block">
+                    <span class="code-label">Nested Conditionals:</span>
+                    <pre><code>if (condition1) {
+    if (condition2) {
+        // Both conditions are true
+    } else {
+        // condition1 true, condition2 false
+    }
+} else {
+    // condition1 is false
+}</code></pre>
+                </div>
+                <p><strong>Example:</strong> Check age and membership status</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int age = 25;
+boolean isMember = true;
+
+if (age >= 18) {
+    if (isMember) {
+        System.out.println("Full access");
+    } else {
+        System.out.println("Limited access");
+    }
+} else {
+    System.out.println("Access denied");
+}</code></pre>
+                </div>
+
+                <h3>4. Loops Inside Conditionals</h3>
+                <p>Execute loops only when certain conditions are met:</p>
+                <div class="code-block">
+                    <span class="code-label">Loop Inside Conditional:</span>
+                    <pre><code>if (shouldProcess) {
+    for (int i = 0; i < items.length; i++) {
+        // Process items
+    }
+}</code></pre>
+                </div>
+
+                <h3>Simple Analogy</h3>
+                <p>Think of nested structures like:</p>
+                <ul>
+                    <li><strong>Conditional in loop:</strong> "For each student in class, if they passed, give them a certificate"</li>
+                    <li><strong>Nested loops:</strong> "For each row in a table, for each column in that row, check the cell"</li>
+                    <li><strong>Nested conditionals:</strong> "If it's a weekday, then if it's before 9 AM, set alarm; else, sleep in"</li>
+                    <li><strong>Loop in conditional:</strong> "If it's sale day, then for each item, apply discount"</li>
+                </ul>
+            </section>
+
+            <!-- Problem Solving Approach Section -->
+            <section class="content-section">
+                <h2>Problem Solving Approach</h2>
+                <h3>How to Think About Nested Structures</h3>
+                <p>When solving problems with nested structures:</p>
+                <ol>
+                    <li><strong>Identify the outer structure:</strong> What's the main control flow?</li>
+                    <li><strong>Identify the inner structure:</strong> What needs to happen inside?</li>
+                    <li><strong>Plan the logic:</strong> Draw a mental map of when each part executes</li>
+                    <li><strong>Start simple:</strong> Build the outer structure first, then add inner structures</li>
+                    <li><strong>Test incrementally:</strong> Test each level of nesting as you build</li>
+                </ol>
+
+                <h3>Common Patterns</h3>
+                <ul>
+                    <li><strong>Filter pattern:</strong> Loop through items, conditionally process each</li>
+                    <li><strong>Grid pattern:</strong> Nested loops for rows and columns</li>
+                    <li><strong>Decision tree:</strong> Nested conditionals for complex choices</li>
+                    <li><strong>Conditional iteration:</strong> Loop only when condition is met</li>
+                </ul>
+
+                <h3>Common Mistakes</h3>
+                <ul>
+                    <li><strong>Variable name conflicts:</strong> Using same variable name in nested loops → Use different names!</li>
+                    <li><strong>Incorrect nesting:</strong> Placing structures in wrong order → Think about execution flow!</li>
+                    <li><strong>Missing braces:</strong> Forgetting braces in nested structures → Always use braces!</li>
+                    <li><strong>Infinite nested loops:</strong> Not updating loop variables correctly → Check all loop conditions!</li>
+                    <li><strong>Too deep nesting:</strong> Making code hard to read → Consider breaking into functions!</li>
+                </ul>
+
+                <h3>Best Practices</h3>
+                <ul>
+                    <li>Use different variable names for nested loops (i, j, k instead of i, i, i)</li>
+                    <li>Keep nesting depth reasonable (2-3 levels is usually enough)</li>
+                    <li>Add comments to clarify complex nested logic</li>
+                    <li>Test with small examples first before scaling up</li>
+                    <li>Consider extracting nested logic into separate functions for readability</li>
+                    <li>Use proper indentation to show nesting levels clearly</li>
+                </ul>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="content-section">
+                <h2>Examples</h2>
+                
+                <h3>Example 1: Finding Maximum in 2D Array</h3>
+                <p>Find the largest number in a 2D array (grid):</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[][] grid = {
+    {5, 12, 8},
+    {23, 15, 9},
+    {3, 7, 20}
+};
+
+int max = grid[0][0];  // Start with first element
+
+// Outer loop: rows
+for (int i = 0; i < grid.length; i++) {
+    // Inner loop: columns
+    for (int j = 0; j < grid[i].length; j++) {
+        if (grid[i][j] > max) {
+            max = grid[i][j];
+        }
+    }
+}
+
+System.out.println("Maximum value: " + max);
+// Output: Maximum value: 23</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use nested loops to visit every element in the 2D array. The outer loop (i) handles rows, and the inner loop (j) handles columns. Inside the inner loop, we check if the current element is greater than our current maximum.</p>
+
+                <h3>Example 2: Filtering and Counting</h3>
+                <p>Count how many numbers in an array are both positive and even:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int[] numbers = {5, -2, 8, 3, 12, -6, 4, 7};
+int count = 0;
+
+// Loop through all numbers
+for (int i = 0; i < numbers.length; i++) {
+    // Check if number is positive AND even
+    if (numbers[i] > 0 && numbers[i] % 2 == 0) {
+        count++;
+    }
+}
+
+System.out.println("Positive even numbers: " + count);
+// Output: Positive even numbers: 3 (8, 12, 4)</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We loop through the array, and for each number, we check two conditions using logical AND (&&). Only numbers that are both positive and even are counted.</p>
+
+                <h3>Example 3: Nested Conditionals for Access Control</h3>
+                <p>Determine access level based on age and membership:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int age = 25;
+boolean isMember = true;
+boolean isPremium = false;
+
+if (age >= 18) {
+    if (isMember) {
+        if (isPremium) {
+            System.out.println("Premium access");
+        } else {
+            System.out.println("Standard member access");
+        }
+    } else {
+        System.out.println("Guest access");
+    }
+} else {
+    System.out.println("Access denied - must be 18+");
+}</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> We use nested if statements to check multiple conditions in sequence. First we check age, then membership status, then premium status. Each level narrows down the access type.</p>
+
+                <h3>Example 4: Pattern Printing with Nested Loops</h3>
+                <p>Print a pattern of stars:</p>
+                <div class="code-block">
+                    <span class="code-label">Java Example:</span>
+                    <pre><code>int rows = 5;
+
+// Outer loop: number of rows
+for (int i = 1; i <= rows; i++) {
+    // Inner loop: number of stars in this row
+    for (int j = 1; j <= i; j++) {
+        System.out.print("*");
+    }
+    System.out.println(); // Move to next line
+}
+
+// Output:
+// *
+// **
+// ***
+// ****
+// *****</code></pre>
+                </div>
+                <p><strong>Explanation:</strong> The outer loop controls which row we're on. The inner loop prints stars, and the number of stars equals the row number (i). This creates a triangle pattern where each row has one more star than the previous row.</p>
+            </section>
+
+            <!-- Practice Questions Section -->
+            <section class="content-section">
+                <h2>Practice Questions</h2>
+                
+                <div class="practice-question">
+                    <h4>Question 1: Count Even Numbers in Array <span class="difficulty-badge difficulty-easy">Easy</span></h4>
+                    <p class="question-text">Given an array of integers: <code>{3, 8, 12, 5, 20, 7, 14, 9}</code>, write a program that counts how many numbers are both even and greater than 10.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int[] numbers = {3, 8, 12, 5, 20, 7, 14, 9};
+int count = 0;
+
+// Loop through array
+for (int i = 0; i < numbers.length; i++) {
+    // Check if number is even AND greater than 10
+    if (numbers[i] % 2 == 0 && numbers[i] > 10) {
+        count++;
+    }
+}
+
+System.out.println("Count: " + count);
+// Output: Count: 3 (12, 20, 14)</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We loop through each number and use a conditional inside the loop to check two conditions: the number must be even (divisible by 2) and greater than 10. We use logical AND (&&) to ensure both conditions are true.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 2: Print Multiplication Table <span class="difficulty-badge difficulty-medium">Medium</span></h4>
+                    <p class="question-text">Write a program that prints a multiplication table from 1 to 5. The table should be formatted nicely with proper spacing.</p>
+                    <p class="question-text">Expected output should look like:</p>
+                    <pre><code>1   2   3   4   5
+2   4   6   8  10
+3   6   9  12  15
+4   8  12  16  20
+5  10  15  20  25</code></pre>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>int size = 5;
+
+// Outer loop: rows (multiplier)
+for (int i = 1; i <= size; i++) {
+    // Inner loop: columns (multiplicand)
+    for (int j = 1; j <= size; j++) {
+        int product = i * j;
+        System.out.print(product + "\t"); // Tab for spacing
+    }
+    System.out.println(); // New line after each row
+}</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use nested loops where the outer loop (i) represents the row number and the inner loop (j) represents the column number. For each position [i][j], we calculate and print i × j. The tab character (\t) provides consistent spacing, and we print a newline after each row completes.</p>
+                    </div>
+                </div>
+
+                <div class="practice-question">
+                    <h4>Question 3: Find Prime Numbers <span class="difficulty-badge difficulty-hard">Hard</span></h4>
+                    <p class="question-text">Write a program that finds all prime numbers between 2 and 50. A prime number is only divisible by 1 and itself.</p>
+                    <p class="question-text">Hint: For each number, check if it's divisible by any number from 2 to its square root. Use nested loops - outer loop for numbers to check, inner loop for divisors.</p>
+                    <button class="solution-toggle">Show Solution</button>
+                    <div class="solution-content">
+                        <h5>Solution:</h5>
+                        <div class="code-block">
+                            <span class="code-label">Java Solution:</span>
+                            <pre><code>System.out.println("Prime numbers between 2 and 50:");
+
+// Outer loop: check each number from 2 to 50
+for (int num = 2; num <= 50; num++) {
+    boolean isPrime = true;
+    
+    // Inner loop: check divisors from 2 to sqrt(num)
+    for (int divisor = 2; divisor * divisor <= num; divisor++) {
+        if (num % divisor == 0) {
+            isPrime = false;
+            break; // Found a divisor, not prime
+        }
+    }
+    
+    // If no divisor found, it's prime
+    if (isPrime) {
+        System.out.print(num + " ");
+    }
+}
+
+// Output: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47</code></pre>
+                        </div>
+                        <p><strong>Explanation:</strong> We use nested loops where the outer loop checks each number from 2 to 50. The inner loop checks if that number is divisible by any number from 2 up to its square root. If we find any divisor, we set isPrime to false and break out of the inner loop. After the inner loop, if isPrime is still true, the number is prime and we print it. The optimization of checking only up to the square root makes the algorithm more efficient.</p>
+                    </div>
+            </div>
+            </section>
+
+            <!-- Teaching Tips Section -->
+            <section class="content-section">
+                <h2>Teaching Tips</h2>
+                <div class="tip-box">
+                    <h4>💡 Tips for Learning Nested Structures</h4>
+                    <ul>
+                        <li><strong>Start with simple nesting:</strong> Master one level of nesting before adding more</li>
+                        <li><strong>Use different variable names:</strong> i, j, k for nested loops to avoid confusion</li>
+                        <li><strong>Trace execution:</strong> Write down variable values at each iteration to understand flow</li>
+                        <li><strong>Indentation matters:</strong> Proper indentation makes nested code much easier to read</li>
+                        <li><strong>Build incrementally:</strong> Start with outer structure, then add inner structures one at a time</li>
+                        <li><strong>Watch for performance:</strong> Nested loops can be slow with large data - be mindful of complexity</li>
+                        <li><strong>Consider alternatives:</strong> Sometimes breaking nested logic into functions improves readability</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Navigation -->
+            <div class="topic-nav">
+                <a href="topic-loops.html" class="nav-button">← Previous: Loops</a>
+                <a href="roadmap.html" class="nav-button">Back to Roadmap</a>
+                <a href="topic-arrays.html" class="nav-button next">Next: Arrays & Lists →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 CodeMaster. Free educational resource for learning programming.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+
