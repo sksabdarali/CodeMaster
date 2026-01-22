@@ -51,11 +51,8 @@ Learning App/
 
 ### Deploy to Web
 
-This static website can be deployed to:
-- **GitHub Pages**: Push to a repository and enable GitHub Pages
-- **Netlify**: Drag and drop the folder or connect via Git
-- **Vercel**: Import the repository
-- **Any static hosting service**
+This Static Web site is deployer in Render.
+Running at** https://codemaster-plx3.onrender.com**
 
 ## 📚 Learning Path
 
